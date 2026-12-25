@@ -9340,19 +9340,21 @@ const TRAF = CRZ && (() => {
     if (T.length) ready = true;
   }
   load();
-  /* traffic comes in waves (user, 2026-12-24: "Build those three"): loose cars, tight packs, slow walls with one gap, then open road to go flat out. There is always a way through */
+  /* random traffic (user, 2026-12-25: "the cars should be random.. sometimes there should be more cars, sometimes less, sometimes in between, sometimes none"). No set pieces:
+     how busy the road is changes every few hundred meters, and every car picks its own spot and lane. Never more than 3 of the 5 lanes taken side by side, and there is always a way to weave through */
   function start(s0) {
-    hits = new Map(); now = 0; phase = NET.on ? NET.seed : Math.random() * 1000 | 0; on = mode !== 'drift'; lanes.forEach(l => l.length = 0); cash = passes = best = 0; near.t = 0; near.n = 0; if (!on) return;
-    roll = s0 > S0 - 900; let n = 0, s = Math.max(S0 + 60, s0 + (cars.length > 12 ? 1000 : 450)), gap = phase % 5, was = ''; const r = () => hash(++n * 1.37, phase + 3), thin = isPhone && !NET.on;
-    const put = (l, q) => { if (q < S1) lanes[l].push({ s0: q, k: r() * 997 | 0, l }); }, shift = m => { gap = clamp(gap + Math.round((r() * 2 - 1) * m), 0, 4); };
-    const PART = {
-      loose() { let last = -1; for (let q = 0; q < 420; q += (thin ? 62 : 44) + r() * 46) { let l = r() * 5 | 0; if (l === last) l = (l + 2) % 5; last = l; put(l, s + q); } s += 450; },
-      pack() { for (let k = 0; k < 9; k++) { shift(1); for (let l = 0; l < 5; l++) if (l !== gap && r() < (Math.abs(l - gap) === 1 ? .72 : .42) * (thin ? .75 : 1)) put(l, s + r() * 12); s += thin ? 64 : 54; } s += 60; },
-      wall() { s += 70; shift(2); for (let l = 0; l < 5; l++) if (l !== gap) put(l, s + r() * 7); s += 150; },
-      walls() { s += 70; for (let k = 0; k < 3; k++) { shift(2); for (let l = 0; l < 5; l++) if (l !== gap) put(l, s + r() * 7); s += 140; } s += 40; },
-      open() { s += 380; } }, ORDER = ['loose', 'pack', 'open', 'wall', 'loose', 'walls', 'open', 'pack', 'wall'];
-    for (let k = phase % 2; s < S1; k++) PART[ORDER[k % ORDER.length]]();
-    for (const l of lanes) l.sort((a, b) => a.s0 - b.s0);
+    hits = new Map(); now = 0; phase = NET.on ? NET.seed : Math.random() * 1e6 | 0; on = mode !== 'drift'; lanes.forEach(l => l.length = 0); cash = passes = best = 0; near.t = 0; near.n = 0; if (!on) return;
+    roll = s0 > S0 - 900; let n = 0, s = Math.max(S0 + 60, s0 + (cars.length > 12 ? 1000 : 450)), was = -1, end = s, mean = 0; const r = () => hash(++n * 1.37, phase % 9973 + 3), thin = isPhone && !NET.on ? 1.35 : 1;
+    const last = [s - 200, s - 200, s - 200, s - 200, s - 200], way = [s, s, s, s, s], CAR = 8, MOVE = 24;   // last = the last car in each lane, way = from where on you can be in that lane
+    while (s < S1) {
+      if (s >= end) { const u = r(); let k = u < .2 ? 0 : u < .48 ? 1 : u < .76 ? 2 : 3; if (k === was) k = (k + 1 + (r() * 3 | 0)) % 4; was = k; mean = [0, 95, 46, 25][k] * (.8 + r() * .45) * thin; end = s + (k ? 130 + r() * 420 : 90 + r() * 260); if (!k) { s = end; continue; } }
+      s += Math.max(1.5, mean * Math.min(3, -Math.log(1 - r() * .97))); if (s >= S1) break; if (s >= end) { s = end; continue; }
+      const beside = last.filter(q => s - q < 30).length, W = last.map((q, l) => { const d = s - q; return d < 17 || d >= 30 && beside >= 3 || !way.some((w, o) => o !== l && w <= s - CAR) ? 0 : Math.min(d, 420); }), sum = W.reduce((a, b) => a + b, 0); if (!sum) continue;   // a lane nobody has used for a while is likelier, so no lane stays free all the way
+      let q = r() * sum, l = 0; while (l < 4 && (q -= W[l]) > 0) l++; if (!W[l]) continue;
+      lanes[l].push({ s0: s, k: r() * 997 | 0, l }); last[l] = s;
+      for (let o = 0; o < 5; o++) if (o === l || way[o] > s - CAR) way[o] = 1e9;   // only a lane you can already be in, away from this car, counts. From there: one lane over at a time, once it is clear
+      for (let t = 0; t < 4; t++) for (let o = 0; o < 5; o++) if (way[o] > s - CAR) way[o] = Math.min(way[o], Math.max(last[o] + CAR, Math.min(o ? way[o - 1] : 1e9, o < 4 ? way[o + 1] : 1e9)) + MOVE);
+    }
   }
   /* close passes: squeeze by a car for nitro and cash, a streak pays more, a crash ends it */
   const near = { n: 0, t: 0, txt: '', bad: 0 }, nEl = document.createElement('div'); nEl.id = 'nearHud'; nEl.innerHTML = '<b></b><i></i>'; $('hud').appendChild(nEl); const nB = nEl.firstChild, nI = nEl.lastChild; let shown = '';
@@ -10012,7 +10014,7 @@ const NameFilter = (() => {
    Every computer drives its own car. 20 times a second it says where the car is, and the others draw it, guessing ahead for the delay.
    Everybody shares the host's clock, so the lights go green and the times are taken at the same moment everywhere. No rivals, police or camera cars online. */
 const NET = (() => {
-  const MAX = 6, VER = 'race1', GOWAIT = 3400, ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', BK = 'raceRoom';
+  const MAX = 6, VER = 'race2', GOWAIT = 3400, ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', BK = 'raceRoom';
   let role = null, code = null, me = 0, peers = new Map(), link = null, list = [], offs = [], best = null, busy = false, err = '', note = '', form = 0, live = null, cur = null, seq = 1, subs = [], myCall = null, sentLook = '', sendT = 0, going = false, tok = 0;
   /* ---- the online database ---- */
   const real = () => { const { F, db } = ACC.raw(), ref = p => F.doc(db, ...p.split('/')); return { get uid() { return ACC.user(0) ? ACC.user(0).uid : null; }, now: () => F.serverTimestamp(), get: async p => { const d = await F.getDoc(ref(p)); return d.exists() ? d.data() : null; }, set: (p, d, m) => F.setDoc(ref(p), d, m ? { merge: true } : {}), add: async (c, d) => (await F.addDoc(F.collection(db, c), d)).id, del: p => F.deleteDoc(ref(p)), watch: (p, f, e) => F.onSnapshot(ref(p), d => f(d.exists() ? d.data() : null), e), watchTo: (uid, f, e) => F.onSnapshot(F.query(F.collection(db, 'tkdcalls'), F.where('to', '==', uid)), q => { const L = []; q.forEach(d => L.push(Object.assign({ id: d.id }, d.data()))); f(L); }, e) }; };
