@@ -4439,7 +4439,7 @@ const PARTS = [
   { id: 'intake', cat: 'Engine', name: 'Cold air intake', d: 'A little power, intake growl. Stays when you swap motors.', price: 300, mins: 60 },
   { id: 'headers', cat: 'Engine', name: 'Equal-length headers', d: 'Power, a raspier note, boost comes in sooner. Stays when you swap motors.', price: 900, mins: 360 },
   { id: 'exhaust', cat: 'Engine', name: 'Cat-back exhaust', d: 'Power, louder exhaust. Stays when you swap motors.', price: 1100, mins: 120 },
-  { id: 'ecu', cat: 'Engine', name: 'Standalone ECU + dyno tune', d: 'Power, and boost comes in sooner. Stays when you swap motors.', price: 1000, mins: 480 },
+  { id: 'ecu', cat: 'Engine', name: 'Standalone ECU + dyno tune', d: 'Power, and boost comes in sooner. Turbo stages 3 and 4 need it. Stays when you swap motors.', price: 1000, mins: 480 },
   { id: 'e85', cat: 'Engine', name: 'E85 fuel system', d: 'Pump, lines and E85. Good for any motor, great with a turbo. Stays when you swap motors.', price: 1800, mins: 300 },
   { id: 'eng1', cat: 'Engine', name: 'Cams + ported head', d: 'More power up top.', price: 2000, mins: 960, inner: true },
   { id: 'pistons', cat: 'Engine', name: 'Forged pistons', d: 'Strong enough for real boost.', price: 1700, mins: 1800, inner: true },
@@ -4450,14 +4450,14 @@ const PARTS = [
   { id: 'sw_lz3', cat: 'Engine swaps', name: 'LS3 swap (V8)', d: 'Lots of power right away. Up to 1,250 wheel hp built. Your bolt-ons stay, the inside starts over.', price: 22000, mins: 3600, kind: 'engine', eng: 'lz3' },
   { id: 'sw_2jc', cat: 'Engine swaps', name: '2JZ swap (inline-6)', d: 'Loves boost. Up to 1,400 wheel hp built. Your bolt-ons stay, the inside starts over.', price: 25000, mins: 3600, kind: 'engine', eng: '2jc' },
   { id: 'sw_k24b', cat: 'Engine swaps', name: 'Billet K24 swap', d: 'A solid billet block. Up to 1,700 wheel hp built, the most there is. Your bolt-ons stay, the inside starts over.', price: 60000, mins: 3000, kind: 'engine', eng: 'k24b' },
-  { id: 'turbo', cat: 'Turbo', name: 'Turbo kit (stage 1)', d: 'Turbo, manifold, blow-off valve. Boost gauge added. 7 psi.', price: 6000, mins: 960, kind: 'turbo', stage: 1 },
+  { id: 'inject', cat: 'Turbo', name: '550cc injectors', d: 'Enough fuel for turbo stages 1 and 2.', price: 600, mins: 120, inj: 2 },
+  { id: 'turbo', cat: 'Turbo', name: 'Turbo kit (stage 1)', d: 'Turbo, manifold, blow-off valve. Boost gauge added. 7 psi.', price: 6000, mins: 960, kind: 'turbo', stage: 1, needs: 'inject|inj3|inj4' },
   { id: 'inter', cat: 'Turbo', name: 'Front-mount intercooler', d: 'Cooler air, more power with a turbo. Stage 2 and up need it.', price: 700, mins: 300 },
-  { id: 'inject', cat: 'Turbo', name: 'Stage 2 injectors', d: 'Enough fuel for a stage 2 turbo.', price: 600, mins: 120, inj: 2 },
-  { id: 'inj3', cat: 'Turbo', name: 'Stage 3 injectors', d: 'Enough fuel for a stage 3 turbo, or a smaller one.', price: 1000, mins: 120, inj: 3 },
-  { id: 'inj4', cat: 'Turbo', name: 'Stage 4 injectors', d: 'Enough fuel for any turbo here.', price: 1600, mins: 120, inj: 4 },
   { id: 't2', cat: 'Turbo', name: 'Turbo stage 2', d: 'Bigger turbo, 12 psi. More power, more lag.', price: 7500, mins: 480, kind: 'turbo', stage: 2, needs: 'inter&inject|inj3|inj4' },
-  { id: 't3', cat: 'Turbo', name: 'Turbo stage 3', d: 'Bigger again, 18 psi. Lots of power, lots of lag.', price: 10000, mins: 600, kind: 'turbo', stage: 3, needs: 'inter&inj3|inj4&pistons&rods' },
-  { id: 't4', cat: 'Turbo', name: 'Turbo stage 4', d: 'Huge turbo, 25 psi. Big lag, big hit.', price: 14000, mins: 720, kind: 'turbo', stage: 4, needs: 'inter&inj4&pistons&rods&sleeve' },
+  { id: 'inj3', cat: 'Turbo', name: '1000cc injectors', d: 'Enough fuel for turbo stages 1 to 3.', price: 1000, mins: 120, inj: 3 },
+  { id: 't3', cat: 'Turbo', name: 'Turbo stage 3', d: 'Bigger again, 18 psi. Lots of power, lots of lag.', price: 10000, mins: 600, kind: 'turbo', stage: 3, needs: 'inter&inj3|inj4&pistons&rods&ecu' },
+  { id: 'inj4', cat: 'Turbo', name: '1700cc injectors', d: 'Enough fuel for any turbo here. Overkill for a small one, but you can grow into them.', price: 1600, mins: 120, inj: 4 },
+  { id: 't4', cat: 'Turbo', name: 'Turbo stage 4', d: 'Huge turbo, 25 psi. Big lag, big hit.', price: 14000, mins: 720, kind: 'turbo', stage: 4, needs: 'inter&inj4&pistons&rods&sleeve&ecu' },
   { id: 'tr1', cat: 'Tires', name: 'Sport tires', d: '+3% grip: corners, launches and brakes.', price: 600, mins: 90, kind: 'tire' },
   { id: 'tr2', cat: 'Tires', name: 'Semi-slicks', d: '+6% grip.', price: 1500, mins: 90, kind: 'tire' },
   { id: 'tr3', cat: 'Tires', name: 'Race compound tires', d: '+9% grip. As sticky as it gets.', price: 3200, mins: 90, kind: 'tire' },
@@ -4468,8 +4468,8 @@ const PARTS = [
   { id: 'wt2', cat: 'Weight', name: 'Bucket seats + plastic windows', d: '4% lighter.', price: 1800, mins: 360 },
   { id: 'wt3', cat: 'Weight', name: 'Carbon panels', d: 'Same shape, a lot less metal. 5% lighter.', price: 4500, mins: 600 },
   { id: 'cage', cat: 'Weight', name: 'Roll cage', d: 'Adds 60 lb, but the body stops flexing: sharper and steadier.', price: 2200, mins: 1200 },
-  { id: 'tray', cat: 'Weight', name: 'Flat underbody', d: 'Smooth floor, you cannot see it from outside. +2% grip and a bit more top speed.', price: 1300, mins: 360 },
-  { id: 'coil', cat: 'Suspension', name: 'Coilovers', d: 'Set the ride height, as low as the fenders allow. +5% grip.', price: 1600, mins: 360, kind: 'susp' },
+  { id: 'tray', cat: 'Weight', name: 'Flat underbody', d: 'Smooth floor. +2% grip and a bit more top speed.', price: 1300, mins: 360 },
+  { id: 'coil', cat: 'Suspension', name: 'Coilovers', d: 'Set the ride height. +5% grip.', price: 1600, mins: 360, kind: 'susp' },
   { id: 'air', cat: 'Suspension', name: 'Air ride (air bags)', d: 'Aired up: stock height. Aired out: as low as it goes. +3% grip.', price: 4000, mins: 960, kind: 'susp' },
   { id: 'plates', cat: 'Suspension', name: 'Front camber plates', d: 'Adjust front camber. Needs coilovers or air ride.', price: 350, mins: 120, needs: 'coil|air' },
   { id: 'flca', cat: 'Suspension', name: 'FLCA (front lower control arms)', d: 'More caster: sharper turn-in, +3% steering.', price: 600, mins: 180 },
@@ -4509,7 +4509,7 @@ function fixGarage(g) {   // fill gaps, and bring a 0.3 save (one ZN6) over
       if (o.eng2) { give('pistons', 'rods'); delete o.eng2; delete c.inst.eng2; } if (o.t2 || o.t3 || o.t4) give('inter', 'inject'); if (o.t3 || o.t4) give('pistons', 'rods'); if (o.t4 || o.eng3) give('pistons', 'rods', 'sleeve');
       for (const e of ['k42', '2jc', 'lz3']) if (o['sw_' + e]) for (const k of INNER) if (o[k]) o[k + '@' + e] = true;
     } c.pv = 4; }
-    { const o = c.owned; if (o.t4) o.inj4 = o.inj4 || true; else if (o.t3 && !o.inj4) o.inj3 = o.inj3 || true; }   // turbos bought before there were injector sizes get the right one free
+    { const o = c.owned; if (o.t3 || o.t4) o.ecu = o.ecu || true; if (o.t4) o.inj4 = o.inj4 || true; else if (o.t3 && !o.inj4) o.inj3 = o.inj3 || true; if (o.turbo && !(CAR[id] && CAR[id].fturbo) && !o.inj3 && !o.inj4) o.inject = o.inject || true; }   // turbos bought before there were injector sizes get the right one free
     c.tune = Object.assign({}, TUNE0, c.tune); if (CAR[id] && CAR[id].fturbo) { c.owned.turbo = true; delete c.inst.turbo; } raceGive(c, id); }
   { const c = g.cars.s13; if (c) { for (const b of ['s13_behr', 's13_ggrow']) { if (c.owned['k_' + b]) { delete c.owned['k_' + b]; g.cash = (g.cash || 0) + 500; } delete c.inst['k_' + b]; if (c.kit === b) c.kit = 'stock'; } } }   // removed kits
   const c = g.cars[g.car]; for (const k of CAR_KEYS) g[k] = c[k];
@@ -8633,9 +8633,9 @@ function renderGarage() {
     h += slider('toeF', 'Front toe (- out / + in)', 'tierod', -.5, .5, .05, '\u00b0');
     h += slider('toeR', 'Rear toe (- out / + in)', 'rtoe', -.5, .5, .05, '\u00b0');
     const ft = fitment(), B = ft.b, rw = 'w_' + wheelOn(), cm = v => (v * 100).toFixed(1) + ' cm';
-    if (suspOn() === 'air') h += `<div class="row"><label>Air ride</label><div class="seg" id="gAir"><button data-v="0" class="${G.aired ? '' : 'on'}">Air up</button><button data-v="1" class="${G.aired ? 'on' : ''}">Air out</button></div></div><div class="pd">Aired up is stock height. Aired out drops ${cm(-ft.low)} on this setup, as low as it goes before a tyre shows through a fender or the lip touches the road.</div>`;
+    if (suspOn() === 'air') h += `<div class="row"><label>Air ride</label><div class="seg" id="gAir"><button data-v="0" class="${G.aired ? '' : 'on'}">Air up</button><button data-v="1" class="${G.aired ? 'on' : ''}">Air out</button></div></div><div class="pd">Air up for stock height. Air out to sit low.</div>`;
     else if (suspOn() === 'stock' && has('coil')) h += '<div class="lock">Ride height: put your coilovers or air ride on first</div>';
-    else { if (has('coil')) G.tune.height = clamp(G.tune.height, ft.low, .02); h += slider('height', 'Ride height', 'coil', ft.low, .02, .005, ' cm', 100); if (has('coil')) h += `<div class="pd">Lowest for this body and wheel position: ${cm(ft.low)}.</div>`; }
+    else { if (has('coil')) G.tune.height = clamp(G.tune.height, ft.low, .02); h += slider('height', 'Ride height', 'coil', ft.low, .02, .005, ' cm', 100); }
     h += slider('offF', 'Front wheel offset (- tucked / + flush)', '', -.05, offMax(B.F), .005, ' cm', 100) + slider('offR', 'Rear wheel offset (- tucked / + flush)', '', -.05, offMax(B.R), .005, ' cm', 100);
     if (wheelOn() === 'stock') h += '<div class="lock">Wheel dish: needs aftermarket wheels</div>';
     else { const a = dishRange(rw, B.F.R * .775), b = dishRange(rw, B.R.R * .775); h += slider('dishF', 'Front dish (- flat / + deep)', '', a[0], a[1], .0025, ' cm', 100) + slider('dishR', 'Rear dish (- flat / + deep)', '', b[0], b[1], .0025, ' cm', 100); }
@@ -8657,11 +8657,11 @@ function renderGarage() {
       return `<div class="part"><div><div class="pn">${c.code}</div><div class="pd">${c.d} ${c.whp} wheel hp, ${c.wt.toLocaleString()} lb. ${DRV[c.drive]}, ${c.lug}-lug, ${c.kits.length} modified ${c.kits.length === 1 ? 'version' : 'versions'}.</div></div><div class="pb">${on ? '<button class="pbtn ok" data-drive="' + c.id + '">Driving</button>' : own ? `<button class="pbtn alt" data-drive="${c.id}">Drive</button>` : `<button class="pbtn alt" data-view="${c.id}">${gView === c.id ? 'Viewing' : 'View'}</button><button class="pbtn" data-car="${c.id}" ${ok ? '' : 'disabled'}>Buy ${money(c.price)}</button>`}</div></div>`; }).join('');
     if (gTab === 'Body kits') h += `<div class="part"><div><div class="pn">Stock body</div><div class="pd">${CAR[G.car].code} as it came from the factory.</div></div><div class="pb"><button class="pbtn ${G.kit === 'stock' ? 'ok' : 'alt'}" data-kit="stock">${G.kit === 'stock' ? 'Using' : 'Use'}</button></div></div>`;
     if (gTab === 'Wheels') h += `<div class="part"><div><div class="pn">Stock wheels</div><div class="pd">The wheels it came with. The ${lugNow()}-lug wheels fit this car. The rest are at the bottom, just to look at.</div></div><div class="pb"><button class="pbtn ${G.wheel === 'stock' ? 'ok' : 'alt'}" data-wstock="1">${G.wheel === 'stock' ? 'Using' : 'Use'}</button></div></div>`;
-    if (gTab === 'Tires') h += `<div class="part"><div><div class="pn">Stock tires</div><div class="pd">The tires it came with. One set goes on at a time; the ones you bought stay yours.</div></div><div class="pb"><button class="pbtn ${tireOn() === 'stock' ? 'ok' : 'alt'}" data-tstock="1">${tireOn() === 'stock' ? 'Using' : 'Use'}</button></div></div>`;
+    if (gTab === 'Tires') h += `<div class="part"><div><div class="pn">Stock tires</div><div class="pd">The tires it came with.</div></div><div class="pb"><button class="pbtn ${tireOn() === 'stock' ? 'ok' : 'alt'}" data-tstock="1">${tireOn() === 'stock' ? 'Using' : 'Use'}</button></div></div>`;
     const none = (t, d, on, k) => `<div class="part"><div><div class="pn">${t}</div><div class="pd">${d}</div></div><div class="pb"><button class="pbtn ${on ? 'ok' : 'alt'}" data-${k}="1">${on ? 'Using' : 'Use'}</button></div></div>`;
     if (gTab === 'Turbo' && !CAR[G.car].fturbo) h += none('No turbo', 'One turbo goes on at a time. Any stage can be your first, once the parts it needs are installed.', !turboOwned(), 'bstock');
     if (gTab === 'Turbo' && CAR[G.car].fturbo) h += '<div class="pd" style="margin-bottom:8px">One turbo goes on at a time. Any stage can be your next, once the parts it needs are installed.</div>';
-    if (gTab === 'Suspension') h += none('Stock suspension', 'The springs it came with. Coilovers or air ride, one at a time; the ones you bought stay yours.', suspOn() === 'stock', 'sstock');
+    if (gTab === 'Suspension') h += none('Stock suspension', 'The springs it came with.', suspOn() === 'stock', 'sstock');
     if (gTab === 'Engine swaps') h += `<div class="part"><div><div class="pn">Stock engine</div><div class="pd">The engine it came with.</div></div><div class="pb"><button class="pbtn ${G.engine === 'stock' ? 'ok' : 'alt'}" data-estock="1">${G.engine === 'stock' ? 'Using' : 'Use'}</button></div></div>`;
     h += PARTS.filter(p => p.cat === gTab && (!p.car || p.car === G.car) && (!p.lug || p.lug === lugNow()) && (!p.conv || CONV5.has(G.car) && CAR[G.car].lug === 4) && (!p.fwd || CAR[G.car].drive === 'f')).sort((a, b) => (b.conv ? 1 : 0) - (a.conv ? 1 : 0)).map(partRow).join('');
     if (gTab === 'Wheels') h += `<div class="pd" style="margin:18px 0 4px;color:#ffd21f;font-weight:900;letter-spacing:1px">DOESN'T FIT THIS CAR, JUST TO LOOK AT</div>` + PARTS.filter(p => p.kind === 'wheel' && p.lug && p.lug !== lugNow()).map(p => `<div class="part"><div><div class="pn">${p.name}</div><div class="pd">${p.d}</div></div><div class="pb">${wheelViewBtn(p)}<span class="lock">${p.lug}-lug${p.lug === 5 && CONV5.has(G.car) && CAR[G.car].lug === 4 ? ', needs the 5-lug conversion' : ''}</span></div></div>`).join('');
