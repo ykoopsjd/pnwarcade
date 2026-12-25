@@ -9380,8 +9380,8 @@ const TRAF = CRZ && (() => {
     let h = hits.get(A), v = h ? h.v : V[l], lat = h ? h.lat : LAT[l], sT = h ? h.s : A.s0 + V[l] * now; const ds = sT - s, dl = lat - c.lat; if (Math.abs(ds) > 4.35 || Math.abs(dl) > 1.82) return;
     const i = c.idx, va = c.vx * tx[i] + c.vz * tz[i], vl = c.vx * lx[i] + c.vz * lz[i], rel = va - v; if (!h) hits.set(A, h = { s: sT, v, lat, vl: 0, rot: 0, w: 0, t: 0, A });
     const side = Math.abs(dl) > 1.35 && Math.abs(ds) < 3.8, sg = Math.sign(dl) || 1; let na = va, nl = vl;
-    if (side) { const pen = 1.84 - Math.abs(dl); c.x -= lx[i] * sg * pen; c.z -= lz[i] * sg * pen; nl = vl - sg * (1.2 + Math.abs(vl) * .5); h.vl += sg * 2.6; h.w += sg * -.25; na = va - Math.max(0, rel) * (c.isPlayer ? .2 : .06); h.v += rel * .08; }
-    else if (rel > 0 && ds > 0) { const back = Math.max(0, 4.4 - ds) * .7; c.x -= tx[i] * back; c.z -= tz[i] * back; na = v + rel * (c.isPlayer ? .2 : .82); h.v = v + rel * .5; h.vl += (dl || .3) * 3.4 + (hash(A.k, 3) - .5) * 2; h.w += (dl > 0 ? 1 : -1) * Math.min(2.6, rel * .06); }
+    if (side) { const pen = 1.84 - Math.abs(dl); c.x -= lx[i] * sg * pen; c.z -= lz[i] * sg * pen; nl = vl - sg * (1.2 + Math.abs(vl) * .5); h.vl += sg * 2.6; h.w += sg * -.25; na = va - Math.max(0, rel) * .2; h.v += rel * .08; }
+    else if (rel > 0 && ds > 0) { const back = Math.max(0, 4.4 - ds) * .7; c.x -= tx[i] * back; c.z -= tz[i] * back; na = v + rel * .2; h.v = v + rel * .5; h.vl += (dl || .3) * 3.4 + (hash(A.k, 3) - .5) * 2; h.w += (dl > 0 ? 1 : -1) * Math.min(2.6, rel * .06); }
     else return;
     c.vx = tx[i] * na + lx[i] * nl; c.vz = tz[i] * na + lz[i] * nl; h.t = 0; const imp = side ? 4 : rel;
     if (c.isPlayer) { crash(c); Snd.thud(Math.min(22, imp)); shake(Math.min(.9, .2 + imp * .02)); c.lapHit = true; if (c.drift) endDrift(c, false); for (let k = 0; k < 14; k++) emitSpark(c.x + tx[i] * 2, c.y + .5, c.z + tz[i] * 2, c.vx * .5 + (Math.random() - .5) * 8, 2 + Math.random() * 4, c.vz * .5 + (Math.random() - .5) * 8, SPC.car); } }
