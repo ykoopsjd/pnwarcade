@@ -830,7 +830,7 @@ body.padon #topbar button:focus,body.padon #overlay :is(button,input,select,text
 <script>(function () {
 /* js/app-config.js */
 // Name and save prefix of the game. The single-file build can set window.APP_CONFIG before this runs.
-const APP = Object.assign({ id: 'husky', name: 'PNW ARCADE', title: 'PNW Arcade', prefix: 'husky', version: '2.8.2' }, window.APP_CONFIG || {}); // version: shown small on the title screen; bump it with every build
+const APP = Object.assign({ id: 'husky', name: 'PNW ARCADE', title: 'PNW Arcade', prefix: 'husky', version: '2.8.3' }, window.APP_CONFIG || {}); // version: shown small on the title screen; bump it with every build
 
 ;
 /* js/brand.js */
@@ -21314,9 +21314,13 @@ const CogTest = (() => {
   const partsOf = c => CATS.filter(x => c.cats.includes(x.id)).map(x => Object.assign({}, x, { min: Math.max(1, Math.round(x.min * c.n / 18)) }));
   const use = c => { PARTS = partsOf(c); N = c.n; TOTAL = N * PARTS.length; };
   const PRIZES = [[100, 50000], [98, 20000], [97, 1500], [96, 1000], [95, 500]];
-  // a shorter test pays its share (108 questions = the full prize), so a quick one can't win it all
-  const share = (amt, total) => { const v = amt * Math.min(1, total / FULL), r = v >= 1000 ? 100 : 10; return Math.max(10, Math.round(v / r) * r); };
-  const pctOf = r => Math.floor(r / TOTAL * 100), prizeOf = (p, total) => { const x = PRIZES.find(z => p >= z[0]); return x ? share(x[1], total) : 0; };
+  /* user 2026-12-25 ("Make the changes"): the prizes above are for a real-size test only (6+ categories, 18 questions each), and one big prize (98% and up)
+     per player per day; the next one that day pays the 97% prize. Any smaller test is practice: up to $500 at 54+ questions, less for fewer. The clock never matters. */
+  const SMALL = [[100, 500], [95, 250]], BIG = 20000;
+  const real = (parts, n) => parts >= 6 && n === 18, share = (amt, total) => Math.max(10, Math.round(amt * Math.min(1, total / 54) / 10) * 10);
+  const listOf = (parts, n) => real(parts, n) ? PRIZES : SMALL.map(([p, c]) => [p, share(c, parts * n)]);
+  const pctOf = r => Math.floor(r / TOTAL * 100), prizeOf = (p, parts, n) => { const x = listOf(parts, n).find(z => p >= z[0]); return x ? x[1] : 0; };
+  const wonBig = () => { const s = Shop.data(App.avatar.name); return !!s && s.cogBig === Stats.today(); };
   const cash = n => '$' + n.toLocaleString('en-US'), mmss = s => { s = Math.max(0, Math.floor(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
   const key = k => `${APP.prefix}_${k}_${App.avatar.name}`;
 
@@ -21362,7 +21366,7 @@ const CogTest = (() => {
     load(); hushMusic(false); const mid = T.id && !T.done; if (!mid) use(C); const cfg = mid ? T.cfg : C, h = T.hist, best = h.length ? Math.max(...h.map(x => x.pct)) : 0, n = mid ? T.ans.filter(x => x >= 0).length : 0;
     UI.show(`<h2>CogAT PRACTICE TEST</h2><p class="sub">Grade 2 · Level 8 · ${TOTAL} questions in ${PARTS.length} part${PARTS.length > 1 ? 's' : ''}${cfg.clock ? `, about ${PARTS.reduce((t, x) => t + x.min, 0)} minutes` : ', no clock'}</p>
       <div class="cgt-home"><div class="results-box"><b>${mid ? 'YOUR TEST' : 'THE PARTS'}</b>${PARTS.map((p, i) => `<div class="cgt-line"><span>${mid && (i < T.part) ? '✔ ' : ''}${p.n}</span><span>${N} questions${cfg.clock ? ` · ${p.min} min` : ''}</span></div>`).join('')}</div>
-      <div class="results-box"><b>PRIZES</b>${PRIZES.map(([p, c]) => `<div class="cgt-line"><span>${p === 98 ? '98 – 99' : p}%</span><span>${cash(share(c, TOTAL))}</span></div>`).join('')}${h.length ? `<div class="cgt-line hist"><span>Last score ${h[h.length - 1].pct}%</span><span>Best ${best}%</span></div>` : ''}</div></div>
+      <div class="results-box"><b>PRIZES</b>${listOf(PARTS.length, N).map(([p, c]) => `<div class="cgt-line"><span>${p === 98 ? '98 – 99' : p === 95 && !real(PARTS.length, N) ? '95 – 99' : p}%</span><span>${cash(c)}</span></div>`).join('')}<div class="cgt-line hist"><span>${real(PARTS.length, N) ? wonBig() ? "You won today's big prize! The next one is tomorrow." : 'One big prize a day (98% and up)' : 'Big prizes need 6 categories, 18 questions each'}</span></div>${h.length ? `<div class="cgt-line hist"><span>Last score ${h[h.length - 1].pct}%</span><span>Best ${best}%</span></div>` : ''}</div></div>
       <p class="sub">You see what you got right at the end. Take a break anytime: ${cfg.clock ? 'the clock stops and ' : ''}your place is saved.</p>
       <div class="row">${mid ? `<button class="btn primary" data-action="cgt-go" autofocus>CONTINUE · ${n} of ${TOTAL} done</button><button class="btn small" data-action="cgt-new">Start over</button>` : `<button class="btn primary" data-action="cgt-new" autofocus>START THE TEST</button>`}${T.done ? '<button class="btn small" data-action="cgt-res">Last results</button>' : ''}<button class="btn small" data-action="cgt-set">⚙ Test settings</button><button class="btn ghost small" data-action="go-study" data-back>Back</button></div>
       <p class="disc-s">Unofficial practice. Not made by or connected to the publisher of the CogAT.</p>`, 'top', 'cogtest');
@@ -21375,7 +21379,7 @@ const CogTest = (() => {
       <div class="cgt-set"><span>Questions in each</span><div class="row seg">${seg('n', SIZES.map(x => [x, x === 18 ? '18 (real test)' : x]))}</div>
       <span>Clock</span><div class="row seg">${seg('clock', [[1, 'Real test times'], [0, 'No clock']])}</div>
       <span>Read out loud</span><div class="row seg">${seg('read', Object.entries(READ))}</div></div>
-      <p class="sub"><b>${tot} questions${C.clock ? ` · about ${P.reduce((t, x) => t + x.min, 0)} minutes` : ''} · 100% wins ${cash(share(50000, tot))}</b>${mid ? '<br>The test you already started keeps its old settings.' : ''}</p>
+      <p class="sub"><b>${tot} questions${C.clock ? ` · about ${P.reduce((t, x) => t + x.min, 0)} minutes` : ''} · 100% wins ${cash(prizeOf(100, P.length, C.n))}</b>${real(P.length, C.n) ? '' : '<br>The $50,000 prize needs 6 or more categories with 18 questions each.'}${mid ? '<br>The test you already started keeps its old settings.' : ''}</p>
       <div class="row"><button class="btn primary" data-action="cogtest" data-back>DONE</button><button class="btn small" data-action="cgt-def">Reset</button></div>`, 'top', 'cogtest-set');
   }
   const keepSet = b => { try { localStorage.setItem(key('cogset'), JSON.stringify(C)); } catch (e) { } const at = b ? JSON.stringify(Object.assign({}, b.dataset)) : ''; settings(); setTimeout(() => { const x = [...document.querySelectorAll('.screen [data-action]')].find(y => JSON.stringify(Object.assign({}, y.dataset)) === at); if (x) x.focus({ preventScroll: true }); }, 5); };
@@ -21405,13 +21409,13 @@ const CogTest = (() => {
   }
   function finish() {
     if (T.done) { results(); return; }
-    const right = Q.q.filter((q, i) => q.a === T.ans[i]).length, pct = pctOf(right); T.done = 1; T.part = PARTS.length - 1; T.right = right; T.pct = pct; T.pay = prizeOf(pct, TOTAL); T.hist.push({ pct, right, at: Date.now() }); T.hist = T.hist.slice(-20); save();
+    const right = Q.q.filter((q, i) => q.a === T.ans[i]).length, pct = pctOf(right); T.done = 1; T.part = PARTS.length - 1; T.right = right; T.pct = pct; T.pay = prizeOf(pct, PARTS.length, N); T.cap = 0; if (T.pay >= BIG) { if (wonBig()) { T.pay = PRIZES.find(z => z[1] < BIG)[1]; T.cap = 1; } else { const s = Shop.data(who); if (s) s.cogBig = Stats.today(); } } T.hist.push({ pct, right, at: Date.now() }); T.hist = T.hist.slice(-20); save();
     hushMusic(false); if (T.pay) { Shop.note(Shop.give(who, T.pay)); UI.setPlayerChip(App.avatar); } results(); Sound.sfx(T.pay ? 'fanfare' : 'chime');
   }
   const missed = () => Q.q.map((q, i) => i).filter(i => Q.q[i].a !== T.ans[i]);
   function results() {
     const m = missed().length;
-    UI.show(`<h2>${T.pct}%</h2><p class="sub"><b>${T.right} of ${TOTAL} right</b>${T.pay ? ` · you won <b class="cgt-win">${cash(T.pay)}</b>` : ' · prizes start at 95%'}</p>
+    UI.show(`<h2>${T.pct}%</h2><p class="sub"><b>${T.right} of ${TOTAL} right</b>${T.pay ? ` · you won <b class="cgt-win">${cash(T.pay)}</b>${T.cap ? "<br>You already won today's big prize. The next one is tomorrow." : ''}` : ' · prizes start at 95%'}</p>
       <div class="results-box cgt-res">${PARTS.map((p, i) => { const r = Q.q.slice(i * N, i * N + N).filter((q, j) => q.a === T.ans[i * N + j]).length, o = T.cfg.clock ? T.used[i] - p.min * 60 : 0; return `<div class="cgt-line"><span>${p.n}</span><i><u style="width:${r / N * 100}%"></u></i><span><b>${r} / ${N}</b></span><span>${mmss(T.used[i])}${o >= 1 ? ` <em>(${mmss(o)} over)</em>` : ''}</span></div>`; }).join('')}</div>
       <div class="row">${m ? `<button class="btn primary" data-action="cgt-rev" data-i="0" autofocus>SEE THE ${m} MISSED</button>` : ''}<button class="btn small" data-action="cogtest" data-back ${m ? '' : 'autofocus'}>Done</button></div>`, 'top', 'cogtest');
   }
