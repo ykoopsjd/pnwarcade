@@ -4450,12 +4450,14 @@ const PARTS = [
   { id: 'sw_lz3', cat: 'Engine swaps', name: 'LS3 swap (V8)', d: 'Lots of power right away. Up to 1,250 wheel hp built. Your bolt-ons stay, the inside starts over.', price: 22000, mins: 3600, kind: 'engine', eng: 'lz3' },
   { id: 'sw_2jc', cat: 'Engine swaps', name: '2JZ swap (inline-6)', d: 'Loves boost. Up to 1,400 wheel hp built. Your bolt-ons stay, the inside starts over.', price: 25000, mins: 3600, kind: 'engine', eng: '2jc' },
   { id: 'sw_k24b', cat: 'Engine swaps', name: 'Billet K24 swap', d: 'A solid billet block. Up to 1,700 wheel hp built, the most there is. Your bolt-ons stay, the inside starts over.', price: 60000, mins: 3000, kind: 'engine', eng: 'k24b' },
-  { id: 'turbo', cat: 'Turbo', name: 'Turbo kit (stage 1)', d: 'Turbo, manifold, blow-off valve. Boost gauge added. 7 psi.', price: 6000, mins: 960 },
-  { id: 'inter', cat: 'Turbo', name: 'Front-mount intercooler', d: 'Cooler air, more power with a turbo.', price: 700, mins: 300, needs: 'turbo' },
-  { id: 'inject', cat: 'Turbo', name: 'Bigger injectors', d: 'More fuel for more boost.', price: 600, mins: 120, needs: 'turbo' },
-  { id: 't2', cat: 'Turbo', name: 'Turbo stage 2', d: 'Bigger turbo, 12 psi. More power, more lag.', price: 1500, mins: 480, needs: 'turbo&inter&inject' },
-  { id: 't3', cat: 'Turbo', name: 'Turbo stage 3', d: 'Bigger again, 18 psi. Lots of power, lots of lag.', price: 2500, mins: 600, needs: 't2&pistons&rods' },
-  { id: 't4', cat: 'Turbo', name: 'Turbo stage 4', d: 'Huge turbo, 25 psi. Big lag, big hit.', price: 4000, mins: 720, needs: 't3&sleeve' },
+  { id: 'turbo', cat: 'Turbo', name: 'Turbo kit (stage 1)', d: 'Turbo, manifold, blow-off valve. Boost gauge added. 7 psi.', price: 6000, mins: 960, kind: 'turbo', stage: 1 },
+  { id: 'inter', cat: 'Turbo', name: 'Front-mount intercooler', d: 'Cooler air, more power with a turbo. Stage 2 and up need it.', price: 700, mins: 300 },
+  { id: 'inject', cat: 'Turbo', name: 'Stage 2 injectors', d: 'Enough fuel for a stage 2 turbo.', price: 600, mins: 120, inj: 2 },
+  { id: 'inj3', cat: 'Turbo', name: 'Stage 3 injectors', d: 'Enough fuel for a stage 3 turbo, or a smaller one.', price: 1000, mins: 120, inj: 3 },
+  { id: 'inj4', cat: 'Turbo', name: 'Stage 4 injectors', d: 'Enough fuel for any turbo here.', price: 1600, mins: 120, inj: 4 },
+  { id: 't2', cat: 'Turbo', name: 'Turbo stage 2', d: 'Bigger turbo, 12 psi. More power, more lag.', price: 7500, mins: 480, kind: 'turbo', stage: 2, needs: 'inter&inject|inj3|inj4' },
+  { id: 't3', cat: 'Turbo', name: 'Turbo stage 3', d: 'Bigger again, 18 psi. Lots of power, lots of lag.', price: 10000, mins: 600, kind: 'turbo', stage: 3, needs: 'inter&inj3|inj4&pistons&rods' },
+  { id: 't4', cat: 'Turbo', name: 'Turbo stage 4', d: 'Huge turbo, 25 psi. Big lag, big hit.', price: 14000, mins: 720, kind: 'turbo', stage: 4, needs: 'inter&inj4&pistons&rods&sleeve' },
   { id: 'tr1', cat: 'Tires', name: 'Sport tires', d: '+3% grip: corners, launches and brakes.', price: 600, mins: 90, kind: 'tire' },
   { id: 'tr2', cat: 'Tires', name: 'Semi-slicks', d: '+6% grip.', price: 1500, mins: 90, kind: 'tire' },
   { id: 'tr3', cat: 'Tires', name: 'Race compound tires', d: '+9% grip. As sticky as it gets.', price: 3200, mins: 90, kind: 'tire' },
@@ -4467,8 +4469,8 @@ const PARTS = [
   { id: 'wt3', cat: 'Weight', name: 'Carbon panels', d: 'Same shape, a lot less metal. 5% lighter.', price: 4500, mins: 600 },
   { id: 'cage', cat: 'Weight', name: 'Roll cage', d: 'Adds 60 lb, but the body stops flexing: sharper and steadier.', price: 2200, mins: 1200 },
   { id: 'tray', cat: 'Weight', name: 'Flat underbody', d: 'Smooth floor, you cannot see it from outside. +2% grip and a bit more top speed.', price: 1300, mins: 360 },
-  { id: 'coil', cat: 'Suspension', name: 'Coilovers', d: 'Set the ride height, as low as the fenders allow. +5% grip.', price: 1600, mins: 360 },
-  { id: 'air', cat: 'Suspension', name: 'Air ride (air bags)', d: 'Aired up: stock height. Aired out: as low as it goes. +3% grip.', price: 4000, mins: 960 },
+  { id: 'coil', cat: 'Suspension', name: 'Coilovers', d: 'Set the ride height, as low as the fenders allow. +5% grip.', price: 1600, mins: 360, kind: 'susp' },
+  { id: 'air', cat: 'Suspension', name: 'Air ride (air bags)', d: 'Aired up: stock height. Aired out: as low as it goes. +3% grip.', price: 4000, mins: 960, kind: 'susp' },
   { id: 'plates', cat: 'Suspension', name: 'Front camber plates', d: 'Adjust front camber. Needs coilovers or air ride.', price: 350, mins: 120, needs: 'coil|air' },
   { id: 'flca', cat: 'Suspension', name: 'FLCA (front lower control arms)', d: 'More caster: sharper turn-in, +3% steering.', price: 600, mins: 180 },
   { id: 'ruca', cat: 'Suspension', name: 'RUCA (rear upper control arms)', d: 'Adjust rear camber.', price: 400, mins: 120 },
@@ -4482,14 +4484,14 @@ const PARTS = [
 const PART = Object.fromEntries(PARTS.map(p => [p.id, p])), INNER = new Set(PARTS.filter(p => p.inner).map(p => p.id));
 const ENGINES = { stock: { name: 'Stock engine', pow: 1, rev: 7500, fire: 2, cut: 0 }, k42: { name: 'K24', whp: 190, ceil: 1000, wt: 20, rev: 8800, fire: 2, cut: 500 }, '2jc': { name: '2JZ', whp: 235, ceil: 1400, wt: 230, rev: 7200, fire: 3, cut: 200 }, lz3: { name: 'LS3', whp: 380, ceil: 1250, wt: 120, rev: 6800, fire: 4, cut: -250 }, k24b: { name: 'Billet K24', whp: 260, ceil: 1700, wt: 10, rev: 9200, fire: 2, cut: 500 } };
 /* power = stock + (ceiling - stock) x how much of the build is done. Everything adds up to exactly 1. */
-const P_NA = { intake: .015, headers: .03, exhaust: .025, ecu: .03, eng1: .06, pistons: .02, rods: .02, sleeve: .03, eng3: .06, e85: .03 }, P_T = [0, .16, .26, .40, .57], P_BOOST = { inter: .03, inject: .03, e85: .05 };
+const P_NA = { intake: .015, headers: .03, exhaust: .025, ecu: .03, eng1: .06, pistons: .02, rods: .02, sleeve: .03, eng3: .06, e85: .03 }, P_T = [0, .16, .26, .40, .57], P_BOOST = { inter: .03, e85: .05 }, P_INJ = .03;   // any injector size that feeds the turbo adds the same; the size decides which turbo you can run
 const gaugePsi = (pf, b) => -10 + (pf.psi + 10) * b;   // what the boost gauge shows
 const T_LAG = [0, .45, .65, .9, 1.25], T_PSI = [0, 7, 12, 18, 25];
 const TUNE0 = { camF: 0, camR: 0, toeF: 0, toeR: 0, height: 0, offF: 0, offR: 0, dishF: 0, dishR: 0 };
 /* real race cars come maxed out (user, 2026-12-25): the body brings every bolt-on, the built motor, turbo, brakes, suspension, drivetrain, weight and tires for the motor it came with */
-const RACECAR = { fl5_gt: 'fl5' }, RACEPARTS = PARTS.filter(p => !p.kind && p.id !== 'air' && ['Engine', 'Turbo', 'Suspension', 'Brakes', 'Drivetrain', 'Weight', 'Tires'].includes(p.cat)).map(p => p.id);
+const RACECAR = { fl5_gt: 'fl5' }, RACEPARTS = PARTS.filter(p => p.id !== 'air' && ['Engine', 'Turbo', 'Suspension', 'Brakes', 'Drivetrain', 'Weight', 'Tires'].includes(p.cat)).map(p => p.id);
 function raceGive(c, id) { for (const b in RACECAR) if (RACECAR[b] === id && c.owned['k_' + b]) { const t = c.inst['k_' + b] || 0; for (const k of RACEPARTS) if (!c.owned[k] || (c.inst[k] || 0) > t) { c.owned[k] = true; c.inst[k] = t; } } }
-const freshCar = id => ({ owned: CAR[id].fturbo ? { turbo: true } : {}, inst: {}, wheel: 'stock', tires: null, kit: 'stock', engine: 'stock', glow: true, glowColor: '#b04cff', glowFx: 'solid', tune: Object.assign({}, TUNE0), setup: 'grip', aired: false, lug5: true, pv: 4, paint: { eg: '#1f6bff', zn6: '#f4f4f0', s13: '#ff7a1a', s14: '#8c1420', ae86: '#f4f4f0', ek9: '#f4f4f0', s15: '#9aa3ad', fk8: '#d8232f', fl5: '#f4f4f0', e30: '#d8232f', p930: '#121318', gs: '#121318', dc5: '#d8232f', fc: '#f4f4f0', e36: '#ffd21f', e46: '#1f6bff', gr86: '#d8232f', s2k: '#ffd21f', fd: '#ff7a1a', a80: '#ff7a1a', r34: '#1f4fc8', hako: '#cfd3da' }[id] || '#f4f4f0', rimColor: '#cfd3da' });
+const freshCar = id => ({ owned: CAR[id].fturbo ? { turbo: true } : {}, inst: {}, wheel: 'stock', tires: null, boost: null, susp: null, kit: 'stock', engine: 'stock', glow: true, glowColor: '#b04cff', glowFx: 'solid', tune: Object.assign({}, TUNE0), setup: 'grip', aired: false, lug5: true, pv: 4, paint: { eg: '#1f6bff', zn6: '#f4f4f0', s13: '#ff7a1a', s14: '#8c1420', ae86: '#f4f4f0', ek9: '#f4f4f0', s15: '#9aa3ad', fk8: '#d8232f', fl5: '#f4f4f0', e30: '#d8232f', p930: '#121318', gs: '#121318', dc5: '#d8232f', fc: '#f4f4f0', e36: '#ffd21f', e46: '#1f6bff', gr86: '#d8232f', s2k: '#ffd21f', fd: '#ff7a1a', a80: '#ff7a1a', r34: '#1f4fc8', hako: '#cfd3da' }[id] || '#f4f4f0', rimColor: '#cfd3da' });
 const CAR_KEYS = Object.keys(freshCar('eg'));   // these live on G for the car you are in, and in G.cars[id] for every car you own
 function fixGarage(g) {   // fill gaps, and bring a 0.3 save (one ZN6) over
   if (!g.cars) {
@@ -4507,6 +4509,7 @@ function fixGarage(g) {   // fill gaps, and bring a 0.3 save (one ZN6) over
       if (o.eng2) { give('pistons', 'rods'); delete o.eng2; delete c.inst.eng2; } if (o.t2 || o.t3 || o.t4) give('inter', 'inject'); if (o.t3 || o.t4) give('pistons', 'rods'); if (o.t4 || o.eng3) give('pistons', 'rods', 'sleeve');
       for (const e of ['k42', '2jc', 'lz3']) if (o['sw_' + e]) for (const k of INNER) if (o[k]) o[k + '@' + e] = true;
     } c.pv = 4; }
+    { const o = c.owned; if (o.t4) o.inj4 = o.inj4 || true; else if (o.t3 && !o.inj4) o.inj3 = o.inj3 || true; }   // turbos bought before there were injector sizes get the right one free
     c.tune = Object.assign({}, TUNE0, c.tune); if (CAR[id] && CAR[id].fturbo) { c.owned.turbo = true; delete c.inst.turbo; } raceGive(c, id); }
   { const c = g.cars.s13; if (c) { for (const b of ['s13_behr', 's13_ggrow']) { if (c.owned['k_' + b]) { delete c.owned['k_' + b]; g.cash = (g.cash || 0) + 500; } delete c.inst['k_' + b]; if (c.kit === b) c.kit = 'stock'; } } }   // removed kits
   const c = g.cars[g.car]; for (const k of CAR_KEYS) g[k] = c[k];
@@ -4526,11 +4529,17 @@ let G2 = null, P2LOOK = null;   // split-screen player 2's own garage (when sign
 const pk = id => INNER.has(id) && engineOn() !== 'stock' ? id + '@' + engineOn() : id;
 const has = id => { const k = pk(id); return !!G.owned[k] && !(G.inst[k] > Date.now()); };
 const needsMet = p => ADMIN || !p.needs || p.needs.split('&').every(q => q.split('|').some(has));
-const needsText = p => p.needs.split('&').filter(q => !q.split('|').some(has)).map(q => q.split('|').map(n => PART[n].name).join(' or ')).join(' + ');
-const turboOwned = () => has('t4') ? 4 : has('t3') ? 3 : has('t2') ? 2 : has('turbo') ? 1 : 0;
+const needsText = p => p.needs.split('&').filter(q => !q.split('|').some(has)).map(q => (PART[q.split('|')[0]].inj ? [PART[q.split('|')[0]].name] : q.split('|').map(n => PART[n].name)).join(' or ')).join(' + ');
+// one turbo at a time, and any stage can be the first one you buy (user, 2026-12-25). G.boost = the stage picked, 0 = none, nothing picked = the biggest that is ready
+const TB = ['', 'turbo', 't2', 't3', 't4'], turboOwned = () => G.boost === 0 && !CAR[G.car].fturbo ? 0 : G.boost && has(TB[G.boost]) ? G.boost : [4, 3, 2, 1].find(n => has(TB[n])) || 0;
+const injOn = () => has('inj4') ? 4 : has('inj3') ? 3 : has('inject') ? 2 : 0;   // the biggest set you have is the one on the car
+// a bigger turbo costs the difference to the biggest smaller one you already own
+const partCost = p => p.kind === 'turbo' ? p.price - Math.max(0, ...TB.map((id, n) => n && n < p.stage && G.owned[id] ? PART[id].price : 0)) : p.price;
+// one suspension at a time: 'stock', 'coil' or 'air'
+const suspOn = () => G.susp === 'stock' ? 'stock' : G.susp && has(G.susp) ? G.susp : has('air') ? 'air' : has('coil') ? 'coil' : 'stock', platesOn = () => has('plates') && suspOn() !== 'stock';
 const turboStage = () => Math.min(turboOwned(), has('pistons') && has('rods') ? has('sleeve') ? 4 : 3 : 2);   // a big turbo runs low boost until this motor can take it
 const lugNow = () => has('lug5') && G.lug5 && CONV5.has(G.car) ? 5 : CAR[G.car].lug;
-const rideOn = () => has('coil') || has('air');
+const rideOn = () => suspOn() !== 'stock';
 // one set of tires on the car at a time (user, 2026-12-25). G.tires = the set picked, 'stock' = the ones it came with, nothing picked yet = the stickiest set that is ready
 const tireOn = () => G.tires === 'stock' ? 'stock' : G.tires && has(G.tires) ? G.tires : ['tr3', 'tr2', 'tr1'].find(has) || 'stock';
 function wheelOn() { const p = PARTS.find(q => q.wheel === G.wheel); return p && has(p.id) && p.lug === lugNow() ? G.wheel : 'stock'; }
@@ -4544,9 +4553,9 @@ function lowest(body, offF, offR, camF, camR) {
   return Math.min(0, Math.max(k(b.F, offF, camF), k(b.R, offR, camR), .03 - b.zmin)) - b.lift;
 }
 function fitment() {   // the offsets and height actually on the car right now
-  const body = bodyOn(), b = BODIES[body], t = G.tune, camF = has('plates') ? t.camF : 0, camR = has('ruca') ? t.camR : 0;
+  const body = bodyOn(), b = BODIES[body], t = G.tune, camF = platesOn() ? t.camF : 0, camR = has('ruca') ? t.camR : 0;
   const offF = clamp(t.offF, -.05, offMax(b.F)), offR = clamp(t.offR, -.05, offMax(b.R)), low = lowest(body, offF - .03, offR - .03, camF, camR);
-  const height = has('air') ? (G.aired ? low : 0) : has('coil') ? clamp(t.height, low, .02) : 0;
+  const height = suspOn() === 'air' ? (G.aired ? low : 0) : suspOn() === 'coil' ? clamp(t.height, low, .02) : 0;
   let tuck = 0; while (tuck < .03 && lowest(body, offF - tuck, offR - tuck, camF, camR) > height + 1e-6) tuck += .005;   // going low pulls the wheels in a little, only as much as the fenders need
   return { body, b, offF: offF - tuck, offR: offR - tuck, camF, camR, low, height };
 }
@@ -4633,20 +4642,20 @@ const pw = (hp, lb) => 1.03 * Math.pow(hp / lb / (170 / 2758), .65);   // power 
 function playerPerf() {
   const base = CAR[G.car], ek = engineOn(), sw = ENGINES[ek], eng = ek === 'stock' ? Object.assign({}, ENGINES.stock, { name: base.motor, rev: base.rev, fire: base.fire }) : sw, kit = kitOn();
   const ts = turboStage(), sum = o => Object.keys(o).reduce((a, k) => a + (has(k) ? o[k] : 0), 0), fact = ek === 'stock' && base.fturbo;
-  const w0 = ek === 'stock' ? base.whp : sw.whp, span = (ek === 'stock' ? base.ceil : sw.ceil) - w0, na = sum(P_NA), bo = ts ? P_T[ts] + sum(P_BOOST) : 0, k0 = fact ? 1 / (1 - P_T[1]) : 1;
+  const w0 = ek === 'stock' ? base.whp : sw.whp, span = (ek === 'stock' ? base.ceil : sw.ceil) - w0, na = sum(P_NA), bo = ts ? P_T[ts] + sum(P_BOOST) + (injOn() ? P_INJ : 0) : 0, k0 = fact ? 1 / (1 - P_T[1]) : 1;
   const whp = w0 + span * (na + bo - (fact ? P_T[1] : 0)) * k0, off = fact ? w0 / 1.55 + span * na * k0 : w0 + span * na;   // off = before the turbo wakes up
   const lb = Math.round(base.wt * (1 - (has('wt1') ? .03 : 0) - (has('wt2') ? .04 : 0) - (has('wt3') ? .05 : 0)) + (has('cage') ? 60 : 0) + (base.drive === 'f' && has('awd') ? 180 : 0) + (sw.wt || 0)), lite = base.wt / lb;
   const camber = c => 1 + .03 * Math.min(Math.abs(c), 3) - .025 * Math.max(0, Math.abs(c) - 3.5);
   const t = G.tune, h = fitment().height, drv = base.drive === 'f' && has('awd') ? 'a' : base.drive, setup = drv === 'r' ? G.setup : 'grip', tire = { tr3: 1.09, tr2: 1.06, tr1: 1.03, stock: 1 }[tireOn()], body = kit ? kit.g : 1, tray = has('tray');
-  let grip = (has('coil') ? 1.05 : has('air') ? 1.03 : 1) * base.grip * body * (setup === 'drift' ? .94 : 1) * (has('rlca') ? 1.02 : 1) * tire * (has('cage') ? 1.015 : 1) * (tray ? 1.02 : 1) * Math.pow(lite, .2);
-  grip *= (camber(has('plates') ? t.camF : 0) + camber(has('ruca') ? t.camR : 0)) / 2 * (1 + Math.max(0, -h) * .4);
+  let grip = { coil: 1.05, air: 1.03, stock: 1 }[suspOn()] * base.grip * body * (setup === 'drift' ? .94 : 1) * (has('rlca') ? 1.02 : 1) * tire * (has('cage') ? 1.015 : 1) * (tray ? 1.02 : 1) * Math.pow(lite, .2);
+  grip *= (camber(platesOn() ? t.camF : 0) + camber(has('ruca') ? t.camR : 0)) / 2 * (1 + Math.max(0, -h) * .4);
   const pow = pw(off, lb), lagK = (has('ecu') ? .85 : 1) * (has('headers') ? .88 : 1), lsd = has('lsd');
   return realSpeed({
     pow, tGain: pw(whp, lb) / pow - 1, turbo: ts, lag: T_LAG[ts] * lagK, lagK, psi: T_PSI[ts], rev: eng.rev, eng, whp: Math.round(whp), lb, tq: Math.round(whp * 5252 / (eng.rev * .78)), body,
     drv, fwd: drv === 'f', setup, lsd,
     trac: (drv === 'a' ? 1.25 : drv === 'f' ? .93 : 1) * (lsd ? 1.08 : 1),   // how much of the grip can push the car forward
-    grip, steer: (has('flca') ? 1.03 : 1) * (has('coil') ? 1.02 : 1) * (has('cage') ? 1.02 : 1) * (1 + (has('tierod') ? -t.toeF : 0) * .2), stab: 1 + (has('cage') ? .12 : 0) + (has('rlca') ? .06 : 0) + (has('rtoe') ? .06 : 0) + (tray ? .06 : 0),
-    brake: (1 + (has('br1') ? .06 : 0) + (has('br2') ? .12 : 0)) * Math.pow(lite, .3) * (.5 + tire * .5) * (1 - .01 * Math.abs(has('plates') ? t.camF : 0)), driftK: 1 + (has('rtoe') ? t.toeR : 0) * .5,
+    grip, steer: (has('flca') ? 1.03 : 1) * (suspOn() === 'coil' ? 1.02 : 1) * (has('cage') ? 1.02 : 1) * (1 + (has('tierod') ? -t.toeF : 0) * .2), stab: 1 + (has('cage') ? .12 : 0) + (has('rlca') ? .06 : 0) + (has('rtoe') ? .06 : 0) + (tray ? .06 : 0),
+    brake: (1 + (has('br1') ? .06 : 0) + (has('br2') ? .12 : 0)) * Math.pow(lite, .3) * (.5 + tire * .5) * (1 - .01 * Math.abs(platesOn() ? t.camF : 0)), driftK: 1 + (has('rtoe') ? t.toeR : 0) * .5,
     gearK: has('trans') ? .93 : 1, shiftT: has('trans') ? .09 : .17, accK: has('trans') ? 1.06 : 1, tray,
     exhaust: has('exhaust'), headers: has('headers'), intake: has('intake'), manual: cfg.trans === 'manual'
   }, G.car, off, whp, lb, ek, eng.rev, kit ? kit.g : 1);
@@ -4654,7 +4663,7 @@ function playerPerf() {
 /* ---- stat card: real numbers, and bars that fill to this car's own best (everything bought = every bar full) ---- */
 const allParts = id => { const o = {}; for (const p of PARTS) if ((!p.car || p.car === id) && (!p.conv || CONV5.has(id)) && (!p.fwd || CAR[id].drive === 'f')) { o[p.id] = true; if (p.inner) for (const e in ENGINES) o[p.id + '@' + e] = true; } return o; };
 const showCar = (id, kit, full) => { const c = Object.assign({}, G, id === G.car && !kit ? {} : freshCar(id), { cars: G.cars, car: id }); if (kit) { c.owned = Object.assign({}, c.owned, { ['k_' + kit]: true }); c.kit = kit; }
-  if (full) { c.owned = allParts(id); c.inst = {}; c.engine = 'k24b'; c.kit = CAR[id].kits.slice().sort((a, b) => b[4] - a[4])[0]?.[0] || 'stock'; } return c; };
+  if (full) { c.owned = allParts(id); c.inst = {}; c.tires = c.boost = null; c.susp = 'coil'; c.engine = 'k24b'; c.kit = CAR[id].kits.slice().sort((a, b) => b[4] - a[4])[0]?.[0] || 'stock'; } return c; };
 const STATS = [['Acceleration', p => Math.pow(p.whp / p.lb, .5)], ['Launch', p => Math.pow(p.trac * p.grip, 2.2)], ['Top speed', p => Math.pow(p.topK, 2)], ['Cornering', p => Math.pow(p.grip, 3)], ['Steering', p => Math.pow(p.steer * Math.sqrt(p.grip), 4)], ['Braking', p => Math.pow(p.brake, 3)], ['Stability', p => Math.pow(p.stab, 3)], ['Aero', p => .12 + (p.body - 1) * 4 + (p.tray ? .1 : 0)], ['Response', p => Math.pow(.17 / p.shiftT / p.lagK * (p.intake ? 1.05 : 1), .9)], ['Drift', p => p.drv === 'r' ? .5 + (p.lsd ? .2 : 0) + (p.steer - 1) * 2 + (p.stab - 1) * .6 : 0]];
 const sprint = (p, mph) => { let v = 0, t = 0, b = 0; const cap = 6.3 * Math.pow(p.grip, 1.6) * p.trac; while (v < mph / MPH && t < 60) { b += ((v > 5 ? 1 : .4) - b) * .02 / Math.max(.02, p.lag || .02); v += (putDown(p.accK * p.wk * (1 + p.wg * b) / Math.max(v, 8.5) * clamp((p.vg - v) / 1.5 + .5, 0, 1), cap * (1 + v * v * 2e-5), p.drv) - ROLL - p.dk * v * v) * .02; t += .02; } return t; }, zero60 = p => sprint(p, 60);   // the same sums the car is driven with
 function statNow() { const v = gView && CAR[BODY_CAR[gView]] ? showCar(BODY_CAR[gView], CAR[gView] ? null : gView) : G, id = v.car; const now = asGarage(v, playerPerf), max = asGarage(showCar(id, null, true), playerPerf); return { id, v, now, max, bars: STATS.map(([n, f]) => [n, f(max) ? clamp(f(now) / f(max), 0, 1) : -1]) }; }
@@ -8577,26 +8586,27 @@ let gTab = 'Cars', gTimer = 0;
 const hrs = m => m < 60 ? m + ' min' : (m / 60) + (m === 60 ? ' hour' : ' hours');   // install times are what the job takes one person at home (user, 2026-12-24)
 const money = v => '$' + Math.round(v).toLocaleString();
 const mmss = ms => { const t = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(t / 3600); if (h > 23) return Math.floor(h / 24) + 'd ' + h % 24 + 'h'; const m = Math.floor(t % 3600 / 60), x = t % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); };
-const shopFee = p => Math.max(50, Math.ceil(p.price * .5 / 10) * 10);   // the shop does it right now, for half the part's price on top
-const rushCost = p => G.owner ? 0 : Math.max(50, Math.ceil(p.price * .5 * clamp((G.inst[pk(p.id)] - Date.now()) / (p.mins * 60000), 0, 1) / 10) * 10);
+const shopFee = p => Math.max(50, Math.ceil(partCost(p) * .5 / 10) * 10);   // the shop does it right now, for half the part's price on top
+const rushCost = p => G.owner ? 0 : Math.max(50, Math.ceil(partCost(p) * .5 * clamp((G.inst[pk(p.id)] - Date.now()) / (p.mins * 60000), 0, 1) / 10) * 10);
 function openGarage() { $('menu').classList.add('hidden'); $('garage').classList.remove('hidden'); renderGarage(); clearInterval(gTimer); gTimer = setInterval(tickGarage, 1000); }
 function setWheelView(w) { wView = w && w !== wView ? w : null; gView = null; $('gViewTag').classList.toggle('hidden', !wView); if (wView) { GRAB.to = vis.a + Math.PI / 2 - (innerWidth > 900 || innerWidth < innerHeight ? .3 : -.9); GRAB.v = 0; GRAB.rest = 8; } if (wView) $('gViewName').textContent = WHEEL_LIST.find(x => x[0] === wView)[1]; rebuildPlayerModel(); }
 function setView(b) { wView = null; gView = b && b !== gView ? b : null; $('gViewTag').classList.toggle('hidden', !gView); if (gView) { const c = CAR[BODY_CAR[gView]], k = c.kits.find(x => x[0] === gView); $('gViewName').textContent = !carOpen(c) ? '???' : c.code + (k ? ' \u00b7 ' + k[1] : ' \u00b7 stock'); } rebuildPlayerModel(); }
 const peekOff = () => { if (wView) setWheelView(null); if (glowPeek) { glowPeek = false; rebuildPlayerModel(); } };
 function closeGarage() { if (gView) setView(null); peekOff(); clearInterval(gTimer); $('garage').classList.add('hidden'); $('menu').classList.remove('hidden'); updateMenu(); }
-function equipped(p) { return p.kind === 'wheel' ? G.wheel === p.wheel : p.kind === 'tire' ? tireOn() === p.id : p.kind === 'engine' ? G.engine === p.eng : p.kind === 'kit' ? G.kit === p.body : p.kind === 'toggle' ? !!G.glow : p.kind === 'lug5' ? !!G.lug5 : false; }
+function equipped(p) { return p.kind === 'wheel' ? G.wheel === p.wheel : p.kind === 'tire' ? tireOn() === p.id : p.kind === 'turbo' ? turboOwned() === p.stage : p.kind === 'susp' ? suspOn() === p.id : p.kind === 'engine' ? G.engine === p.eng : p.kind === 'kit' ? G.kit === p.body : p.kind === 'toggle' ? !!G.glow : p.kind === 'lug5' ? !!G.lug5 : false; }
 const wheelViewBtn = p => `<button class="pbtn alt${wView === p.wheel ? ' ok' : ''}" data-wview="${p.wheel}">${wView === p.wheel ? 'Viewing' : 'View'}</button>`;
 function partRow(p) {
   let right; const K = pk(p.id);
-  if (!G.owned[K]) {
-    const ok = needsMet(p), afford = G.owner || G.cash >= p.price;
-    right = ADMIN ? `<button class="pbtn" data-buy="${p.id}" data-shop="1">Install</button>` : ok ? `<button class="pbtn" data-buy="${p.id}" ${afford ? '' : 'disabled'}>Do it myself ${money(p.price)}</button><button class="pbtn alt" data-buy="${p.id}" data-shop="1" ${G.owner || G.cash >= p.price + shopFee(p) ? '' : 'disabled'}>Shop, now ${money(p.price + shopFee(p))}</button>` : `<span class="lock">Needs ${needsText(p)}</span>`;
+  if (p.inj && injOn() > p.inj) right = '<span class="lock">Bigger ones are on</span>';
+  else if (!G.owned[K]) {
+    const ok = needsMet(p), cost = partCost(p), afford = G.owner || G.cash >= cost;
+    right = ADMIN ? `<button class="pbtn" data-buy="${p.id}" data-shop="1">Install</button>` : ok ? `<button class="pbtn" data-buy="${p.id}" ${afford ? '' : 'disabled'}>Do it myself ${money(cost)}</button><button class="pbtn alt" data-buy="${p.id}" data-shop="1" ${G.owner || G.cash >= cost + shopFee(p) ? '' : 'disabled'}>Shop, now ${money(cost + shopFee(p))}</button>` : `<span class="lock">Needs ${needsText(p)}</span>`;
   } else if (!has(p.id)) {
     right = `<span class="ptime" data-t="${K}">${mmss(G.inst[K] - Date.now())}</span><button class="pbtn alt" data-rush="${p.id}">Shop, now ${G.owner ? '(free)' : money(rushCost(p))}</button>`;
   } else if (p.kind) {
     right = equipped(p) ? `<button class="pbtn ok" data-use="${p.id}">${p.kind === 'toggle' || p.kind === 'lug5' ? 'On' : 'Using'}</button>` : `<button class="pbtn alt" data-use="${p.id}">${p.kind === 'toggle' || p.kind === 'lug5' ? 'Off' : 'Use'}</button>`;
   } else right = '<span class="pbtn ok" style="cursor:default">Installed</span>';
-  if (p.id === 'turbo' && CAR[G.car].fturbo) return `<div class="part"><div><div class="pn">Factory turbo (stage 1)</div><div class="pd">The ${CAR[G.car].code} came with it. 7 psi. Next step is stage 2.</div></div><div class="pb"><span class="pbtn ok" style="cursor:default">Installed</span></div></div>`;
+  if (p.id === 'turbo' && CAR[G.car].fturbo) return `<div class="part"><div><div class="pn">Factory turbo (stage 1)</div><div class="pd">The ${CAR[G.car].code} came with it. 7 psi.</div></div><div class="pb"><button class="pbtn ${equipped(p) ? 'ok' : 'alt'}" data-use="turbo">${equipped(p) ? 'Using' : 'Use'}</button></div></div>`;
   if (p.kind === 'kit' && !(has(p.id) && equipped(p))) right = `<button class="pbtn alt${gView === p.body ? ' ok' : ''}" data-view="${p.body}">${gView === p.body ? 'Viewing' : 'View'}</button>` + right;
   if (p.kind === 'wheel' && !(has(p.id) && equipped(p))) right = wheelViewBtn(p) + right;
   if (p.kind === 'toggle' && !has(p.id)) right = `<button class="pbtn alt${glowPeek ? ' ok' : ''}" data-peek="1">${glowPeek ? 'Viewing' : 'View'}</button>` + right;
@@ -8618,12 +8628,13 @@ function renderGarage() {
     h += `<div class="stats">${pf.whp} wheel hp${pf.turbo ? ' at ' + pf.psi + ' psi' : ''} &middot; ${pf.eng.name} &middot; ${pf.lb.toLocaleString()} lb</div>`;
     if (CAR[G.car].drive !== 'r') h += has('awd') && CAR[G.car].drive === 'f' ? '<div class="pd" style="margin-bottom:8px">All-wheel drive conversion: all four tires pull.</div>' : `<div class="pd" style="margin-bottom:8px">${CAR[G.car].drive === 'f' ? 'Front-wheel drive does not drift. It brakes deeper into corners, turns in on the hand brake, and its nitro fills faster.' : 'All-wheel drive barely slides. It launches the hardest, pulls out of corners early, and its nitro fills faster.'}</div>`;
     else h += `<div class="row"><label>Setup</label><div class="seg" id="gSetup"><button data-v="grip" class="${G.setup === 'grip' ? 'on' : ''}">Grip</button><button data-v="drift" class="${G.setup === 'drift' ? 'on' : ''}">Drift</button></div></div><div class="pd" style="margin-bottom:8px">${G.setup === 'drift' ? 'Drift: slides start easily and the car catches itself. A bit slower through corners.' : 'Grip: the fast way around. Races are won on clean lines, not drifting.'}${CAR[G.car].drive === 'f' ? ' This one is front-wheel drive: it only slides with the handbrake, and gas pulls it straight.' : ''}</div>`;
-    h += slider('camF', 'Front camber', 'plates', -5, 0, .1, '\u00b0');
+    h += has('plates') && !platesOn() ? '<div class="lock">Front camber: put your coilovers or air ride on first</div>' : slider('camF', 'Front camber', 'plates', -5, 0, .1, '\u00b0');
     h += slider('camR', 'Rear camber', 'ruca', -4, 0, .1, '\u00b0');
     h += slider('toeF', 'Front toe (- out / + in)', 'tierod', -.5, .5, .05, '\u00b0');
     h += slider('toeR', 'Rear toe (- out / + in)', 'rtoe', -.5, .5, .05, '\u00b0');
     const ft = fitment(), B = ft.b, rw = 'w_' + wheelOn(), cm = v => (v * 100).toFixed(1) + ' cm';
-    if (has('air')) h += `<div class="row"><label>Air ride</label><div class="seg" id="gAir"><button data-v="0" class="${G.aired ? '' : 'on'}">Air up</button><button data-v="1" class="${G.aired ? 'on' : ''}">Air out</button></div></div><div class="pd">Aired up is stock height. Aired out drops ${cm(-ft.low)} on this setup, as low as it goes before a tyre shows through a fender or the lip touches the road.</div>`;
+    if (suspOn() === 'air') h += `<div class="row"><label>Air ride</label><div class="seg" id="gAir"><button data-v="0" class="${G.aired ? '' : 'on'}">Air up</button><button data-v="1" class="${G.aired ? 'on' : ''}">Air out</button></div></div><div class="pd">Aired up is stock height. Aired out drops ${cm(-ft.low)} on this setup, as low as it goes before a tyre shows through a fender or the lip touches the road.</div>`;
+    else if (suspOn() === 'stock' && has('coil')) h += '<div class="lock">Ride height: put your coilovers or air ride on first</div>';
     else { if (has('coil')) G.tune.height = clamp(G.tune.height, ft.low, .02); h += slider('height', 'Ride height', 'coil', ft.low, .02, .005, ' cm', 100); if (has('coil')) h += `<div class="pd">Lowest for this body and wheel position: ${cm(ft.low)}.</div>`; }
     h += slider('offF', 'Front wheel offset (- tucked / + flush)', '', -.05, offMax(B.F), .005, ' cm', 100) + slider('offR', 'Rear wheel offset (- tucked / + flush)', '', -.05, offMax(B.R), .005, ' cm', 100);
     if (wheelOn() === 'stock') h += '<div class="lock">Wheel dish: needs aftermarket wheels</div>';
@@ -8647,6 +8658,10 @@ function renderGarage() {
     if (gTab === 'Body kits') h += `<div class="part"><div><div class="pn">Stock body</div><div class="pd">${CAR[G.car].code} as it came from the factory.</div></div><div class="pb"><button class="pbtn ${G.kit === 'stock' ? 'ok' : 'alt'}" data-kit="stock">${G.kit === 'stock' ? 'Using' : 'Use'}</button></div></div>`;
     if (gTab === 'Wheels') h += `<div class="part"><div><div class="pn">Stock wheels</div><div class="pd">The wheels it came with. The ${lugNow()}-lug wheels fit this car. The rest are at the bottom, just to look at.</div></div><div class="pb"><button class="pbtn ${G.wheel === 'stock' ? 'ok' : 'alt'}" data-wstock="1">${G.wheel === 'stock' ? 'Using' : 'Use'}</button></div></div>`;
     if (gTab === 'Tires') h += `<div class="part"><div><div class="pn">Stock tires</div><div class="pd">The tires it came with. One set goes on at a time; the ones you bought stay yours.</div></div><div class="pb"><button class="pbtn ${tireOn() === 'stock' ? 'ok' : 'alt'}" data-tstock="1">${tireOn() === 'stock' ? 'Using' : 'Use'}</button></div></div>`;
+    const none = (t, d, on, k) => `<div class="part"><div><div class="pn">${t}</div><div class="pd">${d}</div></div><div class="pb"><button class="pbtn ${on ? 'ok' : 'alt'}" data-${k}="1">${on ? 'Using' : 'Use'}</button></div></div>`;
+    if (gTab === 'Turbo' && !CAR[G.car].fturbo) h += none('No turbo', 'One turbo goes on at a time. Any stage can be your first, once the parts it needs are installed.', !turboOwned(), 'bstock');
+    if (gTab === 'Turbo' && CAR[G.car].fturbo) h += '<div class="pd" style="margin-bottom:8px">One turbo goes on at a time. Any stage can be your next, once the parts it needs are installed.</div>';
+    if (gTab === 'Suspension') h += none('Stock suspension', 'The springs it came with. Coilovers or air ride, one at a time; the ones you bought stay yours.', suspOn() === 'stock', 'sstock');
     if (gTab === 'Engine swaps') h += `<div class="part"><div><div class="pn">Stock engine</div><div class="pd">The engine it came with.</div></div><div class="pb"><button class="pbtn ${G.engine === 'stock' ? 'ok' : 'alt'}" data-estock="1">${G.engine === 'stock' ? 'Using' : 'Use'}</button></div></div>`;
     h += PARTS.filter(p => p.cat === gTab && (!p.car || p.car === G.car) && (!p.lug || p.lug === lugNow()) && (!p.conv || CONV5.has(G.car) && CAR[G.car].lug === 4) && (!p.fwd || CAR[G.car].drive === 'f')).sort((a, b) => (b.conv ? 1 : 0) - (a.conv ? 1 : 0)).map(partRow).join('');
     if (gTab === 'Wheels') h += `<div class="pd" style="margin:18px 0 4px;color:#ffd21f;font-weight:900;letter-spacing:1px">DOESN'T FIT THIS CAR, JUST TO LOOK AT</div>` + PARTS.filter(p => p.kind === 'wheel' && p.lug && p.lug !== lugNow()).map(p => `<div class="part"><div><div class="pn">${p.name}</div><div class="pd">${p.d}</div></div><div class="pb">${wheelViewBtn(p)}<span class="lock">${p.lug}-lug${p.lug === 5 && CONV5.has(G.car) && CAR[G.car].lug === 4 ? ', needs the 5-lug conversion' : ''}</span></div></div>`).join('');
@@ -8699,14 +8714,14 @@ $('gList').addEventListener('click', e => {
   if (b.parentElement.id === 'gSetup') G.setup = b.dataset.v;
   if (b.parentElement.id === 'gAir') { const v = b.dataset.v === '1'; if (v !== G.aired) { G.aired = v; Snd.init(); Snd.air(!v); airAnim = { from: player ? player.model.bodyY : 0, t: 0 }; } }
   if (d.buy && ADMIN) { const add = q => { if (q.needs) for (const n of q.needs.split('&')) { const o = n.split('|'); if (!o.some(has) && PART[o[0]]) add(PART[o[0]]); } const K = pk(q.id); G.owned[K] = true; G.inst[K] = 0; }; add(PART[d.buy]); }   // admin: whatever the part needs goes on with it
-  if (d.buy) { const p = PART[d.buy], cost = p.price + (d.shop ? shopFee(p) : 0); if (!G.owner) { if (G.cash < cost) return; G.cash -= cost; } { const K = pk(p.id); G.owned[K] = true; G.inst[K] = d.shop ? 0 : Date.now() + p.mins * 60000; }
-    if (p.kind === 'wheel') G.wheel = p.wheel; if (p.kind === 'tire') G.tires = p.id; if (p.kind === 'engine') G.engine = p.eng; if (p.kind === 'kit') G.kit = p.body; if (p.kind === 'toggle') G.glow = true; if (p.kind === 'lug5') G.lug5 = true;
+  if (d.buy) { const p = PART[d.buy]; if (!needsMet(p)) return; const cost = partCost(p) + (d.shop ? shopFee(p) : 0); if (!G.owner) { if (G.cash < cost) return; G.cash -= cost; } { const K = pk(p.id); G.owned[K] = true; G.inst[K] = d.shop ? 0 : Date.now() + p.mins * 60000; }
+    if (p.kind === 'wheel') G.wheel = p.wheel; if (p.kind === 'tire') G.tires = p.id; if (p.kind === 'turbo') G.boost = p.stage; if (p.kind === 'susp') G.susp = p.id; if (p.kind === 'engine') G.engine = p.eng; if (p.kind === 'kit') G.kit = p.body; if (p.kind === 'toggle') G.glow = true; if (p.kind === 'lug5') G.lug5 = true;
     toast(d.shop ? p.name + ' installed by the shop' : p.name + ': ' + hrs(p.mins) + ' of work. You can still race.'); }
   if (d.rush) { const p = PART[d.rush], cost = rushCost(p); if (!G.owner && G.cash < cost) { toast('Not enough cash for the shop'); return; } if (!G.owner) G.cash -= cost; G.inst[pk(p.id)] = 0; toast(p.name + ' installed'); }
   if (d.buy || d.rush) raceGive(G, G.car);
   if (d.rushall) { for (const k in G.owned) G.inst[k] = 0; toast('All installs finished'); }
-  if (d.use) { const p = PART[d.use]; if (p.kind === 'wheel') G.wheel = p.wheel; if (p.kind === 'tire') G.tires = p.id; if (p.kind === 'engine') G.engine = p.eng; if (p.kind === 'kit') G.kit = p.body; if (p.kind === 'toggle') G.glow = !G.glow; if (p.kind === 'lug5') G.lug5 = !G.lug5; }
-  if (d.kit) G.kit = 'stock'; if (d.wstock) G.wheel = 'stock'; if (d.tstock) G.tires = 'stock'; if (d.estock) G.engine = 'stock';
+  if (d.use) { const p = PART[d.use]; if (p.kind === 'wheel') G.wheel = p.wheel; if (p.kind === 'tire') G.tires = p.id; if (p.kind === 'turbo') G.boost = p.stage; if (p.kind === 'susp') G.susp = p.id; if (p.kind === 'engine') G.engine = p.eng; if (p.kind === 'kit') G.kit = p.body; if (p.kind === 'toggle') G.glow = !G.glow; if (p.kind === 'lug5') G.lug5 = !G.lug5; }
+  if (d.kit) G.kit = 'stock'; if (d.wstock) G.wheel = 'stock'; if (d.tstock) G.tires = 'stock'; if (d.bstock) G.boost = 0; if (d.sstock) G.susp = 'stock'; if (d.estock) G.engine = 'stock';
   if (b.parentElement.id === 'gTrans') { cfg.trans = b.dataset.v; saveCfg(); setSeg('optTrans', cfg.trans); }
   if (b.parentElement.id === 'gOwner') G.owner = b.dataset.v === '1';
   if (d.owncode) { if (hashCode($('ownCode').value) === OWNER_HASH) { G.ownerOK = true; G.owner = true; toast('Owner mode unlocked on this device'); } else { toast('Wrong code'); return; } }
