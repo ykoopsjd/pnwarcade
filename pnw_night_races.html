@@ -24,7 +24,7 @@ body.inmenu #exitBtn{display:none}
 .mBtn:hover,.mBtn:focus-visible{border-color:#2fd3ff;color:#fff;box-shadow:0 0 14px rgba(47,211,255,.45);outline:none}
 .mBtn.cyan{border-color:#2fd3ff;color:#fff;box-shadow:0 0 10px rgba(47,211,255,.25)}
 .mBtn.red{border-color:#c2365f;color:#ff8fae}.mBtn.red:hover{border-color:#ff3d6e;box-shadow:0 0 14px rgba(255,61,110,.45)}
-#meet{position:fixed;inset:0;z-index:6;touch-action:none;cursor:grab}#meet.hidden{display:none}#meetBtn{position:absolute;left:50%;bottom:max(64px,9vh);transform:translateX(-50%);font:900 italic 22px 'Arial Black',Arial,sans-serif;color:#fff;background:#ff3d8b;border:0;padding:14px 34px;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);cursor:pointer}@media (max-height:560px),(max-width:560px){#meetBtn{left:auto;right:18px;transform:none;bottom:52px;font-size:18px;padding:12px 24px}}#meetBtn:disabled{background:#3a4180;font-size:15px}#talkBox{position:absolute;left:50%;bottom:max(112px,17vh);transform:translateX(-50%);width:min(560px,86vw);box-sizing:border-box;background:rgba(10,12,34,.92);border-left:6px solid #ff3d8b;color:#fff;padding:14px 18px;font:600 18px/1.4 Arial,sans-serif;pointer-events:none}#talkBox.mine{border-left-color:#2fd3ff}#talkBox.hidden{display:none}#talkBox b{display:block;font-size:14px;color:#ff9cc4;margin-bottom:3px}#talkBox b:empty{display:none}#talkBox.mine b{color:#8fe4ff}#talkBox p{margin:0}
+#meet{position:fixed;inset:0;z-index:6;touch-action:none;cursor:grab}#meet.hidden{display:none}#meetBtn{position:absolute;left:50%;bottom:max(64px,9vh);transform:translateX(-50%);font:900 italic 22px 'Arial Black',Arial,sans-serif;color:#fff;background:#ff3d8b;border:0;padding:14px 34px;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);cursor:pointer}@media (max-height:560px),(max-width:560px){#meetBtn{left:auto;right:18px;transform:none;bottom:52px;font-size:18px;padding:12px 24px}}#meetBtn:disabled{background:#3a4180;font-size:15px}#talkBox{position:absolute;left:50%;bottom:max(112px,17vh);transform:translateX(-50%);width:min(560px,86vw);box-sizing:border-box;background:rgba(10,12,34,.92);border-left:6px solid #ff3d8b;color:#fff;padding:14px 18px;font:600 18px/1.4 Arial,sans-serif;pointer-events:none}#talkBox.mine{border-left-color:#2fd3ff}#talkBox.hidden{display:none}#talkBox b{color:#ff9cc4;margin-right:.4em}#talkBox b:empty{display:none}#talkBox.mine b{color:#8fe4ff}#talkBox p{display:inline;margin:0}
 #meetHelp{position:absolute;left:0;right:0;bottom:22px;text-align:center;font:700 13px Arial,sans-serif;color:#fff;text-shadow:0 1px 3px #000,0 0 6px #000}#meetRing{position:absolute;width:104px;height:104px;margin:-52px 0 0 -52px;border:3px solid rgba(255,255,255,.5);border-radius:50%;display:none;pointer-events:none}#meetRing.on{display:block}#meetKnob{position:absolute;left:28px;top:28px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.65)}#mModes{position:absolute;left:max(18px,3vw);top:50%;transform:translateY(-56%);display:flex;flex-direction:column;gap:12px;width:min(340px,30vw)}
 .mode{white-space:nowrap;display:flex;align-items:center;gap:14px;font:900 italic 17px "Arial Black",Arial,sans-serif;color:#dfe3ff;text-align:left;padding:15px 22px 15px 18px;background:linear-gradient(90deg,rgba(16,19,44,.94),rgba(16,19,44,.72));border:0;box-shadow:inset 0 0 0 2px #2a3166;clip-path:polygon(0 0,100% 0,calc(100% - 16px) 100%,0 100%);transition:transform .12s,box-shadow .12s,background .12s}
 .mode svg{width:24px;height:24px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -451,6 +451,7 @@ body.split #street,body.touch #street{top:152px;width:134px;font-size:12px}
       EG stock body: based on "1992 Honda Civic VX" by OUTPISTON (sketchfab.com), CC-BY-NC-SA-4.0.<br>
       Alley Cat: based on "1994 Honda Civic 1.5 V-TEC" by Ddiaz Design (sketchfab.com), CC-BY-NC-SA-4.0.<br>
       E30 M3 stock body: based on "[FREE] BMW M3 E30" by Martin Trafas (sketchfab.com), CC-BY-4.0.<br>
+      Brake calipers: from the E30 model above and the Battle Hornet model, slimmed and recolored, logos removed.<br>
       Lowrider Lynx: based on "BMW M3 Coupe (E30) [stance style]" by Myedsu (sketchfab.com), CC-BY-4.0.<br>
       930 stock body: based on "FREE 1975 Porsche 911 (930) Turbo" by Lionsharp Studios (sketchfab.com), CC-BY-4.0.<br>
       Raging Wild Boar: based on "Porsche 911 RAUH-Welt [FREE]" by autoNgraphic (sketchfab.com), CC-BY-4.0.<br>
@@ -3440,7 +3441,7 @@ const lampGlows = [];   // (LAMP_MATS above: things that glow at night)
       g.fillStyle = '#0b0d22'; g.fillRect(0, 0, 512, 64); g.fillStyle = '#ff3d8b'; g.fillRect(0, 0, 512, 6); g.fillRect(0, 58, 512, 6);
       g.font = 'italic 900 40px Arial Black, Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#ffffff'; g.fillText(text, 256, 34, 490);
     });
-    const gant = new THREE.Group(); gant.position.set(px[i], py[i], pz[i]); gant.rotation.y = ang[i]; scene.add(gant);
+    const gant = new THREE.Group(); gant.position.set(px[i], py[i], pz[i]); gant.rotation.y = ang[i]; scene.add(gant); if (CRZ) CRZ.arch = gant;
     for (const s of [1, -1]) { const p = inked(new THREE.BoxGeometry(.5, 7.5, .5), toon(0x2a2f48), .04); p.position.set(s * (HW + 1.1), 3.75, 0); gant.add(p); }
     const bm = [toon(0x0b0d22), toon(0x0b0d22), toon(0x0b0d22), toon(0x0b0d22), new THREE.MeshBasicMaterial({ map: banner }), new THREE.MeshBasicMaterial({ map: banner })];
     const b = inked(new THREE.BoxGeometry(HW * 2 + 2.8, 1.7, .4), bm, .05); b.position.y = 7.1; gant.add(b);
@@ -3598,7 +3599,7 @@ if (CRZ) {
   const GEN = (c, hex, n) => FL(c, '#d8d2c4', '#3a4a55', { hex, brick: 1, y0: 5, dy: 3.2, n, step: 3, w: 1.3, h: 1.8, sash: 1, split: 0, shop: 3.6, top: '#6a4a3c' });
   bld(L[5], 21, GEN('#9a5a48', 0x9a5a48, 5)); bld(L[34], 16, GEN('#a07a5c', 0xa07a5c, 3)); bld(L[36], 15, GEN('#8d8a80', 0x8d8a80, 3)); bld(L[35], 12, GEN('#a59a84', 0xa59a84, 2)); bld(L[25], 14, GEN('#b8b2a4', 0xb8b2a4, 3));
   // SOUTH: brown one-storey shop hall with the bright blue tile roof; apartments behind it
-  { const xs = L[10].map(p => p[0]), zs = L[10].map(p => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), z0 = Math.min(...zs), z1 = Math.max(...zs), h = 4.3;
+  { const xs = L[10].map(p => p[0]), zs = L[10].map(p => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), z0 = Math.min(...zs), z1 = Math.max(...zs), h = 4.3; CRZ.hall = [x0 - .3, x1 + .3, z0 - .3, z1 + .3];
     bld([[x0, z0], [x1, z0], [x1, z1], [x0, z1]], h, { wall: 0x7a6552, paint: P => { P.R('#7e6955', 0, 0, P.L, P.H); P.R('#5c5a57', 0, 0, P.L, .8); for (let x = 0; x < P.L; x += .9) for (let y = 0; y < .8; y += .27) P.R(P.r() < .5 ? '#6d6a66' : '#4c4a48', x + P.r() * .2, y, .8, .23); for (let x = 0; x < P.L; x += 4.1) P.R('#33261f', x, 0, .28, P.H); for (const y of [2.55, 3.25, .8]) P.R('#33261f', 0, y, P.L, .16); P.R('#33261f', 0, P.H - .25, P.L, .25);
       if (P.L > 35) { for (let i = 0; i < 3; i++) { P.R('#1d262c', .6 + i * 3.6, .9, 3.1, 2.3); P.LT('#ffd48a', .6 + i * 3.6, .9, 3.1, 2.3); P.LT('rgba(80,40,10,.5)', .6 + i * 3.6, .9, 3.1, .8); } P.R('#14181c', 15.5, 0, 1.2, 2.4); P.R('#8d7862', P.L / 2 + .6, 0, 1.6, 2.5); for (const x of [4, 13, 21.5, 30, 36]) P.LT('#fff6dc', x, P.H - .8, .55, .3); for (const x of [12.8, 18, 32]) P.R('#ececec', x, 1.9, .5, .5); } } }, { noRoof: true });
     const tile = canvasTex(256, 128, g => { g.fillStyle = '#1f55a8'; g.fillRect(0, 0, 256, 128); for (let y = 0; y < 128; y += 16) for (let x = 0; x < 256; x += 16) { g.fillStyle = ['#2563bd', '#1d4f9d', '#2a6cc8', '#1a4690'][(x * 7 + y * 3 >> 4) % 4]; g.beginPath(); g.ellipse(x + 8, y + 5, 7.4, 9, 0, 0, 7); g.fill(); g.fillStyle = 'rgba(8,18,50,.55)'; g.fillRect(x, y + 13, 16, 2); } }); tile.wrapS = tile.wrapT = THREE.RepeatWrapping;
@@ -3788,7 +3789,7 @@ function applyTOD(h) {
   SUN_DIR.set(-Math.cos(ang), el * .95, -.42 * Math.max(0, el)).normalize();
   SUN.visible = el > -.1; SUN.material.color.setHex(0xffffff).lerp(tc1.setHex(0xff8a3c), clamp(1 - el * 3, 0, 1));
   if (el > .06) LIGHT_DIR.set(SUN_DIR.x, Math.max(.32, SUN_DIR.y), SUN_DIR.z).normalize(); else LIGHT_DIR.copy(NIGHT_DIR);
-  { const k = 1 - .45 * todLamps; CHROME_M.color.setScalar(k); STEEL_M.color.setScalar(k * .95); }   // metal dims with the light
+  { const k = 1 - .45 * todLamps; CHROME_M.color.setScalar(k); STEEL_M.color.setScalar(1 - .5 * todLamps); }   // metal dims with the light
   if (typeof headL !== 'undefined') headL.intensity = 260 * (.35 + .65 * todLamps);
   if (CRZ) for (const f of CRZ.tods) f(todLamps);
   if (wxOn) WX.sky2(u);
@@ -4107,17 +4108,17 @@ function loadModel(id) {
     const buf = Uint8Array.from(atob(MDATA[id]), ch => ch.charCodeAt(0)).buffer; delete MDATA[id];
     const g = await GLOAD.parseAsync(buf, '');
     g.scene.traverse(o => { if (o.isMesh) o.geometry.userData.keep = true; });
-    return MODELS[id] = { near: g.scene.getObjectByName('Body') || g.scene.getObjectByName('Rim') || g.scene.getObjectByName('Rotor'), far: g.scene.getObjectByName('Far') };
+    return MODELS[id] = { near: g.scene.getObjectByName('Body') || g.scene.getObjectByName('Rim') || g.scene.getObjectByName('Rotor') || g.scene.getObjectByName('Caliper'), far: g.scene.getObjectByName('Far') };
   })().catch(e => { console.warn('model ' + id + ' did not load', e.message); delete MWAIT[id]; return null; }));
 }
 const rimId = look => look.wheel && look.wheel !== 'stock' ? 'w_' + look.wheel : 'st_' + (look.cop ? look.bodyId : BODY_CAR[look.bodyId] || 'eg');
 const BODY_CAR = {}; for (const c of CARS) { BODY_CAR[c.id] = c.id; for (const k of c.kits) BODY_CAR[k[0]] = c.id; }
-const loadLook = look => look.body === 'bun' ? Promise.resolve() : Promise.all([loadModel(look.bodyId), loadModel(rimId(look)), loadModel('rotor'), look.hood && loadArt(look.hood)]);
-await Promise.all([loadModel('eg'), loadModel('st_eg'), loadModel('rotor'), loadModel('zn6'), loadModel('st_zn6')]);
+const loadLook = look => look.body === 'bun' ? Promise.resolve() : Promise.all([loadModel(look.bodyId), loadModel(rimId(look)), loadModel('rotor'), loadModel('cal_four'), loadModel('cal_twin'), look.hood && loadArt(look.hood)]);
+await Promise.all([loadModel('eg'), loadModel('st_eg'), loadModel('rotor'), loadModel('cal_four'), loadModel('cal_twin'), loadModel('zn6'), loadModel('st_zn6')]);
 /* chrome + steel: a little mirror picture (sky above, dark ground line, light road) so lips and discs look like metal in this art style */
 const metalTex = (stops) => canvasTex(128, 128, (g, w, h) => { const r = g.createLinearGradient(0, 0, 0, h); stops.forEach(([p, c]) => r.addColorStop(p, c)); g.fillStyle = r; g.fillRect(0, 0, w, h); const q = g.createRadialGradient(42, 30, 2, 42, 30, 34); q.addColorStop(0, 'rgba(255,255,255,.95)'); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; g.fillRect(0, 0, w, h); });
 const CHROME_M = new THREE.MeshMatcapMaterial({ side: THREE.DoubleSide, matcap: metalTex([[0, '#ffffff'], [.3, '#d3e2f4'], [.44, '#8fa5bf'], [.5, '#1d2430'], [.56, '#39424f'], [.72, '#b9c3cf'], [1, '#f4f7fb']]) });
-const STEEL_M = new THREE.MeshMatcapMaterial({ side: THREE.DoubleSide, matcap: metalTex([[0, '#fbfcfd'], [.4, '#c3cad2'], [.52, '#7f8893'], [.62, '#a9b1ba'], [1, '#e3e7eb']]) });
+const STEEL_M = new THREE.MeshMatcapMaterial({ side: THREE.DoubleSide, matcap: metalTex([[0, '#d3d7dc'], [.4, '#a8aeb6'], [.52, '#737a83'], [.62, '#8f969f'], [1, '#bbc0c6']]) });
 const TIRE_GEO = {};
 function tireGeo(r, ri, hw) {   // rounded tyre around a rim (axle on x)
   const key = [r, ri, hw].map(v => v.toFixed(3)).join(); if (TIRE_GEO[key]) return TIRE_GEO[key];
@@ -4128,6 +4129,15 @@ function tireGeo(r, ri, hw) {   // rounded tyre around a rim (axle on x)
 /* dish: the outer lip gets longer or shorter and the spokes move in or out; the barrel stays one closed piece. d is in rim radii. */
 const DISH = new Map();
 const dishRange = (id, rimR) => { const m = RIMS[id]; if (!m || id.startsWith('st_')) return [0, 0]; const depth = (m.xmax - m.xf) * rimR; return [-Math.max(0, depth - .012), m.lip ? .05 : Math.min(.03, .008 + depth * .5)]; };
+/* where the back of a wheel's spokes is, between the hub and the barrel (2026-12-27: the rotors were cutting into the spokes) */
+const BACKG = new THREE.CircleGeometry(1, 28).rotateY(Math.PI / 2), BACKM = new THREE.MeshBasicMaterial({ color: 0x0b0c0f, side: THREE.DoubleSide }); BACKG.userData.keep = true;
+const SPOKEB = {}, BARREL = {}, PLATE = new Set(['st_ae86', 'st_ek9', 'st_mr2']), BLUECAL = new Set(['eg', 'eg_mod', 'ek9', 'ek9_mugen', 'ek9_spoon', 'em1', 'ef', 'crx', 'dc2', 'dc2_us', 'dc5', 'dc5_ings', 's2k', 's2k_pandem', 's2k_js', 'fit', 'cu2']);   // the older Hondas have blue calipers, everything else red
+function spokeBack(id) {
+  if (SPOKEB[id] != null) return SPOKEB[id]; const xf = RIMS[id].xf, B = Array(16).fill(9); let tight = 1; const v = [[], [], []];
+  MODELS[id].near.traverse(o => { if (!o.isMesh) return; const P = o.geometry.attributes.position, I = o.geometry.index, n = (I ? I.count : P.count) / 3;
+    for (let t = 0; t < n; t++) { for (let e = 0; e < 3; e++) { const j = I ? I.getX(t * 3 + e) : t * 3 + e; v[e][0] = P.getX(j); v[e][1] = P.getY(j); v[e][2] = P.getZ(j); }
+      for (let a = 0; a <= 3; a++) for (let b = 0; b <= 3 - a; b++) { const c = 3 - a - b, m = k => (v[0][k] * a + v[1][k] * b + v[2][k] * c) / 3, i = Math.floor(Math.hypot(m(1), m(2)) * 16), x = m(0); if (i > 3 && i < 12 && !(PLATE.has(id) && x < xf - .36)) B[i] = Math.min(B[i], x); if (i > 9 && i < 15 && x < -.3) tight = Math.min(tight, i / 16); } } });
+  BARREL[id] = tight; const m = Math.min(...B); return SPOKEB[id] = m < 9 ? m : xf - .22; }
 function dishGeo(geo, id, d) {
   if (Math.abs(d) < .002) return geo;
   const key = geo.uuid + d.toFixed(3); if (DISH.has(key)) return DISH.get(key);
@@ -4139,7 +4149,7 @@ const LINE_GREY = new THREE.LineBasicMaterial({ color: 0x8b92a0, transparent: tr
 const PANEL = new WeakMap();
 function panelLines(mesh) {   // the open edges of each panel (doors, hood, bumpers, fenders) + sharp creases
   let g = PANEL.get(mesh.geometry);
-  if (!g) { g = new THREE.EdgesGeometry(mesh.geometry, 48); g.userData.keep = true; PANEL.set(mesh.geometry, g); }
+  if (!g) { g = new THREE.EdgesGeometry(mesh.geometry, 48); { const A = g.attributes.position.array; for (let i = 0; i < A.length; i++) if (A[i] !== A[i]) A[i] = 0; } g.userData.keep = true; PANEL.set(mesh.geometry, g); }
   const l = new THREE.LineSegments(g, LINE_GREY); l.scale.setScalar(1.0015); mesh.add(l);
 }
 function buildModel(look, ghost, out, root, body, mat, basic, glowM) {
@@ -4171,7 +4181,12 @@ function buildModel(look, ghost, out, root, body, mat, basic, glowM) {
     const putRim = (src, grp) => { const c = src.clone(true); c.traverse(o => { if (!o.isMesh) return; o.geometry = dishGeo(o.geometry, ri, dish); o.material = rimMat(o.material.name); o.castShadow = !ghost; }); c.scale.set(rimR * xs, rimR, rimR); c.position.x = shift; grp.add(c); };
     const wn = new THREE.Group(), wf = new THREE.Group(); flip.add(wn, wf); out.near.push(wn); out.far.push(wf); wf.visible = false;
     putRim(MODELS[ri].near, wn); if (MODELS[ri].far) putRim(MODELS[ri].far, wf);
-    if (MODELS.rotor) { const face = shift + (RM.xf - dish) * rimR * xs; const r = MODELS.rotor.near.clone(true); r.traverse(o => { if (o.isMesh) { o.material = ghost ? M('rotor', 0xb4b9c1) : STEEL_M; o.castShadow = false; } }); r.scale.setScalar(Rt * .97); r.position.x = Math.min(0, face - Rt * .3); wn.add(r); }   // steel discs, never the rim colour
+    if (MODELS.rotor) {   // the disc sits behind the spokes of this very wheel, the caliper stands still on it
+      const back = spokeBack(ri), DR = rimR * Math.min(.64, (BARREL[ri] - .02) / 1.2), four = !BLUECAL.has(id), cal = !ghost && MODELS[four ? 'cal_four' : 'cal_twin'], face = shift + (back - dish) * rimR * xs - .007 - (cal ? DR * (four ? .03 : .1) : 0), q = DR / .57, r = MODELS.rotor.near.clone(true);
+      r.traverse(o => { if (o.isMesh) { o.material = ghost ? M('rotor', 0xb4b9c1) : STEEL_M; o.castShadow = false; } }); r.scale.set(q * .45, q, q); r.position.x = face - .235 * q * .45; wn.add(r);   // stainless steel, never the rim colour
+      if (cal) { const g = new THREE.Group(), k = cal.near.clone(true); k.traverse(o => { if (o.isMesh) { o.material = M('cal', four ? 0xc4161c : 0x4db4e6); o.castShadow = false; } }); k.position.x = face - DR * (four ? .19 : .16); k.scale.set(DR, DR, !four && sz < 0 ? -DR : DR); g.scale.set(sx, 1, 1); g.add(k); const b = new THREE.Mesh(BACKG, BACKM); b.scale.set(1, rimR * .9, rimR * .9); b.position.x = -hw * .88; g.add(b);   // dark behind the disc, so the far wheel does not show through
+        camb.add(g); out.near.push(g); }
+    }
     const tire = new THREE.Mesh(tireGeo(Rt, rimR, hw), M('tire', 0x15161b)); tire.castShadow = !ghost; flip.add(tire);
     out.wheels.push(spin); if (sz > 0) out.front.push(pivot);
   }
@@ -6233,7 +6248,7 @@ const CAST = {   // everybody: [body, wheel, paint, rim colour, extra]. Extra: x
   Desmond: ['dc2_us', 'vega', '#121318', '#c3c8cf'], Carter: ['ef', 'rivet', '#c81e2a', '#f4f4f0'], BJ: ['em1', 'moogen', '#c3c8cf', '#c3c8cf'], Sukhbir: ['ek9', 'ce82', '#1f8f5f', '#16171c'],
   Jose: ['fl5', 'ce82', '#8fc4ea', '#c3c8cf'], Andrei: ['dc5', 'te37', '#f4f4f0', '#f4f4f0'], Dan: ['r34_cwest', 'avx5', '#9be03a', '#c3c8cf'], Peter: ['gr86', 'ce82', '#1a2a5c', '#c3c8cf'],
   Yev: ['eg_mod', 'ce82', '#121318', '#8a5a2c', 'x'], Marvin: ['s14_dbz', 'prot', '#121318', '#cfd3da'], Minh: ['fl5', 'te073', '#d8232f', '#16171c'], Tom: ['e30', 'ml', '#c3c8cf', '#eef2f8'],
-  Toto: ['ek9_mugen', 'te37', '#4d5158', '#f5cf12'], Ken: ['ek9', 'vega', '#c3c8cf', '#d6a93b'], Terry: ['fk8', 'te37', '#c3c8cf', '#d6a93b'], Josh: ['dc2', 'te37', '#c81e2a', '#c3c8cf'],
+  Toto: ['ek9_mugen', 'te37', '#83888f', '#f5cf12'], Ken: ['ek9', 'vega', '#c3c8cf', '#d6a93b'], Terry: ['fk8', 'te37', '#c3c8cf', '#d6a93b'], Josh: ['dc2', 'te37', '#c81e2a', '#c3c8cf'],
   Dennis: ['e46', 'stock', '#c3c8cf', '#cfd3da'], Alex: ['eg_mod', 'moogen', '#1f6bff', '#cfd3da'], Sara: ['eg_mod', 'moogen', '#ff6fae', '#f4f4f0'], Tai: ['ek9', 'ce82', '#3a3f4a', '#8a5a2c'],
   Kwan: ['e46_pandem', 'ml', '#c81e2a', '#eef2f8'], 
   
@@ -6911,7 +6926,7 @@ const TRAF = CRZ && (() => {
   function draw() {
     nearHud(); if (!ready) return; for (const t of T) t.n = t.f = 0; const nr = Math.max(26, nearR), cams = splitOn ? [camera1, camera2] : [camera1];
     const put = (x, y, z, a, k, p = 0) => { let d = 1e9; for (const c of cams) d = Math.min(d, c.position.distanceTo(cp.set(x, y, z))); if (d > 950) return; const t = KIND[k % KIND.length], near = d < nr && t.n < 26; if (!near && t.f >= CAP) return; const i = near ? t.n++ : t.f++; M4.position.set(x, y, z); M4.rotation.set(p, a, 0); M4.updateMatrix(); const g = near ? t.near : t.far; for (const q in g) g[q].setMatrixAt(i, M4.matrix); g.paint.setColorAt(i, t.cols[(k >> 3) % t.cols.length]); };
-    for (const q of park) put(q[0], CRZ.Y + .03, q[1], q[2], q[3]);
+    if (state === 'walk') { for (const q of STREET.cars) if (!q.show) put(q.x, CRZ.Y + .03, q.z, q.a, q.k); } else for (const q of park) put(q[0], CRZ.Y + .03, q[1], q[2], q[3]);
     if (on && (state === 'race' || state === 'done' || state === 'paused' || state === 'countdown') && player) for (const P of player2 ? [player, player2] : [player]) { const s = S(P); if (P === player2 && Math.abs(s - S(player)) < 1000) break;
       const at = (sT, lat, rot, k) => { const f = sT / DS, i = clamp(Math.floor(f), 0, N - 2), u = f - i, x = lerp(px[i], px[i + 1], u), z = lerp(pz[i], pz[i + 1], u); put(x + lx[i] * lat, lerp(py[i], py[i + 1], u) + .03, z + lz[i] * lat, ang[i] + rot, k, -Math.atan(slope[i])); };
       for (let l = 0; l < 5; l++) { const A = lanes[l]; for (let i = from(l, s - 320); i < A.length; i++) { const sT = A[i].s0 + V[l] * now; if (sT > s + 940) break; if (sT > S1 && sT - s > 260) { A[i].gone = 1; } if (A[i].gone || hits.has(A[i]) || sT > (CRZ.ci - 30) * DS) continue; at(sT, LAT[l], 0, A[i].k); } }
@@ -7035,9 +7050,9 @@ const PPL = (() => {
   function arm(o, s, up, fore) { const x = s === 'Left' ? 1 : -1, f = v => nrm([v[0] * x, -v[1], v[2]]); o.T[s + 'Arm'] = f(up); o.T[s + 'ForeArm'] = f(fore); }   // [out, forward, up]
   const swing = (o, s, a, b = .35, out = .2) => { o.T[s + 'Arm'] = nrm([(s === 'Left' ? 1 : -1) * out, -sn(a), -Math.cos(a)]); o.T[s + 'ForeArm'] = nrm([(s === 'Left' ? 1 : -1) * out * .4, -sn(a + b), -Math.cos(a + b)]); };
   const step = (o, t, k = 1) => { const a = t * TAU, L = sn(a) * .52 * k, Rr = -L, kn = p => -(.12 + .75 * Math.max(0, sn(p + 1.9))) * k; legs(o, L + .06, kn(a), Rr + .06, kn(a + Math.PI)); o.z = Math.abs(sn(a)) * .0; return a; };
-  /* a relaxed jog (user, 2026-12-24: "the way the player runs... dont make it look so goofy"). Hip and knee angles in degrees over one full step cycle, 0 = the foot lands */
+  /* a real run (user, 2026-12-27: "it looks like hes speed walking. he should look like hes running"). Hip and knee angles in degrees over one full cycle, 0 = the foot lands, .26 = it pushes off, both feet in the air until .5 */
   const curve = K => t => { t = (t % 1 + 1) % 1; const n = K.length; let i = 0; while (i < n - 1 && K[i + 1][0] <= t) i++; const p = j => { const m = Math.floor(j / n); const q = K[(j % n + n) % n]; return [q[0] + m, q[1]]; }, a = p(i - 1), b = p(i), c = p(i + 1), d = p(i + 2), h = c[0] - b[0], u = (t - b[0]) / h, m1 = (c[1] - a[1]) / (c[0] - a[0]) * h, m2 = (d[1] - b[1]) / (d[0] - b[0]) * h, u2 = u * u, u3 = u2 * u; return ((2 * u3 - 3 * u2 + 1) * b[1] + (u3 - 2 * u2 + u) * m1 + (3 * u2 - 2 * u3) * c[1] + (u3 - u2) * m2) * Math.PI / 180; };
-  const HIP = curve([[0, 27], [.14, 15], [.26, -3], [.38, -20], [.48, -17], [.6, 8], [.74, 34], [.86, 37]]), KNEE = curve([[0, 14], [.12, 30], [.24, 26], [.38, 14], [.5, 52], [.62, 88], [.74, 76], [.88, 28]]);
+  const HIP = curve([[0, 27], [.12, 2], [.26, -27], [.35, -29], [.47, -6], [.59, 30], [.71, 55], [.81, 56], [.92, 40]]), KNEE = curve([[0, 17], [.1, 36], [.19, 27], [.27, 14], [.38, 56], [.5, 104], [.6, 112], [.72, 86], [.84, 42], [.93, 18]]);
   const CLIPS = {
     idle: [4.2, t => { const o = base(), a = t * TAU; legs(o, .03, -.05, -.02, -.03, .1); body(o, sn(a) * .015, sn(a) * .05, sn(a) * .025, .04, sn(a + 1) * .22); swing(o, 'Left', .05 + sn(a) * .03, .28); swing(o, 'Right', .02 - sn(a) * .03, .3); return o; }],
     hips: [5, t => { const o = base(), a = t * TAU; legs(o, .06, -.08, -.04, -.02, .13); body(o, -.03, sn(a) * .06, .03 * sn(a), .02, sn(a) * .35); arm(o, 'Left', [.62, -.28, -.72], [-.6, .5, -.5]); arm(o, 'Right', [.62, -.28, -.72], [-.6, .5, -.5]); return o; }],
@@ -7047,6 +7062,7 @@ const PPL = (() => {
     nod: [3, t => { const o = base(), a = t * TAU; legs(o, .0, -.05, .05, -.1, .09); body(o, .03, .04 * sn(a), 0, .1 * Math.max(0, sn(a * 3)), .1 * sn(a)); swing(o, 'Left', .1, .3); arm(o, 'Right', [.2, .15, -.95], [-.3, .85, .1]); return o; }],
     call: [4.6, t => { const o = base(), a = t * TAU; legs(o, .05, -.08, -.03, -.03, .09); body(o, .03, sn(a) * .14, .03, .06, .1 + sn(a) * .2); arm(o, 'Right', [.55, .42, -.62], [-.16, .1, 1]); arm(o, 'Left', [.25, .1, -.95], [.05, .7, .1 + .5 * sn(a * 2)]); o.ph = 1; return o; }],
     text: [5, t => { const o = base(), a = t * TAU; legs(o, .03, -.05, -.02, -.03, .08); body(o, .07, 0, .02 * sn(a), .36, 0); arm(o, 'Right', [.2, .3, -.93], [-.42, .84, .34 + .02 * sn(a * 9)]); arm(o, 'Left', [.2, .3, -.93], [-.45, .84, .3 + .03 * sn(a * 8)]); o.ph = 1; return o; }],
+    shoot: [3, t => { const o = base(), a = t * TAU; legs(o, .16, -.22, -.12, -.06, .12); body(o, .08, sn(a) * .12, 0, .02, 0); arm(o, 'Right', [.2, .7, -.6], [-.5, .3, .8]); arm(o, 'Left', [.2, .7, -.6], [-.5, .3, .8]); return o; }],
     photo: [4, t => { const o = base(), a = t * TAU; legs(o, .12, -.2, -.1, -.05, .1); body(o, .03, sn(a) * .22, 0, .02, 0); arm(o, 'Right', [.12, .78, -.05], [-.2, .72, .62]); arm(o, 'Left', [.12, .78, -.08], [-.22, .72, .6]); o.ph = 1; return o; }],
     wave: [1.5, t => { const o = base(), a = t * TAU; legs(o, .03, -.05, -.02, -.03, .1); body(o, 0, .04 * sn(a), .05 * sn(a), 0, 0); arm(o, 'Right', [.72, .1, .7], [.42 * sn(a * 2) - .05, .15, 1]); swing(o, 'Left', .05, .3); return o; }],
     cheer: [.95, t => { const o = base(), a = t * TAU, h = Math.max(0, sn(a)); legs(o, .1 + .25 * (1 - h), -.2 - .5 * (1 - h), .1 + .25 * (1 - h), -.2 - .5 * (1 - h), .12); body(o, .04, 0, .05 * sn(a), -.14, 0); arm(o, 'Right', [.42, .1, .8 + .2 * h], [.1 + .2 * sn(a), .1, 1]); arm(o, 'Left', [.42, .1, .8 + .2 * h], [.1 - .2 * sn(a), .1, 1]); o.z = h * .17; return o; }],
@@ -7059,8 +7075,8 @@ const PPL = (() => {
     leash: [1.16, t => { const o = base(), a = step(o, t, .92); body(o, .02, -sn(a) * .05, 0, .1, 0); swing(o, 'Left', -sn(a) * .42, .32); arm(o, 'Right', [.22, .28 + .05 * sn(a), -.92], [.02, .88, -.42]); return o; }],
     hold: [4.4, t => { const o = base(), a = t * TAU; legs(o, .04, -.06, -.03, -.03, .09); body(o, .05, .05 * sn(a), 0, .16, .15 * sn(a)); swing(o, 'Left', .05, .3); arm(o, 'Right', [.22, .25, -.92], [.02, .88, -.42]); return o; }],
     lean: [6, t => { const o = base(), a = t * TAU; legs(o, .34, -.12, .26, -.42, .06); body(o, -.2, 0, 0, .12, .3 * sn(a)); arm(o, 'Left', [.3, .3, -.88], [-.94, .3, .1]); arm(o, 'Right', [.3, .22, -.9], [-.94, .28, .02]); return o; }],
-    run: [.68, t => { const o = base(), a = t * TAU, s = Math.cos(a - .25); legs(o, HIP(t), -KNEE(t), HIP(t + .5), -KNEE(t + .5), .05); body(o, .11, s * -.11, 0, -.04, s * .06);
-      const el = (side, w) => { const x = side === 'Left' ? 1 : -1, up = -.12 + w * .46, f = up + 1.42 + w * .12; o.T[side + 'Arm'] = nrm([x * .2, -sn(up), -Math.cos(up)]); o.T[side + 'ForeArm'] = nrm([x * (-.12 - .12 * Math.max(0, w)), -sn(f), -Math.cos(f)]); }; el('Left', -s); el('Right', s); o.z = .035 * Math.max(0, Math.cos(2 * (a - TAU * .45))); return o; }],
+    run: [.6, t => { const o = base(), a = t * TAU, s = Math.cos(a - .25); legs(o, HIP(t), -KNEE(t), HIP(t + .5), -KNEE(t + .5), .05); body(o, .2, s * -.17, 0, -.1, s * .1);
+      const el = (side, w) => { const x = side === 'Left' ? 1 : -1, up = -.16 + w * .78, f = up + 1.62 + w * .16; o.T[side + 'Arm'] = nrm([x * .2, -sn(up), -Math.cos(up)]); o.T[side + 'ForeArm'] = nrm([x * (-.12 - .12 * Math.max(0, w)), -sn(f), -Math.cos(f)]); }; el('Left', -s); el('Right', s); o.fly = [.26, .5, .05, .075]; return o; }],
     /* Binh: thigh, knee and foot height match the chair in people/looks.js */
     sit: [4.4, t => { const o = base(), a = t * TAU; legs(o, 1.5, -1.42, 1.5, -1.42, .1); body(o, .02 + sn(a) * .015, sn(a) * .06, 0, .03, sn(a + 1) * .3); arm(o, 'Left', [.3, .12, -.94], [-.3, .92, -.25]); arm(o, 'Right', [.3, .12, -.94], [-.3, .92, -.25 + .12 * Math.max(0, sn(a * 2))]); o.z = .1; return o; }],
     roll: [1.5, t => { const o = base(), a = t * TAU, s = sn(a), c = Math.cos(a); legs(o, 1.5, -1.42, 1.5, -1.42, .1); body(o, .1 + .07 * s, 0, 0, -.06, 0); for (const q of ['Left', 'Right']) arm(o, q, [.42, -.45 + .42 * s, -.85], [.12, .55 + .3 * s, -.75 - .1 * c]); o.z = .1; return o; }]
@@ -7069,11 +7085,11 @@ const PPL = (() => {
   function poseTex(sk) {   // all poses of one skeleton -> a float picture: 3 texels per bone, one row per moment
     const B = sk.bones, H = NAMES.length * FR, D = new Float32Array(SLOT * 3 * H * 4), dir = B.map(b => new V3(...b.dir)), h = B.map(b => new V3(...b.h)), I = B.reduce((a, b, i) => (a[b.n] = i, a), {}), ankles = [I.LeftFoot, I.RightFoot];
     const Q = B.map(() => new THREE.Quaternion()), X = B.map(() => new V3()), q0 = new THREE.Quaternion(), v = new V3(), m = new THREE.Matrix4();
-    NAMES.forEach((n, ci) => { for (let f = 0; f < FR; f++) {
-      const o = CLIPS[n][1](f / FR), row = ci * FR + f;
-      B.forEach((b, i) => { const pq = b.p >= 0 ? Q[b.p] : q0.identity(); if (o.R[b.n]) Q[i].copy(o.R[b.n]); else if (o.T[b.n]) { v.copy(dir[i]).applyQuaternion(pq); Q[i].setFromUnitVectors(v, new V3(...o.T[b.n]).normalize()).multiply(pq); } else Q[i].copy(pq);
-        if (b.p >= 0) X[i].copy(h[i]).sub(h[b.p]).applyQuaternion(Q[b.p]).add(X[b.p]); else X[i].copy(h[i]); });
-      const drop = Math.min(...ankles.map(i => X[i].z)) - sk.footZ - o.z;
+    const pose = o => { B.forEach((b, i) => { const pq = b.p >= 0 ? Q[b.p] : q0.identity(); if (o.R[b.n]) Q[i].copy(o.R[b.n]); else if (o.T[b.n]) { v.copy(dir[i]).applyQuaternion(pq); Q[i].setFromUnitVectors(v, new V3(...o.T[b.n]).normalize()).multiply(pq); } else Q[i].copy(pq);
+        if (b.p >= 0) X[i].copy(h[i]).sub(h[b.p]).applyQuaternion(Q[b.p]).add(X[b.p]); else X[i].copy(h[i]); }); return Math.min(...ankles.map(i => X[i].z)) - sk.footZ; };
+    NAMES.forEach((n, ci) => { const F = CLIPS[n][1](0).fly, low = F && [pose(CLIPS[n][1](F[0])) - F[3], pose(CLIPS[n][1](F[1]))]; for (let f = 0; f < FR; f++) {
+      const o = CLIPS[n][1](f / FR), row = ci * FR + f, own = pose(o), h2 = f / FR % .5, u = F ? (h2 - F[0]) / (F[1] - F[0]) : -1;
+      const drop = u > 0 ? low[0] + (low[1] - low[0]) * u - F[2] * 4 * u * (1 - u) : F && h2 > .1 ? own - F[3] * ((h2 - .1) / (F[0] - .1)) ** 2 : own - o.z;
       const put = (s, q, p, off) => { m.makeRotationFromQuaternion(q); const e = m.elements, r = v.copy(off).applyQuaternion(q), tx = p.x - r.x, ty = p.y - r.y, tz = p.z - r.z - drop, k = (row * SLOT * 3 + s * 3) * 4; D.set([e[0], e[4], e[8], tx, e[1], e[5], e[9], ty, e[2], e[6], e[10], tz], k); };
       B.forEach((b, i) => put(i, Q[i], X[i], h[i])); const rh = I.RightHand, tip = new V3(...B[rh].t).sub(h[rh]).applyQuaternion(Q[rh]).add(X[rh]); put(HANG, q0.identity(), tip, new V3(...B[rh].t).add(new V3(0, 0, -.02)));
       if (o.ph) { put(PHONE, Q[rh], X[rh], h[rh]); } else for (let k = 0; k < 12; k++) D[(row * SLOT * 3 + PHONE * 3) * 4 + k] = 0;
@@ -7222,6 +7238,8 @@ const RIVALS = CRZ && (() => {
   }
   const V = { walk: 1.55, stroll: 1.06, walkcall: 1.13, walktext: .9 };
   function move(p, dt) {
+    if (p.roam) return roam(p, dt);
+    if (p.stay) { p.a += wrapA(p.a1 - p.a) * Math.min(1, dt * 4); if ((p.t -= dt) < 0) { p.t = 4 + Math.random() * 7; p.clip = p.rest[Math.random() * 3 | 0]; p.a1 = p.a + (Math.random() - .5) * .5; } return; }
     let near = false; for (const c of cars) if ((c.park ? c.park.t < c.park.T : !c.parked) && Math.hypot(c.vx, c.vz) > .5) { const d = Math.hypot(c.x - p.x, c.z - p.z); if (d < 9) near = true; }
     if (near && p.k > 0 && p.to > p.k) { const k = p.k; p.k = p.to; p.to = k; p.t = 0; }   // a car rolls in: back between the cars
     if (near && p.to === 1 && p.k === 0) p.t = Math.max(p.t, .6); if (p.t > 0) { p.t -= dt; const ta = Math.atan2(p.cx - p.x, p.cz - p.z) + (p.k === 3 ? .6 : 0); if (p.k > 1) p.a += wrapA(ta - p.a) * Math.min(1, dt * 4); return; }
@@ -7229,25 +7247,54 @@ const RIVALS = CRZ && (() => {
     if (d > v * dt + .02) { p.x += dx / d * v * dt; p.z += dz / d * v * dt; return; } p.x = T[0]; p.z = T[1]; const from = p.k; p.k = p.to; if (p.k === 0) p.to = 1; else if (p.k === 3) p.to = 2; else p.to = p.k === 1 ? from === 0 ? 2 : 0 : from === 3 ? Math.random() < .3 ? 1 : 3 : 3; if (p.k !== 1) { p.t = 2.5 + Math.random() * 5; p.clip = p.rest[Math.random() * 3 | 0]; p.sp = 1; }
   }
   const clear = () => { out.length = 0; };
+  /* user, 2026-12-27: half of the owners are at their own cars, the other half goes around looking at other people's */
+  const away = n => { if (!order_) guests(); return order_.indexOf(n) % 2 === 1; }, LOOK = ['nod', 'hips', 'armsx', 'talk', 'photo', 'idle', 'laugh', 'text']; let busy_ = 0;
+  const taken = (p, x, z) => [out, SPOTS.mid, SPOTS.lot, SPOTS.end, STREET.snap].some(L => L.some(q => q !== p && !q.hide && (Math.hypot(q.x - x, q.z - z) < .75 || q.way && q.way.length && Math.hypot(q.way[q.way.length - 1][0] - x, q.way[q.way.length - 1][1] - z) < .75)));
+  function visit(p, from) { const S = SPOTS.spots.filter(s => s[7] !== p.n && s !== p.at && (!from || Math.hypot(s[0] - p.x, s[1] - p.z) < 24)); for (let t = 0; t < 12 && S.length; t++) { const s = S[Math.random() * S.length | 0], v = STREET.view(s); if (v && !taken(p, v[0], v[1])) return [s, v]; } return null; }
+  function roam(p, dt) {
+    if (p.way && p.way.length) { p.clip = p.gait; p.sp = 1; STREET.along(p, dt, V[p.gait]); if (!p.way.length) { p.t = 6 + Math.random() * 12; p.t2 = 0; } return; }
+    p.v = 0; p.a += wrapA(Math.atan2(p.at[0] - p.x, p.at[1] - p.z) + p.off - p.a) * Math.min(1, dt * 4); if ((p.t2 -= dt) < 0) { p.t2 = 3 + Math.random() * 5; p.clip = LOOK[Math.random() * LOOK.length | 0]; p.sp = 1; p.off = (Math.random() - .5) * .5; }
+    if ((p.t -= dt) < 0) { if (busy_ > PPL.time.value - .15 && busy_ <= PPL.time.value) return; busy_ = PPL.time.value; p.t = 2; const q = visit(p, true), w = q && STREET.route([p.x, p.z], q[1]); if (w && w.length) { p.at = q[0]; p.way = w; } }
+  }
   const beat = () => typeof CR !== 'undefined' && CR && Array.isArray(CR.beat) ? CR.beat.map(key).filter(Boolean) : [];
   /* the car meet: who gets a spot. spots.js asks when it lays out the lot */
+  /* user, 2026-12-27: every racer is at the meet with his or her own car, the ones from your last Cruise closest, the rest around them and along the street. The Redline Mafia only comes after the story, or when one of them was in that Cruise */
+  const RED = new Set(['Roman', 'Joe', 'Dex', 'Cole', 'Troy', 'Marcus', 'Nico', 'Trent']); let order_ = null;
+  function guests() {
+    const ran = typeof CR !== 'undefined' && CR && Array.isArray(CR.ran) ? CR.ran.map(key).filter(Boolean) : [], A = [...new Set([...beat(), ...ran])], in_ = new Set(A), cr = typeof CR !== 'undefined' && CR;
+    if (!order_) order_ = Object.keys(CAST).map(n => [Math.random(), n]).sort((a, b) => a[0] - b[0]).map(a => a[1]); return A.concat(order_.filter(n => !in_.has(n) && !(RED.has(n) && cr && !cr.fin)));
+  }
   function park(spots) {
-    clear(); if (state !== 'walk') return; const B = beat().slice(0, isPhone ? 10 : 32), F = spots.map((s, i) => i).filter(i => spots[i][6] === 'stall').sort((a, b) => Math.hypot(spots[a][0] - 5492, spots[a][1] + 7590) - Math.hypot(spots[b][0] - 5492, spots[b][1] + 7590)); B.forEach((n, i) => { const s = spots[F[i]]; if (!s) return; s[7] = n; s[5] = 0; out.push(person(n, s[0], s[1], s[2], i)); }); if (B.length) load(B);
+    clear(); if (state !== 'walk') return; const B = guests().slice(0, isPhone ? 22 : 99), gate = s => Math.hypot(s[0] - 5492, s[1] + 7590) + (s[6] === 'street' ? 200 : 0), F = spots.map((s, i) => i).sort((a, b) => gate(spots[a]) - gate(spots[b])), got = [];
+    B.forEach((n, i) => { const s = spots[F[i]]; if (!s) return; s[7] = n; if (s[6] === 'stall') s[5] = 0; const p = person(n, s[0], s[1], s[2] + s[5], i); const q = away(n) && visit(p); if (q) { p.roam = 1; p.at = q[0]; p.x = q[1][0]; p.z = q[1][1]; p.y = CRZ.Y + (STREET.curb(p.x, p.z) ? .14 : .015); p.path = []; p.off = 0; p.t = 3 + Math.random() * 14; p.t2 = 0; p.a = Math.atan2(p.at[0] - p.x, p.at[1] - p.z); } else if (s[6] !== 'stall') stand(p, s, i); out.push(p); got.push(n); }); if (got.length) load(got);
   }
-  async function load(B) {   // their real cars, one after the other, each melted into a few meshes
-    if (loading) return; loading = 1; for (const n of B) { if (cars_.has(n)) continue; while (SPOTS.full < (isPhone ? 7 : 14) && state === 'walk') await new Promise(r => setTimeout(r, 200)); if (state !== 'walk') break; const a = castOf(n), look = castLook(a); try { await loadLook(look); if (!MODELS[look.bodyId]) continue; const m = makeCar(Object.assign({}, look, { paint: '#ffffff' })), d = { near: {}, far: {}, cols: [new THREE.Color(a[2])], n: 0, f: 0 }; m.body.position.y = m.bodyY;
-        for (const w of ['near', 'far']) { m.setLod(w === 'near'); const g = TRAF.bake(m.root); for (const k in g) { if (w === 'far' && k === 'ink') continue; const im = new THREE.InstancedMesh(g[k], TRAF.MAT[k], 1); im.count = 0; im.frustumCulled = false; im.castShadow = w === 'near' && k === 'paint'; if (k === 'paint') im.setColorAt(0, d.cols[0]); scene.add(im); d[w][k] = im; } } disposeModel(m); cars_.set(n, d); } catch (e) { console.warn('rival car', n, e.message); } await new Promise(r => setTimeout(r, 30)); } loading = 0;
+  /* not in a marked stall: there is no room to stroll behind the car, so the owner stands next to it and talks */
+  function stand(p, s, i) {
+    const a = s[2] + s[5], sn = Math.sin(a), cs = Math.cos(a), side = s[8] ? [s[8]] : i % 2 ? [1, -1] : [-1, 1]; let P = null;
+    for (const [r, f] of [...side.flatMap(k => [[1.35 * k, .4], [1.35 * k, -.9], [1.35 * k, 1.5]]), [0, 2.75], [0, -2.75], [.7, 2.8], [-.7, 2.8]]) { const x = s[0] + cs * r + sn * f, z = s[1] - sn * r + cs * f; if (!SPOTS.free(x, z, .25) || out.some(q => Math.hypot(q.x - x, q.z - z) < .7)) continue; P = [x, z]; break; }
+    if (!P) P = [s[0] + cs * 1.35 * side[0], s[1] - sn * 1.35 * side[0]]; p.x = P[0]; p.z = P[1]; p.y = CRZ.Y + (s[6] === 'street' ? .14 : .015); p.stay = 1; p.path = [P, P, P, P]; p.k = p.to = 2; p.clip = p.rest[i % 3]; p.a = Math.atan2(s[0] - p.x, s[1] - p.z) + (s[6] === 'street' ? Math.PI * .5 : .7); p.a1 = p.a;
   }
+  const light = m => { for (const k in m.geometry.attributes) m.geometry.attributes[k].onUpload(function () { this.array = NONE; }); return m; }, NONE = new Float32Array(0);   // the graphics card has it: no second copy in memory
+  async function build_(n, near) {   // his or her real car, melted into a few meshes. The full one is only made when you walk up to it
+    const a = castOf(n), look = castLook(a); await loadLook(look); if (!MODELS[look.bodyId]) return null; const m = makeCar(Object.assign({}, look, { paint: '#ffffff' })), col = new THREE.Color(a[2]), S = {}; m.body.position.y = m.bodyY; m.setLod(near); const g = TRAF.bake(m.root);
+    for (const k in g) { if (!near && k === 'ink') continue; const im = light(new THREE.InstancedMesh(g[k], TRAF.MAT[k], 1)); im.count = 0; im.frustumCulled = false; im.castShadow = near && k === 'paint'; if (k === 'paint') im.setColorAt(0, col); scene.add(im); im.boundingSphere = g[k].boundingSphere = new THREE.Sphere(new THREE.Vector3(), 4); S[k] = im; } disposeModel(m); return [S, col];
+  }
+  async function load(B) {
+    if (loading) return; loading = 1; for (const n of B) { if (cars_.has(n)) continue; while (SPOTS.full < (isPhone ? 7 : 14) && state === 'walk') await new Promise(r => setTimeout(r, 200)); if (state !== 'walk') break; try { const r = await build_(n, false); if (r) cars_.set(n, { near: {}, far: r[0], cols: [r[1]], n: 0, f: 0, full: false, used: 0 }); } catch (e) { console.warn('rival car', n, e.message); } await new Promise(r => setTimeout(r, 30)); } loading = 0;
+  }
+  /* full detail for the closest ones, one at a time; the ones you walked away from give their memory back */
+  let making = false; const FULL = isPhone ? 5 : 14;
+  function want(n) { const d = cars_.get(n); if (!d) return false; d.used = PPL.time.value; if (d.full) return true; if (making || loading) return false; making = true; build_(n, true).then(r => { if (r) { d.near = r[0]; d.full = true; } const L = [...cars_.values()].filter(q => q.full).sort((a, b) => a.used - b.used); while (L.length > FULL) { const q = L.shift(); q.full = false; for (const k in q.near) { scene.remove(q.near[k]); q.near[k].geometry.dispose(); q.near[k].dispose(); } q.near = {}; } }).catch(e => console.warn('rival car', n, e.message)).finally(() => { setTimeout(() => { making = false; }, 60); }); return false; }
   function step(dt) {
     if (dt && PPL.D && PPL.D !== lastD && PPL.D.people.length > 32) { lastD = PPL.D; for (const p of out) p.who = who(p.n); }   // summer or winter clothes: same names, other places in the file
     if (state !== mode_) { if (state === 'countdown' && mode === 'race' && cars.length > 12 && !isPhone || state === 'walk') PPL.named(); if (state === 'countdown' || state === 'menu' || state === 'story') clear(); mode_ = state; }
     if ((state === 'race' || state === 'done') && CE && CE.field && player) {   // after the line: everybody who finished ahead of you gets out
-      for (const c of cars) if (c !== player && !c.out_ && c.finished && c.park && c.park.t >= c.park.T && (!player.finished || c.finishT < player.finishT)) { c.out_ = 1; const n = key(c.name); if (n) out.push(person(n, c.x, c.z, c.a, out.length)); }
-      if (player.finished && was !== player) { was = player; if (CR) { CR.beat = finishOrder.slice(0, Math.max(0, finishOrder.indexOf(player))).map(c => key(c.name)).filter(Boolean); saveCR(); } }
+      for (const c of cars) if (c !== player && !c.out_ && c.finished && c.park && c.park.t >= c.park.T) { c.out_ = 1; const n = key(c.name); if (n) out.push(person(n, c.x, c.z, c.a, out.length)); }
+      if (player.finished && was !== player) { was = player; if (CR) { CR.ran = cars.filter(c => c !== player).map(c => key(c.name)).filter(Boolean); CR.beat = finishOrder.slice(0, Math.max(0, finishOrder.indexOf(player))).map(c => key(c.name)).filter(Boolean); saveCR(); } }
     }
     if (dt) for (const p of out) if (!p.chat) move(p, dt);
   }
-  return { out, park, step, person, beat, car: n => cars_.get(n), get cars() { return cars_; }, get loading() { return loading; }, blocks: (x, z) => out.some(p => p.path.some((A, i) => { const B = p.path[i + 1]; if (!B) return false; const dx = B[0] - A[0], dz = B[1] - A[1], t = clamp(((x - A[0]) * dx + (z - A[1]) * dz) / (dx * dx + dz * dz || 1), 0, 1); return Math.hypot(A[0] + dx * t - x, A[1] + dz * t - z) < .62; })) };
+  return { out, park, step, person, beat, want, car: n => cars_.get(n), get cars() { return cars_; }, get loading() { return loading; }, blocks: (x, z) => out.some(p => p.path.some((A, i) => { const B = p.path[i + 1]; if (!B) return false; const dx = B[0] - A[0], dz = B[1] - A[1], t = clamp(((x - A[0]) * dx + (z - A[1]) * dz) / (dx * dx + dz * dz || 1), 0, 1); return Math.hypot(A[0] + dx * t - x, A[1] + dz * t - z) < .62; })) };
 })();
 /* ---- who stands where ---- */
 const SPOTS = (() => {
@@ -7275,13 +7322,14 @@ const SPOTS = (() => {
     if (CRZ) lotPeople();
   }
   function lotPeople() {
-    const Y = CRZ.Y + .015, W = CRZ.Y + .14, fans = (x0, x1, z, a, n) => { for (let k = 0; k < n; k++) end.push(mk(x0 + (x1 - x0) * (k + rnd() * .7) / n, W, z + R(-.75, .75), a + R(-.35, .35), pick(FANS), { fan: 1, always: 1 })); };
-    fans(5461.5, 5478.3, -7572.5, .15, 15); fans(5505.7, 5517, -7572.5, -.35, 11); fans(5463, 5488, -7549.5, Math.PI, 24); fans(5492, 5538, -7550, Math.PI - .2, 30);   // both sides of the street and the gate
+    const Y = CRZ.Y + .015, W = CRZ.Y + .14, fans = (x0, x1, z, a, n) => { for (let k = 0; k < n; k++) end.push(mk(x0 + (x1 - x0) * (k + rnd() * .7) / n, W, z + R(-.75, .75), a + R(-.35, .35), pick(FANS), { fan: 1, always: 1, hang: pick(STAND) })); };
+    fans(5461.5, 5478.3, -7572.5, .15, 15); fans(5505.7, 5517, -7572.5, -.35, 11); fans(5463, 5496, -7556.5, Math.PI, 24); fans(5503, 5538, -7556.5, Math.PI - .2, 24);   // both sides of the street and the gate
     for (let z = -7577; z > -7612; z -= R(2.6, 4.4)) circle(lot, 5459.3, W, z, pick([1, 2, 2, 3])); for (let x = 5464; x < 5512; x += R(3, 5)) circle(lot, x, W, -7620.3, pick([1, 2, 2, 3]));
     for (const [x, z, n] of [[5488.6, -7611.6, 3], [5480.5, -7607.4, 4], [5471, -7606.8, 3], [5475.5, -7586.4, 4], [5469.3, -7587.7, 2], [5482.4, -7585.4, 3], [5508.6, -7612.4, 4], [5502, -7613.4, 3]]) circle(lot, x, Y, z, n);
     for (const [x, z, n] of [[5494, -7589, 4], [5489.6, -7599, 3], [5497, -7603.5, 5], [5504.2, -7596.5, 3], [5501.5, -7584.3, 3], [5507.6, -7603.6, 2], [5490.5, -7606.4, 3], [5506.8, -7587.4, 2]]) circle(mid, x, Y, z, n, { mid: 1 });   // these stand where the racers roll in, so only when nobody is racing
-    const paths = [[[5470, -7583.2], [5488, -7584], [5488.2, -7604], [5467.5, -7603.9]], [[5507.4, -7608], [5507.4, -7580]], [[5459.2, -7574], [5459.2, -7646]], [[5491, -7612], [5505.6, -7612], [5507.8, -7603]]];
-    paths.forEach((P, q) => { for (let k = 0; k < (q === 2 ? 5 : 3); k++) { const c = pick(['stroll', 'walk', 'walkcall', 'walktext', 'leash']), V = CV[c], p = mk(P[0][0], q === 2 ? W : Y, P[0][1], 0, c, { path: P, s: rnd() * 60, dir: 1, v: V, sp: 1, mid: q === 1 || q === 3 ? 1 : 0 }); if (c === 'leash') p.pet = pick([1, 5, 8, 11, 12]); (p.mid ? mid : lot).push(p); } });
+    for (let x = 5463; x < 5537; x += R(3.2, 5.5)) if (Math.abs(x - 5499.8) > 3) circle(mid, x, W, -7556.7, pick([1, 2, 2]), { mid: 1 }); for (let x = 5507; x < 5522; x += R(3, 4.5)) circle(mid, x, W, -7572.6, 2, { mid: 1 }); for (let z = -7580; z > -7640; z -= R(4, 8)) circle(mid, 5441.9 + .3, W, z, pick([1, 1, 2]), { mid: 1 });   // hanging out across the street (user, 2026-12-27)
+    const paths = [[[5462.5, -7556.2], [5537, -7556.2]], [[5507, -7573.3], [5539, -7573.3]], [[5442.6, -7576], [5442.6, -7644]], [[5470, -7583.2], [5488, -7584], [5488.2, -7604], [5467.5, -7603.9]], [[5507.4, -7608], [5507.4, -7580]], [[5459.2, -7574], [5459.2, -7646]], [[5491, -7612], [5505.6, -7612], [5507.8, -7603]]];
+    paths.forEach((P, q) => { for (let k = 0; k < (q === 5 || !q ? 5 : 3); k++) { const c = pick(['stroll', 'walk', 'walkcall', 'walktext', 'leash']), V = CV[c], p = mk(P[0][0], q < 3 || q === 5 ? W : Y, P[0][1], 0, c, { path: P, s: rnd() * 60, dir: 1, v: V, sp: 1, mid: q === 4 || q === 6 || q < 3 ? 1 : 0 }); if (c === 'leash') p.pet = pick([1, 5, 8, 11, 12]); (p.mid ? mid : lot).push(p); } });
     for (const p of lot) if (p.clip === 'text' || p.clip === 'idle') { if (rnd() < .3) p.clip = p.home = 'photo'; }
     /* everybody looking at the cars: one to three around each car, facing it. mid = only when nobody is racing */
     const all = SHOW.map((s, i) => [s, 1, i]).concat(CRZ.stalls.map(s => [[s.x, s.z, s.a], 0, -1]), EDGE.map(s => [s, 0, -1]));
@@ -7294,6 +7342,9 @@ const SPOTS = (() => {
   const EDGE = [5467.2, 5470.2, 5473.2, 5476.2].map(x => [x, -7578.6, 0]).concat([-7583.4, -7586.3, -7589.2, -7605.2, -7608.1].map(z => [5464.6, z, -Math.PI / 2]));
   /* the open part of the lot is a show floor (user, 2026-12-24: "fill up the lot with more cars and more people"): two slanted rows, a row down each aisle. The way in from the gate to your spot stays open */
   const SHOW = []; if (CRZ) { for (let k = 0; k < 9; k++) { SHOW.push([5495.6, -7580.6 - k * 3.35, 2.25 + (k % 3 - 1) * .05]); SHOW.push([5503, -7579.2 - k * 3.35, -2.25 + (k % 4 - 1.5) * .05]); } for (let k = 0; k < 7; k++) SHOW.push([5468.4 + k * 3.05, -7608.2, k % 2 ? 0 : Math.PI]); for (let k = 0; k < 3; k++) SHOW.push([5470.6 + k * 3.5, -7586, .35 + Math.PI]); }
+  /* curb parking around the lot, only at the meet: both sides of King and both sides of 6th. The last number = which side of the car the sidewalk is on */
+  const CURB = []; if (CRZ) { for (let x = 5465; x < 5538; x += 5.55) if (Math.abs(x - 5526) > 4.5) CURB.push([x, -7559.35, Math.PI / 2, 0, 0, 0, 'street', 0, -1]); for (const x of [5464.2, 5470, 5475.7, 5509, 5514.8]) CURB.push([x, -7570, -Math.PI / 2, 0, 0, 0, 'street', 0, -1]); for (let z = -7579; z > -7643; z -= 5.7) { CURB.push([5456.8, z, Math.PI, 0, 0, 0, 'street', 0, -1]); CURB.push([5444.5, z, 0, 0, 0, 0, 'street', 0, -1]); } }
+  const free = (x, z, g) => { for (const s of spots) { const dx = x - s[0], dz = z - s[1]; if (dx * dx + dz * dz > 9) continue; const a = s[2] + s[5], sn = Math.sin(a), cs = Math.cos(a); if (Math.abs(dx * sn + dz * cs) < 2.25 + g && Math.abs(dx * cs - dz * sn) < .95 + g) return false; } const p = player; if (p) { const dx = x - p.x, dz = z - p.z, sn = Math.sin(p.a), cs = Math.cos(p.a); if (Math.abs(dx * sn + dz * cs) < 2.25 + g && Math.abs(dx * cs - dz * sn) < .95 + g) return false; } return STREET.open(x, z); };
   const inCar = (x, z, g) => { const t = ([a, b, c]) => { const dx = x - a, dz = z - b, sn = Math.sin(c), cs = Math.cos(c); return Math.abs(dx * sn + dz * cs) < 2.25 + g && Math.abs(dx * cs - dz * sn) < .95 + g; }; return SHOW.some(t) || EDGE.some(t) || CRZ.stalls.some(s => t([s.x, s.z, s.a])); };
   /* a racer rolls from the finish line to a free stall: show cars in the way of that stay home */
   function clearOf(st) { const out = new Set(), i = FI + 2; for (const s of st) for (const l of [-4, 0, 4]) { const x0 = px[i] + lx[i] * l, z0 = pz[i] + lz[i] * l, a = ang[i], d = Math.hypot(s.x - x0, s.z - z0), h = Math.min(18, d * .6), k = Math.min(9, d * .4), B = (u, p, b, c, q) => (1 - u) ** 3 * p + 3 * (1 - u) ** 2 * u * b + 3 * (1 - u) * u * u * c + u ** 3 * q; let qx = x0, qz = z0; for (let u = .04; u <= 1; u += .04) { const x = B(u, x0, x0 + Math.sin(a) * h, s.x - Math.sin(s.a) * k, s.x), z = B(u, z0, z0 + Math.cos(a) * h, s.z - Math.cos(s.a) * k, s.z), g = Math.atan2(x - qx, z - qz); qx = x; qz = z; SHOW.forEach((c, j) => { if (out.has(j)) return; for (const e of [-1.6, 0, 1.6]) for (const o of [-1.6, 0, 1.6]) if ((x + Math.sin(g) * e - c[0] - Math.sin(c[2]) * o) ** 2 + (z + Math.cos(g) * e - c[1] - Math.cos(c[2]) * o) ** 2 < 4.6) { out.add(j); return; } }); } } return out; }
@@ -7304,8 +7355,8 @@ const SPOTS = (() => {
     const race = cars.length > 1 || state !== 'walk' && state !== 'story' ? cars.length : 1, all = CRZ.stalls.filter(s => !s.best), order = all.slice(1, 13).reverse().concat(all.slice(0, 1), all.slice(13)), keep = state === 'walk' ? 0 : state === 'story' ? 8 : Math.max(0, race - 1), skip = new Set(); const byGate = order.slice().reverse(); for (let k = 0; k < keep; k++) skip.add(state === 'walk' ? byGate[(k * 9 + 5) % byGate.length] : byGate[k]);
     for (const s of CRZ.stalls) s.by = s.by === spots ? null : s.by; spots.length = 0; const F = order.filter(s => !skip.has(s) && !(s.by && cars.includes(s.by)) && !(state === 'story' && s.x > 5479 && s.x < 5486 && s.z > -7602)); for (const s of F) { s.by = spots; spots.push([s.x, s.z, s.a, 0, 0, 0, 'stall']); }
     for (const s of EDGE) spots.push([...s]);
-    gone = state === 'story' ? new Set(SHOW.keys()) : clearOf(CRZ.stalls.filter(s => s.best || skip.has(s))); if (state !== 'story' && race > 14) SHOW.forEach((s, i) => { if (i < 18) gone.add(i); }); SHOW.forEach((s, i) => { if (!gone.has(i)) spots.push([...s]); }); hideMid();
-    let r = 9; const h = () => (r = (r * 16807) % 2147483647) / 2147483647; spots.forEach((s, i) => { s[3] = i * 5 % Math.max(1, CARS_.length); s[4] = Math.floor(h() * 9); s[5] = (h() - .5) * .05 + (h() < .3 ? Math.PI : 0); }); RIVALS.park(spots); hideMid();
+    gone = state === 'story' ? new Set(SHOW.keys()) : clearOf(CRZ.stalls.filter(s => s.best || skip.has(s))); if (state !== 'story' && race > 14) SHOW.forEach((s, i) => { if (i < 18) gone.add(i); }); SHOW.forEach((s, i) => { if (!gone.has(i)) spots.push([...s]); }); if (state === 'walk') for (const s of CURB) if (!isPhone || s[0] > 5460) spots.push([...s]); hideMid();
+    let r = 9; const h = () => (r = (r * 16807) % 2147483647) / 2147483647; spots.forEach((s, i) => { s[3] = i * 5 % Math.max(1, CARS_.length); s[4] = Math.floor(h() * 9); s[5] = (h() - .5) * .05 + (h() < .3 ? Math.PI : 0); if (s[6] === 'street') s[5] *= Math.abs(s[5]) > 1 ? 0 : .5; }); RIVALS.park(spots); hideMid(); STREET.layout();
     // some owners lean on their cars
   }
   function hideMid() { const race = state === 'race' || state === 'countdown' || state === 'done' || state === 'paused'; for (const p of mid) p.hide = state === 'story' || (p.si >= 0 ? gone.has(p.si) : race) || RIVALS.out.length > 0 && RIVALS.blocks(p.x, p.z); for (const p of lot) if (!p.path) p.hide = RIVALS.out.length > 0 && RIVALS.blocks(p.x, p.z); }
@@ -7316,7 +7367,7 @@ const SPOTS = (() => {
   }
   function drawCars() {
     const c = camera.position, d = Math.hypot(c.x - 5490, c.z + 7595), show = d < 900; if (d < 3200 && !loading) loadCars(); if (!CARS_.length) return; const key = state + cars.length + '|' + CARS_.length; if (key !== nCars && state !== 'paused' && state !== 'done') { nCars = key; layout(); }
-    for (const t of CARS_) t.n = t.f = 0; for (const t of RIVALS.cars.values()) t.n = t.f = 0; if (show) for (const s of spots) { const t = s[7] && RIVALS.car(s[7]) || CARS_[s[3] % CARS_.length], q = Math.hypot(s[0] - c.x, s[1] - c.z), nr = q < (isPhone ? 7 : 15), k = nr ? t.n++ : t.f++; if (k >= CAPC) continue; o3.position.set(s[0], CRZ.Y + .015, s[1]); o3.rotation.set(0, s[2] + s[5], 0); o3.updateMatrix(); const S = nr ? t.near : t.far; for (const n in S) S[n].setMatrixAt(k, o3.matrix); S.paint.setColorAt(k, t.cols[s[4] % t.cols.length]); }
+    for (const t of CARS_) t.n = t.f = 0; for (const t of RIVALS.cars.values()) t.n = t.f = 0; if (show) for (const s of state === 'walk' ? spots.concat(STREET.show) : spots) { const t = s[7] && RIVALS.car(s[7]) || CARS_[s[3] % CARS_.length], q = Math.hypot(s[0] - c.x, s[1] - c.z), nr = q < (isPhone ? 7 : 15) && (!t.cols[0] || t.full === undefined || RIVALS.want(s[7])), k = nr ? t.n++ : t.f++; if (k >= CAPC) continue; o3.position.set(s[0], CRZ.Y + .015, s[1]); o3.rotation.set(0, s[2] + s[5], 0); o3.updateMatrix(); const S = nr ? t.near : t.far; for (const n in S) S[n].setMatrixAt(k, o3.matrix); S.paint.setColorAt(k, t.cols[s[4] % t.cols.length]); }
     for (const t of [...CARS_, ...RIVALS.cars.values()]) for (const [S, n] of [[t.near, t.n], [t.far, t.f]]) for (const k in S) { S[k].count = Math.min(CAPC, n); if (n) { S[k].instanceMatrix.needsUpdate = true; if (S[k].instanceColor) S[k].instanceColor.needsUpdate = true; } }
   }
   /* people around the grid when a race is about to start */
@@ -7328,25 +7379,71 @@ const SPOTS = (() => {
   function flash(p) { let f = flashes.find(f => f.t <= 0); if (!f) { if (flashes.length > 9) return; f = { s: new THREE.Sprite(mat), t: 0 }; f.s.scale.setScalar(1.5); scene.add(f.s); flashes.push(f); } f.s.position.set(p.x + Math.sin(p.a) * .5, p.y + 1.55, p.z + Math.cos(p.a) * .5); f.s.visible = true; f.t = .09; }
   function step(dt) {
     MEET.step(dt); if (!on) return; if (state === 'paused') dt = 0; if (state !== was) { if (state === 'countdown') grid(); if (CRZ) hideMid(); was = state; }
-    if (CRZ) RIVALS.step(dt); if (CRZ && TRAF.ready) drawCars();
+    if (CRZ) { RIVALS.step(dt); STREET.step(dt); } if (CRZ && TRAF.ready) drawCars();
     const c = camera.position, FAR = 160 * 160, pl = player, run = state === 'race' || state === 'done', fast = pl && Math.hypot(pl.vx, pl.vz) > 9; pets.length = 0;
     for (const L of [road, crowd, end, lot, mid]) for (const p of L) { if (p.chat) continue;
       if (p.s != null) {
-        if (p.path) { p.s += p.dir * p.v * dt; let s = p.s, P = p.path, k = 0; if (s < 0) { p.s = s = 0; p.dir = 1; } for (; k < P.length - 1; k++) { const l = Math.hypot(P[k + 1][0] - P[k][0], P[k + 1][1] - P[k][1]); if (s <= l) { const u = s / l; p.x = lerp(P[k][0], P[k + 1][0], u); p.z = lerp(P[k][1], P[k + 1][1], u); p.ta = Math.atan2(P[k + 1][0] - P[k][0], P[k + 1][1] - P[k][1]) + (p.dir < 0 ? Math.PI : 0); break; } s -= l; } if (k === P.length - 1) p.dir = -1; p.a += wrapA(p.ta - p.a) * Math.min(1, dt * 6); }
+        if (p.path) { p.s += p.dir * p.v * dt; let s = p.s, P = p.path, k = 0; if (s < 0) { p.s = s = 0; p.dir = 1; } for (; k < P.length - 1; k++) { const l = Math.hypot(P[k + 1][0] - P[k][0], P[k + 1][1] - P[k][1]); if (s <= l) { const u = s / l; p.x = lerp(P[k][0], P[k + 1][0], u); p.z = lerp(P[k][1], P[k + 1][1], u); p.ta = Math.atan2(P[k + 1][0] - P[k][0], P[k + 1][1] - P[k][1]) + (p.dir < 0 ? Math.PI : 0); break; } s -= l; } if (k === P.length - 1) { p.dir = -1; p.s -= s; if (p.ta === undefined) { [p.x, p.z] = P[k]; p.ta = Math.atan2(P[k - 1][0] - P[k][0], P[k - 1][1] - P[k][1]); } } p.a += wrapA(p.ta - p.a) * Math.min(1, dt * 6); }
         else { const i = p.s / DS, k = WI(Math.floor(i)), n = WI(k + 1); if ((px[k] - c.x) ** 2 + (pz[k] - c.z) ** 2 > FAR * 1.6) { p.x = 1e7; continue; } p.s += p.dir * p.v * dt; if (p.s < p.w0) p.dir = 1; if (p.s > p.w1) p.dir = -1; const u = clamp(i - Math.floor(i), 0, 1), w = p.side * (lerp(HWA[k], HWA[n], u) + p.off); p.x = lerp(px[k] + lx[k] * w, px[n] + lx[n] * w, u); p.z = lerp(pz[k] + lz[k] * w, pz[n] + lz[n] * w, u); p.y = lerp(py[k], py[n], u) + LIFT; const ta = ang[k] + (p.dir < 0 ? Math.PI : 0); if (p.x0 === undefined) { p.a = ta; p.x0 = 1; } p.a += wrapA(ta - p.a) * Math.min(1, dt * 6); }
       }
       const d = (p.x - c.x) ** 2 + (p.z - c.z) ** 2; if (d > FAR) continue;
       if (CRZ && dt && L !== road && d < 6400) for (const k of cars) { const dx = p.x - k.x, dz = p.z - k.z; if (dx * dx + dz * dz > 9 || Math.abs(p.y - k.y) > 2) continue; const sn = Math.sin(k.a), cs = Math.cos(k.a), f = dx * sn + dz * cs, w = dx * cs - dz * sn; if (Math.abs(f) < 2.7 && Math.abs(w) < 1.35) { const g = (state === 'story' ? 99 : 5) * dt, m = Math.min(g, 1.36 - Math.abs(w)) * (w < 0 ? -1 : 1); if (p.path) { p.hide = state === 'story'; continue; } p.x += cs * m; p.z -= sn * m; } }   // step aside for a car
       if (p.pet != null && d < 4900 && !p.hide) pets.push(p);
-      if (p.fan && pl && dt) { const dx = pl.x - p.x, dz = pl.z - p.z, q = dx * dx + dz * dz, hot = run && q < 3600 && (fast || p.always); if (p.fan !== 1) p.clip = hot ? p.fan : p.home; if (p.a0 === undefined) p.a0 = p.a; const ta = hot ? Math.atan2(dx, dz) : p.a0; p.a += wrapA(ta - p.a) * Math.min(1, dt * 4); if (p.clip === 'photo' && q < 8100 && Math.random() < dt * .3) flash(p); }
+      if (p.fan && pl && dt) { const dx = pl.x - p.x, dz = pl.z - p.z, q = dx * dx + dz * dz, hot = run && q < 3600 && (fast || p.always); if (p.fan !== 1) p.clip = hot ? p.fan : p.home; else if (p.hang) p.clip = state === 'walk' ? p.hang : p.home; if (p.a0 === undefined) p.a0 = p.a; const ta = hot ? Math.atan2(dx, dz) : p.a0; p.a += wrapA(ta - p.a) * Math.min(1, dt * 4); if (p.clip === 'photo' && q < 8100 && Math.random() < dt * .3) flash(p); }
     }
     for (const f of flashes) if (f.t > 0 && (f.t -= dt) <= 0) f.s.visible = false; PETS3.draw(pets);
   }
-  const start = () => PPL.load().then(() => { build(); for (const L of [road, crowd, end, lot, mid]) PPL.crowds.add(L); if (CRZ) PPL.crowds.add(RIVALS.out); on = true; }).catch(e => console.warn('people', e)); setTimeout(start, 400);
-  return { step, road, crowd, end, lot, mid, spots, CARS: CARS_, SHOW, get on() { return on; }, get full() { return CARS_.length; } };
+  const start = () => PPL.load().then(() => { build(); for (const L of [road, crowd, end, lot, mid]) PPL.crowds.add(L); if (CRZ) { PPL.crowds.add(RIVALS.out); PPL.crowds.add(STREET.snap); } on = true; }).catch(e => console.warn('people', e)); setTimeout(start, 400);
+  return { step, road, crowd, end, lot, mid, spots, free, flash, mk, CARS: CARS_, SHOW, CURB, get on() { return on; }, get full() { return CARS_.length; } };
+})();
+/* ---- the street around the meet (user, 2026-12-27): walk across King and 6th, cars drive through and stop for you, photographers go from car to car ---- */
+const STREET = CRZ && (() => {
+  const cars = [], show = [], snap = [], Q = [[5458.3, 5516.1, -7618.9, -7570.9], [5442, 5539.5, -7573.7, -7555.7], [5442, 5460.7, -7645, -7537.5]], inside = (x, z, R) => x > R[0] && x < R[1] && z > R[2] && z < R[3];
+  const open = (x, z) => Q.some(R => inside(x, z, R)) && !(x < 5443.2 && z > -7556.8) && !(Math.abs(Math.abs(x - 5526) - 1.3) < .75 && [8, 4.6].some(q => Math.abs(Math.abs(z + 7564.6) - q) < .75));   // the last part: the legs of the gate
+  const curb = (x, z) => x > 5460 ? z > -7558.1 || z < -7619.2 || z > -7574 && z < -7571 && (x < 5479 || x > 5505) : x > 5457.9 ? z < -7571 : x < 5443.4;
+  const wall = (x, z) => z > -7555.3 && x > 5460.9 || x < 5441.6 && (z < -7574.5 || z > -7556) || x > 5521 && z < -7574.5 || !!CRZ.hall && inside(x, z, CRZ.hall);
+  /* lanes: [start x, z, heading, length]. West on the north side of King, east on the south side, both ways on 6th */
+  const LANE = [[5366, -7562.6, 1, 0, 226], [5592, -7566.6, -1, 0, 226], [5448.6, -7648, 0, 1, 168], [5452.6, -7480, 0, -1, 168]], V0 = 6.2;
+  let next = [2, 5, 9, 14], n = 0;
+  function layout() { grid_ = null; if (state === 'walk' && !snap.length) for (let k = 0; k < (isPhone ? 3 : 7); k++) shooter(k); }
+  /* two streets cross at the corner: whoever got there first goes, the others wait at the line */
+  const box = q => Math.abs(q.x - 5450.6) < 9 && Math.abs(q.z + 7564.6) < 9;
+  function drive(dt) {
+    const me = MEET.out && MEET.me, busy = cars.find(box);
+    LANE.forEach((L, l) => { if ((next[l] -= dt) > 0) return; if (cars.some(q => q.l === l && q.s < 14)) { next[l] = 1; return; } next[l] = 7 + Math.random() * 15; if (cars.length > (isPhone ? 4 : 9)) return; const q = { l, s: 0, v: V0, x: L[0], z: L[1], a: Math.atan2(L[2], L[3]), k: Math.random() * 997 | 0, show: Math.random() < .45 && SPOTS.CARS.length > 0 }; if (q.show) { q.spot = [q.x, q.z, q.a, Math.random() * 14 | 0, Math.random() * 9 | 0, 0, 'move']; show.push(q.spot); } cars.push(q); });
+    for (let i = cars.length - 1; i >= 0; i--) {
+      const q = cars[i], L = LANE[q.l]; let room = 60; const ahead = (x, z, w, r) => { const dx = x - q.x, dz = z - q.z, f = dx * L[2] + dz * L[3], s = Math.abs(dx * L[3] - dz * L[2]); if (f > 0 && s < w) room = Math.min(room, f - r); };
+      if (me) ahead(me.x, me.z, 1.7, 4.2); for (const o of cars) if (o !== q && o.l === q.l) ahead(o.x, o.z, 1.5, 6.4); for (const p of snap) ahead(p.x, p.z, 1.5, 4); for (const p of RIVALS.out) if (p.roam) ahead(p.x, p.z, 1.5, 4);
+      if (busy && busy !== q && busy.l >> 1 !== q.l >> 1 && !box(q)) { const f = (5450.6 - q.x) * L[2] + (-7564.6 - q.z) * L[3]; if (f > 0) room = Math.min(room, f - 11.5); }
+      const want = Math.min(V0, Math.sqrt(Math.max(0, room - .3) * 5)); q.v += clamp(want - q.v, -9 * dt, 2.4 * dt); if (room < .2) q.v = 0; q.s += q.v * dt; q.x = L[0] + L[2] * q.s; q.z = L[1] + L[3] * q.s; if (q.spot) { q.spot[0] = q.x; q.spot[1] = q.z; }
+      if (q.s > L[4]) { cars.splice(i, 1); if (q.spot) show.splice(show.indexOf(q.spot), 1); }
+    }
+  }
+  /* photographers: pick a car, walk around the others to get there, take a few pictures, next one */
+  const G = .5, X0 = 5441, Z0 = -7646, GW = 198, GH = 182; let grid_ = null, tool = null, parked = false;
+  const cell = (x, z) => [clamp((x - X0) / G | 0, 0, GW - 1), clamp((z - Z0) / G | 0, 0, GH - 1)];
+  function map() { if (grid_) return grid_; grid_ = new Uint8Array(GW * GH); for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) { const x = X0 + (i + .5) * G, z = Z0 + (j + .5) * G; if (SPOTS.free(x, z, .32) && (inside(x, z, Q[0]) || curb(x, z) || x > 5479 && x < 5505)) grid_[j * GW + i] = 1; } return grid_; }
+  function route(a, b) {
+    const M = map(), [i0, j0] = cell(a[0], a[1]), [i1, j1] = cell(b[0], b[1]), s = j0 * GW + i0, e = j1 * GW + i1, from = new Int32Array(GW * GH).fill(-1), Qu = [s]; from[s] = s; for (let h = 0; h < Qu.length && from[e] < 0; h++) { const c = Qu[h], i = c % GW, j = c / GW | 0; for (const [u, v] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const x = i + u, y = j + v, k = y * GW + x; if (x < 0 || y < 0 || x >= GW || y >= GH || from[k] >= 0 || !M[k] && k !== e) continue; from[k] = c; Qu.push(k); } }
+    if (from[e] < 0) return null; const R = []; for (let c = e; c !== s; c = from[c]) R.push([X0 + (c % GW + .5) * G, Z0 + ((c / GW | 0) + .5) * G]); R.reverse(); const clear = (p, q) => { const n = Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / .25); for (let k = 1; k < n; k++) { const [i, j] = cell(p[0] + (q[0] - p[0]) * k / n, p[1] + (q[1] - p[1]) * k / n); if (!M[j * GW + i]) return false; } return true; };
+    const out = []; let p = a; for (let k = 0; k < R.length;) { let m = k; while (m + 1 < R.length && clear(p, R[m + 1])) m++; out.push(p = R[m]); k = m + 1; } return out;
+  }
+  const view = s => { for (let t = 0; t < 14; t++) { const r = 2.9 + Math.random() * 1.1, b = s[2] + s[5] + [.6, -.6, 2.5, -2.5, 0, 1.57][Math.random() * 6 | 0] + (Math.random() - .5) * .4, x = s[0] + Math.sin(b) * r, z = s[1] + Math.cos(b) * r, [i, j] = cell(x, z); if (map()[j * GW + i]) return [x, z]; } return null; };
+  function shooter(k) { const S = SPOTS.spots.filter(s => s[6] !== 'street' || k % 3 === 0); for (let t = 0; t < 20 && S.length; t++) { const s = S[Math.random() * S.length | 0], v = view(s); if (!v) continue; const p = SPOTS.mk(v[0], CRZ.Y + (curb(...v) ? .14 : .015), v[1], Math.atan2(s[0] - v[0], s[1] - v[1]), 'shoot', { cam: 1, t: 2 + Math.random() * 5, f: 1, at: s, way: null }); snap.push(p); return; } }
+  function along(p, dt, v) { const T = p.way[0], dx = T[0] - p.x, dz = T[1] - p.z, d = Math.hypot(dx, dz); p.v = v; p.a += wrapA(Math.atan2(dx, dz) - p.a) * Math.min(1, dt * 7); if (d <= v * dt + .03) p.way.shift(); else { p.x += dx / d * v * dt; p.z += dz / d * v * dt; } p.y += (CRZ.Y + (curb(p.x, p.z) ? .14 : .015) - p.y) * Math.min(1, dt * 12); }   // one step along the way
+  function shoot(p, dt) {
+    if (p.chat) return; if (p.way && p.way.length) { p.clip = 'walk'; p.sp = 1.35 / 1.55; along(p, dt, 1.35); if (!p.way.length) { p.t = 4 + Math.random() * 6; p.f = .8; } return; }
+    p.v = 0; p.clip = 'shoot'; p.sp = 1; p.a += wrapA(Math.atan2(p.at[0] - p.x, p.at[1] - p.z) - p.a) * Math.min(1, dt * 5); if ((p.f -= dt) < 0) { p.f = .7 + Math.random() * 1.6; SPOTS.flash(p); }
+    if ((p.t -= dt) < 0) { p.t = 1.5; const N = SPOTS.spots.filter(s => s !== p.at && Math.hypot(s[0] - p.x, s[1] - p.z) < 22), s = N[Math.random() * N.length | 0], v = s && view(s), w = v && route([p.x, p.z], v); if (w && w.length) { p.at = s; p.way = w; } }
+  }
+  /* the camera itself: up at the eye while shooting, on its strap while walking */
+  const o3 = new THREE.Object3D(), geo = () => { const P = [], N = [], I = []; for (const g of [new THREE.BoxGeometry(.15, .1, .06), new THREE.BoxGeometry(.06, .035, .05).translate(0, .065, 0), new THREE.CylinderGeometry(.036, .04, .11, 12).rotateX(Math.PI / 2).translate(0, -.005, .08)]) { const b = P.length / 3; P.push(...g.attributes.position.array); N.push(...g.attributes.normal.array); for (const i of g.index.array) I.push(b + i); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setIndex(I); return g; };
+  function tools() { if (!tool) { if (!snap.length) return; tool = new THREE.InstancedMesh(geo(), toon(0x17181c), 8); tool.frustumCulled = false; scene.add(tool); } let k = 0; for (const p of snap) { const up = p.clip === 'shoot', h = up ? 1.6 : 1.16, f = up ? .3 : .2; o3.position.set(p.x + Math.sin(p.a) * f, p.y + h * p.size, p.z + Math.cos(p.a) * f); o3.rotation.set(up ? .05 : .5, p.a, 0, 'YXZ'); o3.updateMatrix(); tool.setMatrixAt(k++, o3.matrix); } tool.count = k; tool.instanceMatrix.needsUpdate = true; }
+  function step(dt) { if (CRZ.arch) CRZ.arch.visible = state !== 'walk'; if (state !== 'walk') { if (cars.length || snap.length) { cars.length = show.length = snap.length = 0; next = [1, 4, 9, 14]; parked = false; } if (tool) tool.count = 0; return; } if (!MEET.drive && !parked) { parked = true; grid_ = null; } if (dt) { dt = Math.min(dt, .1); drive(dt); for (const p of snap) shoot(p, dt); } tools(); }
+  return { cars, show, snap, open, curb, wall, layout, step, map, route, view, along, LANE };
 })();
 /* ---- talking to people at the Chinatown meet (user, 2026-12-24: "make it so you can talk to people in Chinatown") ----
-   Walk up to somebody and press TALK. A line that starts with > is you. Racers with a name have their own lines, everybody else gets a chat from the pool. Nothing here changes a race or the story. */
+   Walk up to somebody and press TALK. The name only shows in front of what they say (user, 2026-12-27). A line that starts with > is you. Racers with a name have their own lines, everybody else gets a chat from the pool. Nothing here changes a race or the story. */
 const TALK = (() => {
   const NAMED = {
     Voomer: [["You found it! It's the orange one!", ">It's hard to miss.", "That's the whole idea. My mom can see it from her house."], ["Everybody's got room for a wing. I've got room for a couch."]],
@@ -7361,8 +7458,8 @@ const TALK = (() => {
     Mike: [["Hi! I'm Mike!", ">I know. We've met.", "I know! I just like saying it."], ["Is the wing too big?", ">A little.", "Good. That's what I was going for."]],
     Kenji: [["One car at a time, built right. That's the whole secret.", ">That's it?", "Nobody ever does it, so it stays a secret."], ["Tires first. Everybody buys the turbo first. Tires first."]],
     'Jake Silver': [["Did you sweep the shop yet?", ">Twice.", "Then you're allowed to stand here."], ["A car tells you what's wrong with it. Most people just turn the music up."]],
-    Steve: [["You're late.", ">I'm off today.", "...Did you eat?"], ["Who did that alignment? It's good. Don't get weird about it."]],
-    Binh: [["Hey! Can I get you a water?", ">We're in a parking lot.", "I brought a cooler."], ["Tell your friends, first oil change is free! Even the bad guys!"]],
+    Steve: [["You're off today. Did you eat?", ">Not yet.", "The noodle place is open until two. Go."], ["Who did that alignment? It's good. Don't get weird about it."]],
+    Binh: [["Hey! Can I get you a water?", ">We're in a parking lot.", "I brought a cooler."], ["If your car makes a weird noise, bring it by Squishii Motors. We'll take a look."]],
     Tony: [["Mountain roads teach you patience. The freeway just teaches you gas prices."], ["Look where you want to go. The car follows your eyes."]],
     BJ: [["You ever drive a road with nobody on it? Changes your whole week."], ["Grill's on. Go get a hot dog before Minh eats them all."]],
     Tom: [["Sign the clipboard.", ">What's it for?", "I don't know. But people act better when there's a clipboard."]],
@@ -7375,6 +7472,9 @@ const TALK = (() => {
     Jackson: [["Left tail light's still working. I looked."], ["I keep a box of bulbs in the back. You'd be surprised how many friends you make."]]
   };
   const RACER = [["I got you last time. No hard feelings?", ">A few.", "That's fair."], ["You were right there in my mirror. I was sweating."], ["Good run on the freeway. You took the long way around that truck, though."], ["What are you changing on yours next?", ">Everything.", "That's how it starts."], ["Same time next week?", ">I'll be there.", "Bring more tire."], ["I had one good gap and I took it. That's all it was."]];
+  const OWNER = [["That one's mine. I drove it here.", ">It looks good.", "Thank you. I washed it twice today."], ["Do you want to see the engine?", ">Sure.", "Let me find the hood latch. It sticks."], ["I've had this car for six years.", ">Would you ever sell it?", "No. People ask me every week."], ["I just put new tires on it.", ">How are they?", "Much better in the corners. Still slippery when they're cold."], ["Did you race here tonight?", ">I drove down for the meet.", "Good. The parking spots go fast."], ["I want to race you sometime.", ">Any night.", "Okay. I'll look for your car on the map."], ["I like what you did with yours.", ">Thanks. Yours is clean.", "It took me two summers to get it like this."], ["Please don't lean on the door. I just had it painted.", ">I won't.", "Thank you. Everybody else did."], ["I come here every weekend.", ">For the cars?", "For the cars and the pork buns."], ["My car is louder than I wanted.", ">I heard you pull in.", "My neighbors heard me leave."]];
+  const LOOKER = [["I parked down the row. I'm just walking around looking at everybody's cars.", ">See anything good?", "Yeah. Now I want new wheels."], ["Do you know whose car this is?", ">No idea.", "I want to ask what they paid for the paint."], ["I like this one.", ">Better than yours?", "Don't tell mine."], ["I've walked past this one three times tonight.", ">Go talk to the owner.", "I will. I have to find out who that is first."], ["Look at how low this one is.", ">How does it get up a driveway?", "Very slowly."], ["My car's over there. I'm checking out the competition.", ">And?", "I should've washed mine."]];
+  const PHOTO = [["Can I take a picture of your car?", ">Sure.", "Great. I'll post it tonight."], ["I've taken about four hundred pictures tonight.", ">How many are good?", "Maybe ten."], ["The lights from the street look great on the paint. Stand there for a second."], ["I'm trying to get every car here before people leave.", ">How many do you have left?", "About half."]];
   const ANY = [
     ["Is that yours over there?", ">Yeah.", "No way. I took like ten pictures of it."], ["I came for dumplings. I've been here three hours.", ">Did you get the dumplings?", "I forgot about the dumplings."],
     ["My mom thinks I'm at the library.", ">What are you reading?", "License plates, mostly."], ["Which one's your favorite here?", ">Mine.", "Everybody says that. I respect it."],
@@ -7394,18 +7494,19 @@ const TALK = (() => {
   let cur = null, box = null, typed = 0; const said = new Map(), used = {};
   const pickNew = (k, L) => { const u = used[k] || (used[k] = []); if (u.length >= L.length) u.length = 0; const F = L.map((_, i) => i).filter(i => !u.includes(i)), i = F[Math.random() * F.length | 0]; u.push(i); return L[i]; };
   function chatFor(p) {
-    const n = (said.get(p) || 0); said.set(p, n + 1); if (p.n && NAMED[p.n]) return NAMED[p.n][n % NAMED[p.n].length]; if (p.n) return pickNew('racer', RACER);
+    const n = (said.get(p) || 0); said.set(p, n + 1); if (p.n && NAMED[p.n]) return NAMED[p.n][n % NAMED[p.n].length]; if (p.n) return RIVALS.beat().includes(p.n) ? pickNew('racer', RACER) : p.roam ? pickNew('looker', LOOKER) : pickNew('owner', OWNER); if (p.cam) return pickNew('photo', PHOTO);
     if (typeof WX !== 'undefined' && Math.random() < .35) { if (WX.kind === 'snow') return pickNew('cold', COLD); if (WX.kind === 'rain') return pickNew('wet', WET); } return pickNew('any', ANY);
   }
   function ui() { if (!box) { box = document.createElement('div'); box.id = 'talkBox'; box.className = 'hidden'; box.innerHTML = '<b></b><p></p>'; $('meet').appendChild(box); } return box; }
-  function show() { const l = cur.L[cur.i], mine = l[0] === '>', b = ui(); b.classList.remove('hidden'); b.classList.toggle('mine', mine); b.querySelector('b').textContent = mine ? 'You' : cur.p.n || ''; b.querySelector('p').textContent = mine ? l.slice(1) : l; cur.p.clip = mine ? 'nod' : 'talk'; cur.p.sp = 1; }
+  function show() { const l = cur.L[cur.i], mine = l[0] === '>', b = ui(); b.classList.remove('hidden'); b.classList.toggle('mine', mine); b.querySelector('b').textContent = (mine ? 'You' : nameOf(cur.p)).toUpperCase() + ':'; b.querySelector('p').textContent = mine ? l.slice(1) : l; cur.p.clip = mine ? 'nod' : 'talk'; cur.p.sp = 1; }
+  const nameOf = p => p.n || (p.cam ? 'Photographer' : 'Spectator');
   /* the closest person in front of you that can stop for a chat */
   function near(me, lists) { let b = null, d = 2.1 * 2.1; for (const L of lists) for (const p of L) { if (p.hide || Math.abs(p.y - me.y) > .8) continue; const dx = p.x - me.x, dz = p.z - me.z, q = dx * dx + dz * dz; if (q > d) continue; const f = (dx * Math.sin(me.a) + dz * Math.cos(me.a)) / Math.sqrt(q || 1); if (f < .2 && q > .8) continue; d = q; b = p; } return b; }
   function start(p) { end(); cur = { p, L: chatFor(p).map(youName), i: 0, clip: p.clip, sp: p.sp, a: p.a }; p.chat = true; show(); }
   function next() { if (!cur) return; if (++cur.i >= cur.L.length) end(); else show(); }
   function end() { if (!cur) return; const p = cur.p; p.chat = false; p.clip = cur.clip; p.sp = cur.sp; if (!p.path) p.a = cur.a; cur = null; ui().classList.add('hidden'); }
   function step(me, dt) { if (!cur) return; const p = cur.p, dx = me.x - p.x, dz = me.z - p.z; if (p.hide || dx * dx + dz * dz > 3.4 * 3.4) { end(); return; } p.a += wrapA(Math.atan2(dx, dz) - p.a) * Math.min(1, dt * 7); }
-  return { near, start, next, end, step, get on() { return !!cur; }, get line() { return cur && cur.L[cur.i]; }, get who() { return cur && cur.p; }, NAMED, ANY, RACER, COLD, WET };
+  return { near, nameOf, start, next, end, step, get on() { return !!cur; }, get line() { return cur && cur.L[cur.i]; }, get who() { return cur && cur.p; }, NAMED, ANY, RACER, COLD, WET };
 })();
 /* ================= CAR MEET (TEST, user 2026-12-24): pull into the Chinatown lot, get out as your arcade avatar and walk around ================= */
 const MEET = (() => {
@@ -7432,23 +7533,23 @@ const MEET = (() => {
   }
   function end() { tok++; TALK.end(); const from = sessionStorage.getItem('meetFrom'); if (own) hideOwn(); if (me) me.hide = true; out = drive = false; $('meet').classList.add('hidden'); if (from && from !== cfg.track) { sessionStorage.removeItem('meetFrom'); cfg.track = from; saveCfg(); $('loading').textContent = 'Loading...'; $('loading').classList.remove('hidden'); setTimeout(() => location.reload(), 30); return; } toMenu(); }
   function act() { if (state !== 'walk' || drive || !me) return; if (out && TALK.on) { TALK.next(); ui(); return; } if (out && pal) { TALK.start(pal); ui(); return; } if (!out) { const c = player, s = c.a; out = true; me.x = c.x + Math.cos(s) * 1.38; me.z = c.z - Math.sin(s) * 1.38; me.y = c.y; me.a = s; me.clip = 'idle'; yaw = s + Math.PI; look = 0; pitch = .2; } else if (near) { out = false; me.hide = true; if (own) hideOwn(); yaw = player.a; } ui(); }
-  const walkY = (x, z) => CRZ.Y + (x < 5460.6 || z > -7556.6 && x > 5460 || z > -7574 && z < -7571 && (x < 5479 || x > 5505) ? .14 : .015);
+  const walkY = (x, z) => CRZ.Y + (STREET.curb(x, z) ? .14 : .015);
   function push(x, z, a, hw, hl) { const dx = me.x - x, dz = me.z - z, s = Math.sin(a), c = Math.cos(a), f = dx * s + dz * c, r = dx * c - dz * s, W = hw + .28, H = hl + .28; if (Math.abs(f) >= H || Math.abs(r) >= W) return; const pf = H - Math.abs(f), pr = W - Math.abs(r); if (pr < pf) { const k = Math.sign(r || 1) * pr; me.x += c * k; me.z -= s * k; } else { const k = Math.sign(f || 1) * pf; me.x += s * k; me.z += c * k; } }
   function step(dt) {
     if (state !== 'walk') return; if (drive) { if (crzPark(player, dt) && player.park.t >= player.park.T) { drive = false; player.vx = player.vz = 0; player.inp.brake = 0; yaw = player.a; } ui(); if (drive) return; }
     let ix = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0), iy = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0), run = !(keys.ShiftLeft || keys.ShiftRight), a = 0; const gp = navigator.getGamepads ? [...navigator.getGamepads()].find(g => g && !WHEEL_RE.test(g.id)) : null;
     if (gp) { const d = v => Math.abs(v || 0) > .16 ? v : 0; ix += d(gp.axes[0]); iy -= d(gp.axes[1]); const rx = d(gp.axes[2]), ry = d(gp.axes[3]); if (rx || ry) { yaw -= rx * 2.6 * dt; pitch = clamp(pitch + ry * 1.5 * dt, -.12, .9); look = 1.4; } const b = i => gp.buttons[i] && gp.buttons[i].value > .5; if (Math.hypot(d(gp.axes[0]), d(gp.axes[1])) > .16) run = Math.hypot(gp.axes[0], gp.axes[1]) > .6 && !b(1); a = b(0) || b(3) ? 1 : 0; if (b(9) && !(padWas & 2)) { end(); return; } a |= b(9) ? 2 : 0; if (a & 1 && !(padWas & 1)) wantE = true; padWas = a; }
     if (st.id != null) { ix += st.vx; iy += st.vy; run = Math.hypot(st.vx, st.vy) > .5; } if (wantE) { wantE = false; act(); } ui(); if (!out || !me) return;
-    const m = Math.min(1, Math.hypot(ix, iy)), v = m < .15 ? 0 : run ? 3.35 : 1.5; vel += clamp(v - vel, -dt * 14, dt * 9); look -= dt; if (v) { const h = yaw + Math.atan2(-ix, iy); me.a += wrapA(h - me.a) * Math.min(1, dt * 11); me.x += Math.sin(me.a) * vel * dt; me.z += Math.cos(me.a) * vel * dt; if (look < 0 && lk.id == null) { const d = wrapA(me.a - yaw); if (Math.abs(d) < 2.2) yaw += d * Math.min(1, dt * 1.3); } }
+    const m = Math.min(1, Math.hypot(ix, iy)), v = m < .15 ? 0 : run ? 5.2 : 1.5; const x0 = me.x, z0 = me.z; vel += clamp(v - vel, -dt * 20, dt * 13); look -= dt; if (v) { const h = yaw + Math.atan2(-ix, iy); me.a += wrapA(h - me.a) * Math.min(1, dt * 11); me.x += Math.sin(me.a) * vel * dt; me.z += Math.cos(me.a) * vel * dt; if (look < 0 && lk.id == null) { const d = wrapA(me.a - yaw); if (Math.abs(d) < 2.2) yaw += d * Math.min(1, dt * 1.3); } }
     push(player.x, player.z, player.a, .9, 2.15); for (const s of SPOTS.spots) if (Math.abs(s[0] - me.x) < 3.2 && Math.abs(s[1] - me.z) < 3.2) push(s[0], s[1], s[2] + s[5], .9, 2.15);
-    for (const L of [SPOTS.lot, SPOTS.mid, SPOTS.end, RIVALS.out]) for (const p of L) { const dx = me.x - p.x, dz = me.z - p.z, d = dx * dx + dz * dz; if (d < .27 && d > 1e-6 && !p.hide) { const q = Math.sqrt(d), k = (.52 - q) / q; me.x += dx * k; me.z += dz * k; } }
-    me.x = clamp(me.x, 5458.3, 5516.1); me.z = clamp(me.z, -7618.9, -7543); const ty = walkY(me.x, me.z); me.y += (ty - me.y) * Math.min(1, dt * 14);
-    const cl = v ? run ? 'run' : 'walk' : 'idle'; if (cl !== me.clip) { mixA = [PPL.NAMES.indexOf(me.clip) * 24, me.ph, me.sp / PPL.DUR[me.clip]]; mixT = 1; me.sp = 1; me.ph = -((PPL.time.value / PPL.DUR[cl]) % 1) + (cl === 'idle' ? 0 : .05); me.clip = cl; } mixT = Math.max(0, mixT - dt / .2); near = Math.hypot(me.x - player.x, me.z - player.z) < 2.9; TALK.step(me, dt); pal = TALK.on ? null : TALK.near(me, [RIVALS.out, SPOTS.lot, SPOTS.mid, SPOTS.end]); if (TALK.on && look < 0 && lk.id == null) yaw += wrapA(Math.atan2(TALK.who.x - me.x, TALK.who.z - me.z) + .55 - yaw) * Math.min(1, dt * 3); if (TALK.on && !v) me.a += wrapA(Math.atan2(TALK.who.x - me.x, TALK.who.z - me.z) - me.a) * Math.min(1, dt * 7); me.hide = false;
+    for (const L of [SPOTS.lot, SPOTS.mid, SPOTS.end, RIVALS.out, STREET.snap]) for (const p of L) { const dx = me.x - p.x, dz = me.z - p.z, d = dx * dx + dz * dz; if (d < .27 && d > 1e-6 && !p.hide) { const q = Math.sqrt(d), k = (.52 - q) / q; me.x += dx * k; me.z += dz * k; } }
+    for (const q of STREET.cars) push(q.x, q.z, q.a, .95, 2.35); if (!STREET.open(me.x, me.z)) { if (STREET.open(me.x, z0)) me.z = z0; else if (STREET.open(x0, me.z)) me.x = x0; else { me.x = x0; me.z = z0; } } const ty = walkY(me.x, me.z); me.y += (ty - me.y) * Math.min(1, dt * 14);
+    const cl = v ? run ? 'run' : 'walk' : 'idle'; if (cl !== me.clip) { mixA = [PPL.NAMES.indexOf(me.clip) * 24, me.ph, me.sp / PPL.DUR[me.clip]]; mixT = 1; me.sp = 1; me.ph = -((PPL.time.value / PPL.DUR[cl]) % 1) + (cl === 'idle' ? 0 : .05); me.clip = cl; } mixT = Math.max(0, mixT - dt / .2); near = Math.hypot(me.x - player.x, me.z - player.z) < 2.9; TALK.step(me, dt); pal = TALK.on ? null : TALK.near(me, [RIVALS.out, STREET.snap, SPOTS.lot, SPOTS.mid, SPOTS.end]); if (TALK.on && look < 0 && lk.id == null) yaw += wrapA(Math.atan2(TALK.who.x - me.x, TALK.who.z - me.z) + .55 - yaw) * Math.min(1, dt * 3); if (TALK.on && !v) me.a += wrapA(Math.atan2(TALK.who.x - me.x, TALK.who.z - me.z) - me.a) * Math.min(1, dt * 7); me.hide = false;
     if (own) { const o = own.L[0], M = new THREE.Matrix4().makeRotationY(me.a).setPosition(me.x, me.y, me.z); o.setMatrixAt(0, M); o.instanceMatrix.needsUpdate = true; own.iA.setXYZW(0, PPL.NAMES.indexOf(me.clip) * 24, me.ph, me.sp / PPL.DUR[me.clip], 0); own.iA.needsUpdate = true; own.L.forEach(x => { x.visible = true; const q = x.material.userData.mix; if (q) q.value.set(mixA[0], mixA[1], mixA[2], mixT * mixT * (3 - 2 * mixT)); }); own.spot.visible = true; own.spot.position.set(me.x, me.y + .03, me.z); }
   }
   const eye = new THREE.Vector3(), at = new THREE.Vector3(); let fresh = true;
   function cam_(dt) {
-    const tall = innerHeight > innerWidth, w = out && me; let d, h; if (w) { at.set(me.x, me.y + 1.35, me.z); d = tall ? 4.2 : 3.5; h = Math.sin(pitch) * d; d *= Math.cos(pitch); } else { at.set(player.x, player.y + .9, player.z); d = tall ? 9 : 6.4; h = 1.5 + Math.sin(pitch) * 4; }
+    const tall = innerHeight > innerWidth, w = out && me; let d, h; if (w) { at.set(me.x, me.y + 1.35, me.z); d = tall ? 4.2 : 3.5; h = Math.sin(pitch) * d; d *= Math.cos(pitch); let u = 1; while (u > .2 && STREET.wall(at.x - Math.sin(yaw) * d * u, at.z - Math.cos(yaw) * d * u)) u -= .08; d *= u; h *= u; } else { at.set(player.x, player.y + .9, player.z); d = tall ? 9 : 6.4; h = 1.5 + Math.sin(pitch) * 4; }
     eye.set(at.x - Math.sin(yaw) * d, Math.max(CRZ.Y + .35, at.y + h), at.z - Math.cos(yaw) * d); const k = fresh ? 1 : 1 - Math.exp(-(drive ? 5 : 12) * dt); if (drive) { yaw += wrapA(player.a - yaw) * Math.min(1, dt * 2.5); } camera.position.lerp(eye, k); at.y += .1; camera.lookAt(at); fresh = false; camera.fov = lerp(camera.fov, 58, .2); camera.updateProjectionMatrix();
   }
   // keys, mouse and thumbs
@@ -7931,7 +8032,7 @@ if (CR && CR.auto) { delete CR.auto; saveCR(); if (menuMode === 'career' && curE
 if (ACC.online) ACC.load().catch(() => { });   // after everything exists: sign-in callbacks can touch the menu car
 if (AUTO.has('auto')) { if (AUTO.get('body')) cfg.body = AUTO.get('body'); cfg.mode = AUTO.get('auto') || 'race'; startRace(); }
 keepSeen();
-window.__hr = { MIRROR, AUTO, curEv, cityScene, cityWon, TAGS, WX, REAL, sprint, slipstream, asGarage, P_: P, AUTO, NET, RIVALS, MEET, PPL, get SPOTS() { return SPOTS; },  get wView() { return wView; }, GRAB, get camT() { return cam.t; }, setView(v) { camView = v; }, get camera() { return camera; }, winsDone, carWins, SHOP, TRAF, CAMS, ROADSIGN, CRZ, HWA, scene, physics, playerPerf, statNow, showCar, SPEC, ENGINES, carOpen, raceLook, get LOAN() { return LOAN; }, CELLS, cellCull, get nearR() { return nearR; }, get pixR() { return pixR; }, padTick, get padEl() { return padEl; }, EV, SCENES, CREWS, GOALS, tierPerf, evRoster, playScene, PICS, storyNext, storyPick, careerGo, get CR() { return CR; }, set CR(v) { CR = v; }, get CE() { return CE; }, set CE(v) { CE = v; }, get ST() { return ST; }, ENG_URL, Snd, engCfg, Ray: THREE.Raycaster, groundAt, G: () => G, MODELS, CELLS, cellCull, BODIES, RIMS, CARS, AI_DEF, loadLook, makeCar, scene, renderer, get cops() { return cops; }, get copZone() { return copZone; }, switchCar, rebuildPlayerModel, saveG, place, step, aiLook, aiInput, fitment, lowest, camera1, get raceT() { return raceT; }, frame, openGarage, setTab: t => { gTab = t; renderGarage(); }, applyTOD, FI, SI, DS, HW, curv, cam, get state() { return state; }, get cars() { return cars; }, get player() { return player; }, get player2() { return player2; }, keys, cfg, startRace, toMenu, N, TLEN };
+window.__hr = { get RIV() { return RIVALS; }, get STREET() { return STREET; }, loadModel, MIRROR, AUTO, curEv, cityScene, cityWon, TAGS, WX, REAL, sprint, slipstream, asGarage, P_: P, AUTO, NET, RIVALS, MEET, PPL, get SPOTS() { return SPOTS; },  get wView() { return wView; }, GRAB, get camT() { return cam.t; }, setView(v) { camView = v; }, get camera() { return camera; }, winsDone, carWins, SHOP, TRAF, CAMS, ROADSIGN, CRZ, HWA, scene, physics, playerPerf, statNow, showCar, SPEC, ENGINES, carOpen, raceLook, get LOAN() { return LOAN; }, CELLS, cellCull, get nearR() { return nearR; }, get pixR() { return pixR; }, padTick, get padEl() { return padEl; }, EV, SCENES, CREWS, GOALS, tierPerf, evRoster, playScene, PICS, storyNext, storyPick, careerGo, get CR() { return CR; }, set CR(v) { CR = v; }, get CE() { return CE; }, set CE(v) { CE = v; }, get ST() { return ST; }, ENG_URL, Snd, engCfg, Ray: THREE.Raycaster, groundAt, G: () => G, MODELS, CELLS, cellCull, BODIES, RIMS, CARS, AI_DEF, loadLook, makeCar, scene, renderer, get cops() { return cops; }, get copZone() { return copZone; }, switchCar, rebuildPlayerModel, saveG, place, step, aiLook, aiInput, fitment, lowest, camera1, get raceT() { return raceT; }, frame, openGarage, setTab: t => { gTab = t; renderGarage(); }, applyTOD, FI, SI, DS, HW, curv, cam, get state() { return state; }, get cars() { return cars; }, get player() { return player; }, get player2() { return player2; }, keys, cfg, startRace, toMenu, N, TLEN };
 </script>
 </body>
 </html>
