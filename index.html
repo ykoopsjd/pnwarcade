@@ -830,7 +830,7 @@ body.padon #topbar button:focus,body.padon #overlay :is(button,input,select,text
 <script>(function () {
 /* js/app-config.js */
 // Name and save prefix of the game. The single-file build can set window.APP_CONFIG before this runs.
-const APP = Object.assign({ id: 'husky', name: 'PNW ARCADE', title: 'PNW Arcade', prefix: 'husky', version: '2.8.3' }, window.APP_CONFIG || {}); // version: shown small on the title screen; bump it with every build
+const APP = Object.assign({ id: 'husky', name: 'PNW ARCADE', title: 'PNW Arcade', prefix: 'husky', version: '2.8.4' }, window.APP_CONFIG || {}); // version: shown small on the title screen; bump it with every build
 
 ;
 /* js/brand.js */
@@ -5913,7 +5913,7 @@ const UI = (() => {
   /* 2.0 GAMES HUB (user's mockup): switch, a CONTINUE bar for the last game, filter tabs, big cards (live gameplay clips, a true tag),
      and the top online scores. Tags only say what is really there. */
   let hubF = 'all';
-  const CARDS = [['night-races', 'PNW STREET RACING', 'Career · Split screen', 'local'], ['super-tkd', 'TKD FIGHTER', 'Ranked online', 'online local score'], ['scraptown', 'SCRAPTOWN U', 'Co-op brawler · 5 online', 'online local'], ['husky-keep', 'SPACE DEFENSE', 'High score', 'score'], ['sports', 'SPORTS', 'Championship', 'score'], ['street', 'STREET SPORTS', 'Local 2P', 'local'], ['more', 'MINI GAMES', 'Party games', 'score']];
+  const CARDS = [['night-races', 'PNW STREET RACING', 'Career · Split screen', 'local'], ['super-tkd', 'SUPER TKD FIGHTER 2', 'Ranked online', 'online local score'], ['scraptown', 'SCRAPTOWN U', 'Co-op brawler · 5 online', 'online local'], ['husky-keep', 'SPACE DEFENSE', 'High score', 'score'], ['sports', 'SPORTS', 'Championship', 'score'], ['street', 'STREET SPORTS', 'Local 2P', 'local'], ['more', 'MINI GAMES', 'Party games', 'score']];
   const lastGame = () => { try { return JSON.parse(localStorage.getItem(APP.prefix + '_lastgame') || 'null'); } catch (e) { return null; } };
   function hubFilter() { if (!current) return; current.querySelectorAll('.hubcard').forEach(b => { b.style.display = hubF === 'all' || (b.dataset.f || '').split(' ').includes(hubF) ? '' : 'none'; }); current.querySelectorAll('[data-action="hub-filter"]').forEach(b => b.classList.toggle('sel', b.dataset.f === hubF)); }
   actions['hub-filter'] = b => { hubF = b.dataset.f; hubFilter(); };
@@ -10587,6 +10587,8 @@ const SF_GLOBE = (() => {
 const R0 = (ctx, x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); }; /* small rect helper for SFArt.car */
 const SFArt = {
   // slanted arcade lettering with a metal gradient
+  /* the game's name with the big 2 after it: measured, so it fits with any phone's font. cx = the middle of the whole title */
+  title2(ctx, str, cx, y, size, ns, max, a, b) { const W = (q, z) => { ctx.save(); ctx.font = `900 italic ${z}px Impact,'Arial Black','Trebuchet MS',sans-serif`; const w = ctx.measureText(q).width; ctx.restore(); return w; }, w = W(str, size), n = W('2', ns), g = size * 0.32, k = Math.min(1, max / (w + g + n)), L = -(w + g + n) / 2; ctx.save(); ctx.translate(cx, y); ctx.scale(k, k); this.logo(ctx, str, L + w / 2, 0, size, a[0], a[1]); this.logo(ctx, '2', L + w + g + n / 2, -ns * 0.09, ns, b[0], b[1]); ctx.restore(); return L * k; },
   logo(ctx, str, x, y, size, c1, c2, c3) { ctx.save(); ctx.translate(x, y); ctx.transform(1, 0, -0.16, 1, 0, 0); ctx.font = `900 italic ${size}px Impact,'Arial Black','Trebuchet MS',sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#12071f'; ctx.lineWidth = size * 0.26; ctx.strokeText(str, 0, 4); ctx.strokeStyle = c3 || '#fff'; ctx.lineWidth = size * 0.1; ctx.strokeText(str, 0, 0); const g = ctx.createLinearGradient(0, -size / 2, 0, size / 2); g.addColorStop(0, c1); g.addColorStop(0.48, c1); g.addColorStop(0.52, c2); g.addColorStop(1, '#fff6c8'); ctx.fillStyle = g; ctx.fillText(str, 0, 0); ctx.restore(); },
   speed(ctx, c, t, dir, a) { ctx.save(); ctx.globalAlpha = a == null ? 0.5 : a; ctx.fillStyle = c; for (let i = 0; i < 26; i++) { const y = (i * 53) % 560, w = 120 + (i * 97) % 260, x = ((i * 211 + t * (700 + (i % 5) * 160)) % 1400) - 300; ctx.fillRect(dir > 0 ? x : 960 - x - w, y, w, 2 + (i % 4) * 2); } ctx.restore(); },
   // last 30 seconds: the floor cracks, and in the last 10 it breaks apart
@@ -11432,7 +11434,7 @@ class SuperTkdGame {
     else {
       const a = t - 4.9, z = 1 + 2.4 * Math.pow(Math.max(0, 1 - a * 4), 2); Gfx.sky(ctx, 960, 560, '#12071f', '#4B2E83'); for (let i = 0; i < 18; i++) { ctx.save(); ctx.translate(480, 230); ctx.rotate(i * 0.349 + t * 0.12); ctx.fillStyle = i % 2 ? 'rgba(255,199,0,.16)' : 'rgba(160,110,255,.2)'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(900, -80); ctx.lineTo(900, 80); ctx.fill(); ctx.restore(); }
       [['howler', 90, 1], ['biggs', 210, 1], ['flurry', 318, 1], ['jolt', 642, -1], ['rico', 750, -1], ['zippy', 866, -1]].forEach(([id, x, d], i) => { const c = sfChar(id); SFRig.draw(ctx, c, x, 520, 1.35, Object.assign(this.idle(c, i), { facing: d })); }); SFRig.draw(ctx, sfChar('mike'), 430, 530, 1.75, Object.assign(this.idle(sfChar('mike'), 1), { facing: 1 })); SFRig.draw(ctx, sfChar('micah'), 540, 530, 1.75, Object.assign(this.idle(sfChar('micah'), 2), { facing: -1 }));
-      ctx.save(); ctx.translate(480, 150); ctx.scale(z, z); if (a < 0.6) for (let i = 0; i < 5; i++) SFArt.bolt(ctx, U.rand(-420, 420), -160, U.rand(-260, 260), 90, 3, '#FFC700'); SFArt.logo(ctx, 'SUPER', -150, -66, 62, '#ff6a3a', '#ffd21f'); SFArt.logo(ctx, 'TKD FIGHTER', 10, 22, 108, '#ffd21f', '#e2361f'); ctx.restore(); if (a < 0.25) { ctx.fillStyle = `rgba(255,255,255,${1 - a * 4})`; ctx.fillRect(0, 0, 960, 560); }
+      ctx.save(); ctx.translate(480, 150); ctx.scale(z, z); if (a < 0.6) for (let i = 0; i < 5; i++) SFArt.bolt(ctx, U.rand(-420, 420), -160, U.rand(-260, 260), 90, 3, '#FFC700'); { const L = SFArt.title2(ctx, 'TKD FIGHTER', 0, 22, 108, 168, 800, ['#ffd21f', '#e2361f'], ['#ff6a3a', '#ffd21f']); SFArt.logo(ctx, 'SUPER', L + 170, -66, 62, '#ff6a3a', '#ffd21f'); } ctx.restore(); if (a < 0.25) { ctx.fillStyle = `rgba(255,255,255,${1 - a * 4})`; ctx.fillRect(0, 0, 960, 560); }
       const pc = this.loaded ? 1 : U.clamp(a / 2.4, 0, 1); if (pc < 1) { ctx.fillStyle = '#0b0614'; ctx.fillRect(310, 256, 340, 22); ctx.fillStyle = '#FFC700'; ctx.fillRect(314, 260, 332 * pc, 14); Gfx.text(ctx, `NOW LOADING ${Math.floor(pc * 100)}%`, 480, 296, { size: 18 }); } else if (Math.floor(t * 2.4) % 2 === 0) Gfx.text(ctx, Pad.get() ? 'PRESS START' : 'PRESS ENTER', 480, 274, { size: 32, color: '#fff' });
     }
     ctx.fillStyle = 'rgba(0,0,0,.16)'; for (let y = 0; y < 560; y += 4) ctx.fillRect(0, y, 960, 1.6); if (t < 4.9) Gfx.text(ctx, 'ENTER = skip', 900, 544, { size: 12, color: '#999', align: 'right' });
@@ -11522,7 +11524,7 @@ class SuperTkdGame {
   }
   dMode(ctx) {
     Gfx.sky(ctx, 960, 560, '#12071f', '#4B2E83'); for (let i = 0; i < 18; i++) { ctx.save(); ctx.translate(480, 200); ctx.rotate(i * 0.349 + this.t * 0.12); ctx.fillStyle = i % 2 ? 'rgba(255,199,0,.07)' : 'rgba(255,255,255,.04)'; ctx.fillRect(0, -30, 700, 60); ctx.restore(); }
-    SFArt.logo(ctx, 'SUPER TKD', 480, 120, 70, '#ff6a3a', '#ffd21f'); const S = SFStory.load();
+    SFArt.title2(ctx, 'SUPER TKD FIGHTER', 480, 120, 70, 104, 780, ['#ff6a3a', '#ffd21f'], ['#ffd21f', '#e2361f']); const S = SFStory.load();
     const R = this.modeRows(), run = SFStory.run(); R.forEach((s, i) => { const y = this.modeY(i, R.length), on = this.mi % R.length === i; ctx.fillStyle = on ? '#FFC700' : 'rgba(10,4,24,.78)'; const H = this.modeH(R.length); Gfx.roundRect(ctx, 330, y - H / 2, 300, H, 10); ctx.fill(); Gfx.text(ctx, (s.lock ? '🔒 ' : '') + s.t, 480, y + 1, { size: 23, color: on ? '#12071f' : s.lock ? '#8d86a3' : '#fff', stroke: false }); if (s.a === 'level') { Gfx.text(ctx, '◀', 350, y + 1, { size: 20, color: on ? '#12071f' : '#FFC700', stroke: false }); Gfx.text(ctx, '▶', 610, y + 1, { size: 20, color: on ? '#12071f' : '#FFC700', stroke: false }); } }); this.dLevel(ctx, run); this.dAdmin(ctx);
     if (run) { const me = sfChar(run.me); Gfx.hudBox(ctx, 650, 196, 290, 120); ctx.save(); ctx.beginPath(); ctx.rect(652, 198, 286, 116); ctx.clip(); SFRig.bust(ctx, me, 690, 262, 1.25, 1, null); ctx.restore(); Gfx.text(ctx, `${me.name}'S STORY`, 830, 220, { size: 16, color: me.col }); Gfx.text(ctx, `Fight ${run.i + 1} of ${run.lad.length}`, 830, 244, { size: 14, color: '#E8E3D3' }); this.pips(ctx, 830, 286, run.lad.length, run.i, 9); }
     { const n = SF_ROSTER.length, u = S.unlocked.filter(id => sfChar(id)).length, top = run ? 334 : 196, bx = 668, bw = 254, by = top + 40; /* 1.9.71: moved to a side panel under the story card (it covered the menu) */ Gfx.hudBox(ctx, 650, top, 290, 112); Gfx.text(ctx, `FIGHTERS UNLOCKED  ${u} / ${n}`, 795, top + 22, { size: 15, color: '#FFE08A' }); ctx.fillStyle = 'rgba(10,4,24,.85)'; Gfx.roundRect(ctx, bx, by, bw, 20, 10); ctx.fill(); const g = ctx.createLinearGradient(bx, 0, bx + bw, 0); g.addColorStop(0, '#ff6a3a'); g.addColorStop(1, '#ffd21f'); ctx.fillStyle = g; Gfx.roundRect(ctx, bx, by, Math.max(20, bw * u / n), 20, 10); ctx.fill(); ctx.strokeStyle = '#FFC700'; ctx.lineWidth = 2; Gfx.roundRect(ctx, bx, by, bw, 20, 10); ctx.stroke(); for (let j = 1; j < n; j++) { ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(bx + bw * j / n, by + 3, 1.5, 14); }
@@ -18148,7 +18150,7 @@ const Cloud = (() => {
   // boards for games that keep their own bests (Super TKD streak, Car Smash time, Husky Keep waves): only send when it beats what we sent before
   const LOW = { tkd_carsmash: 1 }, mem = {};
   function submitBest(key, av, value) { if (!av || !av.name || !(value > 0)) return; const k = key + '|' + av.name, old = mem[k] != null ? mem[k] : +(localStorage.getItem(APP.prefix + '_ob_' + k) || 0); const better = !old || (LOW[key] ? value < old : value > old); if (!better) return; mem[k] = value; try { localStorage.setItem(APP.prefix + '_ob_' + k, String(value)); } catch (e) { } submit(key, av, value); }
-  const EXTRA = [['tkd_wins', 'Super TKD · matches won (vs CPU, arcade + story)', v => `${v} win${v === 1 ? '' : 's'}`], ['tkd_carsmash', 'Car Smash · fastest wreck', v => `${(+v).toFixed(2)} s`], ['keep_td', 'Space Defense · top down · best wave', v => `wave ${v}`], ['keep_fp', 'Space Defense · first person · best wave', v => `wave ${v}`], ['keep_td2', 'Space Defense · 2P lanes · best wave', v => `wave ${v}`]];
+  const EXTRA = [['tkd_wins', 'Super TKD Fighter 2 · matches won (vs CPU, arcade + story)', v => `${v} win${v === 1 ? '' : 's'}`], ['tkd_carsmash', 'Car Smash · fastest wreck', v => `${(+v).toFixed(2)} s`], ['keep_td', 'Space Defense · top down · best wave', v => `wave ${v}`], ['keep_fp', 'Space Defense · first person · best wave', v => `wave ${v}`], ['keep_td2', 'Space Defense · 2P lanes · best wave', v => `wave ${v}`]];
   /* 1.9.79: Billion -> TWENTY GRAND. Older online scores show at their new-ladder value */
   /* 1.9.83 (user: "put a multiplier for the harder difficulty ... easy gets nothing and hard gets like 1.5x"): replaces Hard-only. Every run counts;
      docs keep the RAW score + diff, and the boost is applied only when ranking, so the numbers can be retuned later. Old docs with no diff = Easy.
@@ -18202,7 +18204,7 @@ const Cloud = (() => {
 const Stats = (() => {
   const IDLE = 600, FLUSH = 120000;
   // games that aren't events get their class name as the key; these are the friendly names for the stats screen
-  const NAMES = { HuskyKeep: 'Space Defense', SuperTkdGame: 'TKD Fighter', OnlineTkd: 'TKD Fighter Online', ScraptownGame: 'Scraptown University', StreetHoops: 'Street Hoops', StreetSoccer: 'Street Soccer', StreetFootball: 'Street Football', StreetBaseball: 'Street Baseball', StreetDunk: 'Dunk Contest', StreetThree: '3-Point Shootout', StreetDerby: 'Street Home Run Derby' };
+  const NAMES = { HuskyKeep: 'Space Defense', SuperTkdGame: 'Super TKD Fighter 2', OnlineTkd: 'Super TKD Fighter 2 Online', ScraptownGame: 'Scraptown University', StreetHoops: 'Street Hoops', StreetSoccer: 'Street Soccer', StreetFootball: 'Street Football', StreetBaseball: 'Street Baseball', StreetDunk: 'Dunk Contest', StreetThree: '3-Point Shootout', StreetDerby: 'Street Home Run Derby' };
   let site = 0, games = {}, visit = true, lastKey = null, lastFlush = Date.now(), lastInput = Date.now() / 1000, busy = false;
   const today = () => { try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date()); } catch (e) { return new Date().toISOString().slice(0, 10); } };
   const touch = () => { lastInput = Date.now() / 1000; };
@@ -18627,7 +18629,7 @@ const Modes = (() => {
     ["GK5", "2018 Honda Fit / Jazz", "Ddiaz Design", "CC-BY-NC-SA-4.0"],
     ["KPGC10", "1971 Nissan Skyline 2000 GT-R", "OUTPISTON", "CC-BY-NC-SA-4.0"]
   ];
-  A['credits'] = () => UI.show(`<h2>CREDITS</h2><div class="results-box credbox"><p><b>Super TKD bonus cars</b></p><p>The cars you smash are pictures drawn from these 3D models (sketchfab.com). Badges and logos were removed, and the models were simplified, recolored and redrawn as cartoons. Pictures made from models marked SA are shared under that same license. Licenses: creativecommons.org/licenses</p>${CAR_CREDITS.map(c => `<p>${U.esc(c[0])}: based on "${U.esc(c[1])}" by <b>${U.esc(c[2])}</b>, ${c[3]}</p>`).join('')}<p>Not affiliated with or endorsed by any car company. PNW Street Racing has its own full credits in its menu.</p></div><button class="btn primary" data-action="settings-back" data-back autofocus>BACK</button>`, 'top', 'credits');
+  A['credits'] = () => UI.show(`<h2>CREDITS</h2><div class="results-box credbox"><p><b>Super TKD Fighter 2 bonus cars</b></p><p>The cars you smash are pictures drawn from these 3D models (sketchfab.com). Badges and logos were removed, and the models were simplified, recolored and redrawn as cartoons. Pictures made from models marked SA are shared under that same license. Licenses: creativecommons.org/licenses</p>${CAR_CREDITS.map(c => `<p>${U.esc(c[0])}: based on "${U.esc(c[1])}" by <b>${U.esc(c[2])}</b>, ${c[3]}</p>`).join('')}<p>Not affiliated with or endorsed by any car company. PNW Street Racing has its own full credits in its menu.</p></div><button class="btn primary" data-action="settings-back" data-back autofocus>BACK</button>`, 'top', 'credits');
   A['settings-back'] = () => settings();
   A['settings'] = () => { const s = UI.screenName(); setBack = !av() ? 'to-title' : 'mode-pick'; settings(); };
   const keep = (sel, fn) => { fn(); settings(); const x = document.querySelector(sel); if (x) setTimeout(() => x.focus(), 0); };
@@ -18659,7 +18661,7 @@ const Modes = (() => {
 
 ;
 /* js/sfonline.js */
-// SUPER TKD ONLINE, part 2 (1.9.87): the match screens, the lobby (player list, challenges, chat, room codes), win records, ranks and Find Match.
+// SUPER TKD FIGHTER 2 ONLINE, part 2 (1.9.87): the match screens, the lobby (player list, challenges, chat, room codes), win records, ranks and Find Match.
 // Firestore only introduces the two players and keeps the lobby, chat and ranks. The fight itself goes straight between the two computers (sfnet.js).
 //   lobby/{uid} who's here · tkdcalls/{id} a challenge + connection info · tkdrooms/{code} · tkdchat/{id} · tkdrank/{uid__name} · tkdends/{id} dropped matches
 //   tkdreports/{id} (owner reads) · tkdbans/{uid} (owner writes). The matching rules are in FIREBASE_RULES.txt (not uploaded).
@@ -18838,16 +18840,16 @@ const TkdNet = (() => {
   function unlisten() { subs.forEach(f => { try { f(); } catch (e) { } }); subs = []; }
   async function enter(after) {
     av = App.avatar; if (!av) return; here = true;
-    if (SFAdmin.on) { UI.show('<h2>SUPER TKD ONLINE</h2><p class="sub">Online is off in admin mode. Leave admin mode first.</p><div class="row"><button class="btn primary" data-action="tn-leave" data-back autofocus>BACK</button></div>', '', 'tkdnet'); return; }
-    UI.show('<h2>SUPER TKD ONLINE</h2><p class="sub">Connecting...</p><div class="row"><button class="btn ghost small" data-action="tn-leave" data-back>Back</button></div>', '', 'tkdnet');
-    let ok = false; if (!window.__mockNet && !Cloud.on) { UI.show('<h2>SUPER TKD ONLINE</h2><p class="sub">You need the internet to play online.</p><div class="row"><button class="btn primary" data-action="tn-leave" data-back autofocus>BACK</button></div>', '', 'tkdnet'); return; }
-    try { ok = await Promise.race([db.ready(), new Promise((_, no) => setTimeout(() => no(new Error('slow')), 20000))]); } catch (e) { UI.show('<h2>SUPER TKD ONLINE</h2><p class="sub">Could not connect. Check your internet and try again.</p><div class="row"><button class="btn primary" data-action="tkd-online">TRY AGAIN</button><button class="btn ghost small" data-action="tn-leave" data-back>Back</button></div>', '', 'tkdnet'); return; }
+    if (SFAdmin.on) { UI.show('<h2>SUPER TKD FIGHTER 2 ONLINE</h2><p class="sub">Online is off in admin mode. Leave admin mode first.</p><div class="row"><button class="btn primary" data-action="tn-leave" data-back autofocus>BACK</button></div>', '', 'tkdnet'); return; }
+    UI.show('<h2>SUPER TKD FIGHTER 2 ONLINE</h2><p class="sub">Connecting...</p><div class="row"><button class="btn ghost small" data-action="tn-leave" data-back>Back</button></div>', '', 'tkdnet');
+    let ok = false; if (!window.__mockNet && !Cloud.on) { UI.show('<h2>SUPER TKD FIGHTER 2 ONLINE</h2><p class="sub">You need the internet to play online.</p><div class="row"><button class="btn primary" data-action="tn-leave" data-back autofocus>BACK</button></div>', '', 'tkdnet'); return; }
+    try { ok = await Promise.race([db.ready(), new Promise((_, no) => setTimeout(() => no(new Error('slow')), 20000))]); } catch (e) { UI.show('<h2>SUPER TKD FIGHTER 2 ONLINE</h2><p class="sub">Could not connect. Check your internet and try again.</p><div class="row"><button class="btn primary" data-action="tkd-online">TRY AGAIN</button><button class="btn ghost small" data-action="tn-leave" data-back>Back</button></div>', '', 'tkdnet'); return; }
     if (!here) return; if (!ok) { signin(); return; }
     me = { uid: db.uid, name: ChatFilter.name(av.name), country: av.country || '', lv: Shop.level(av.name).L }; st = 'open'; qs = 0; room = null; await within(loadRank(), 9000); if (!here) return; rank = rank || { pts: 0, w: 0, l: 0, season: TkdRank.season(srv()).n, best: 0, pend: null }; me.pts = rank.pts; screen(); await within(put(), 7000); if (!here) return; listen(); if (!clock) clock = setInterval(tick, 1000);
     db.list('tkdreports', { lim: 50 }).then(L => { owner = true; reports = L; drawMe(); if (here) db.list('tkdchat', { order: ['at', 'asc'], lim: 60 }).then(C => C.filter(c => srv() - (db.ms(c.at) || srv()) > 864e5).forEach(c => db.del('tkdchat/' + c.id).catch(() => { }))); }, () => { owner = false; }); /* only the owner's account may read reports; also sweeps chat older than a day */
     if (after === 'find') find();
   }
-  function signin() { UI.show(`<h2>SUPER TKD ONLINE</h2><div class="loginbox"><div class="lb-t">SIGN IN TO PLAY ONLINE</div><p class="sub">Your wins, rank and matches are kept on your account.</p><div class="row lb-btns"><button class="btn primary" data-action="tn-google" autofocus>GOOGLE</button><button class="btn" data-action="cloud-email">EMAIL</button></div><div id="lb-msg"></div></div><div class="row"><button class="btn ghost small" data-action="tn-leave" data-back>Back</button></div>`, '', 'tkdnet'); }
+  function signin() { UI.show(`<h2>SUPER TKD FIGHTER 2 ONLINE</h2><div class="loginbox"><div class="lb-t">SIGN IN TO PLAY ONLINE</div><p class="sub">Your wins, rank and matches are kept on your account.</p><div class="row lb-btns"><button class="btn primary" data-action="tn-google" autofocus>GOOGLE</button><button class="btn" data-action="cloud-email">EMAIL</button></div><div id="lb-msg"></div></div><div class="row"><button class="btn ghost small" data-action="tn-leave" data-back>Back</button></div>`, '', 'tkdnet'); }
   A['tn-google'] = async () => { const m = $('lb-msg'); if (m) m.textContent = 'Opening Google sign-in...'; const e = await Cloud.google().catch(() => 'Could not reach the sign-in service.'); if (e) { if ($('lb-msg')) $('lb-msg').textContent = e; return; } enter(); };
   function leave(go) { here = false; hang(); unlisten(); clearInterval(clock); clock = null; if (me) { if (room) db.del('tkdrooms/' + room).catch(() => { }); db.del('lobby/' + me.uid).catch(() => { }); } room = null; people = []; if (go) App.tkdMenu(); }
   A['tn-leave'] = () => leave(true);
@@ -18906,7 +18908,7 @@ const TkdNet = (() => {
 
   // ---------- drawing ----------
   function screen() {
-    UI.show(`<div class="tnet"><div class="tn-head"><h2>SUPER TKD ONLINE</h2><div id="tn-me"></div></div><div class="tn-cols"><div class="tn-box"><div class="tn-t">IN THE LOBBY <span id="tn-n"></span></div><div id="tn-people"></div></div><div class="tn-box"><div class="tn-t">CHAT</div><div id="tn-chat"></div><div class="tn-say"><input id="tn-text" maxlength="140" placeholder="Say something" autocomplete="off"><button class="btn small primary" data-t="say" data-default>SEND</button></div></div></div></div><div id="tn-modal"></div>`, 'top', 'tkdnet');
+    UI.show(`<div class="tnet"><div class="tn-head"><h2>SUPER TKD FIGHTER 2 ONLINE</h2><div id="tn-me"></div></div><div class="tn-cols"><div class="tn-box"><div class="tn-t">IN THE LOBBY <span id="tn-n"></span></div><div id="tn-people"></div></div><div class="tn-box"><div class="tn-t">CHAT</div><div id="tn-chat"></div><div class="tn-say"><input id="tn-text" maxlength="140" placeholder="Say something" autocomplete="off"><button class="btn small primary" data-t="say" data-default>SEND</button></div></div></div></div><div id="tn-modal"></div>`, 'top', 'tkdnet');
     const root = document.querySelector('.tnet').parentNode; root.addEventListener('click', e => { if (e.target.closest('[data-action="tn-leave"]')) { Sound.sfx('click'); leave(true); return; }  const b = e.target.closest('[data-t]'); if (b && !b.disabled) { Sound.sfx('click'); press(b.dataset.t, b); } }); drawMe(); drawPeople(); drawChat(); setTimeout(() => { const f = $('tn-find'); if (f) f.focus(); }, 30);
   }
   // redraw a list without losing the button you're on (controllers)
