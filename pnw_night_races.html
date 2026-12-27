@@ -138,6 +138,12 @@ body.phone #gStat{display:none}@media(max-width:940px){#gStat{display:none}}@med
 @media (max-height:500px){#nearHud{bottom:6px}#nearHud b{font-size:15px}#nearHud i{width:96px;height:3px}}
 @media (max-width:700px){#nearHud{bottom:200px}#nearHud b{font-size:18px}}
 body.split #nearHud{bottom:calc(50% + 10px)}
+.mirror{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:min(400px,30vw);aspect-ratio:4.2;box-sizing:border-box;border:3px solid #14161f;border-radius:9px;box-shadow:0 0 0 2px rgba(255,255,255,.28),0 6px 18px rgba(0,0,0,.45);pointer-events:none}
+body.mir #timerBox{top:calc(min(400px,30vw)/4.2 + 18px)}body.mir #driftBox{top:calc(min(400px,30vw)/4.2 + 92px)}
+body.split .mirror{width:min(270px,26vw);top:8px}body.split.mir #timerBox,body.split.mir #tag2{top:calc(min(270px,26vw)/4.2 + 14px)}
+@media (max-width:700px){.mirror{width:132px;top:54px;left:calc(50% - 8px);border-width:2px}body.mir #timerBox{top:136px}body.mir #driftBox{top:180px}}
+@media (orientation:landscape){body.phone .mirror{width:210px;top:6px;border-width:2px}body.phone.mir #hud #timerBox{top:60px}body.phone.mir #hud #driftBox{top:112px}}
+@media (orientation:portrait){body.phone .mirror{width:min(136px,35vw);top:54px;left:calc(50% - 6px)}body.phone.mir #hud #timerBox{top:130px}}
 #camPip{position:absolute;left:14px;top:176px;width:min(272px,34vw);aspect-ratio:1.6;border:3px solid #8a90b8;box-shadow:0 8px 26px rgba(0,0,0,.5);pointer-events:none;transition:border-color .15s}#camPip.ok{border-color:#ffd21f}#camPip.per{border-color:#5dff8f;box-shadow:0 0 22px rgba(93,255,143,.55)}
 #camPip i{position:absolute;width:16%;height:22%;border:2px solid #fff;opacity:.85}#camPip i:nth-child(1){left:14%;top:14%;border-right:0;border-bottom:0}#camPip i:nth-child(2){right:14%;top:14%;border-left:0;border-bottom:0}#camPip i:nth-child(3){left:14%;bottom:14%;border-right:0;border-top:0}#camPip i:nth-child(4){right:14%;bottom:14%;border-left:0;border-top:0}#camPip.per i{border-color:#5dff8f}
 #camPip b{position:absolute;left:0;top:-22px;font:900 italic 13px "Arial Black",Arial,sans-serif;color:#fff;text-shadow:0 1px 5px #000}#camPip.per b{color:#5dff8f}#camPip.ok b{color:#ffd21f}#camPip span{position:absolute;right:0;bottom:-21px;white-space:pre;font:800 13px Arial,sans-serif;color:#fff;text-shadow:0 1px 5px #000}
@@ -407,6 +413,7 @@ body.split #street,body.touch #street{top:152px;width:134px;font-size:12px}
   <div class="row"><label>Music</label><div class="seg" id="optMusic"><button data-v="on">On</button><button data-v="off">Off</button></div><button class="pbtn alt" id="musNext">Next song</button></div>
   <div class="help" id="musNow" style="margin-top:0"></div>
   <div class="row"><label>Speed units</label><div class="seg" id="optUnits"><button data-v="mph">MPH</button><button data-v="kmh">KM/H</button></div></div>
+  <div class="row"><label>Rear view mirror</label><div class="seg" id="optMirror"><button data-v="on">On</button><button data-v="off">Off</button></div></div>
   <div class="row"><label>Career</label><button class="pbtn alt" id="crErase">Erase career</button></div>
   <div class="row"><label>Controls</label></div>
   <div class="help thelp" style="margin-top:0"><b>Steering pad</b> tap a side, or slide for a little or a lot. <b>GAS</b>, <b>BRAKE</b>, <b>DRIFT</b> and <b>NITRO</b> are on the right. NITRO fills back up as you drive. Stuck? Tap <b>II</b>, then Put car back on the road. Works held upright or sideways.</div>
@@ -591,29 +598,29 @@ Rosie(explaining): That's Roman. He's got a car lot. He's half of what keeps our
 %squishii
 # 10:15 PM
 I walk out to the parking lot with my hands in my pockets, and I stand there for a while.
-There's a rectangle on the ground where it isn't wet. It's about the size of a Civic.
+There's a dry spot on the ground, right where I parked the Civic.
 Rosie(surprised): Where's your CAR?
 Me: I had it for one day.
 Rosie(worried): I called the cops. They said they can have somebody here on Tuesday.
 Binh comes out so fast that his wheels throw water.
-Binh: I think I know who it was. A guy came in at six and asked if we sell windshield washer fluid. He was looking out the window the whole time. Black EM1, black wheels. His name's Joe.
+Binh: I think I know who it was. A guy came in at six and asked for a price on tires. He kept looking out the window at your car. Black EM1, black wheels. His name's Joe.
 Rosie(surprised): You got his NAME?
-Binh: He wanted a quote on tires. I have to write down a name.
+Binh: I need a name to write up the price, so he gave me his.
 Binh: Three different customers have told me about a storage place up on Cougar Mountain, with cars going in at night and nothing coming out. That's four minutes from here.
 [ I'm going up there. | goup ]
 Me: I'm going up there.
 Rosie(annoyed): By yourself? With what, the broom?
 [ We should wait for the cops. | waitcops ]
 Me: We should wait until Tuesday.
-Rosie(annoyed): By Tuesday it's a door and a steering wheel. Get in the truck.
+Rosie(annoyed): By Tuesday it'll be in pieces. Get in the truck.
 [ end ]
 Rosie(worried): I'll drop you at the gate. If it isn't there, you walk right back out. If it IS there, you drive it straight here, and you don't stop.
 %toto me
 # COUGAR MOUNTAIN, 11:40 PM
-It's there. It's between half of a yellow car and the other half of a yellow car.
-There's a hole where my radio was. There's a piece of tape on the windshield, and it says THURSDAY.
+My car's here. So this is a chop shop. They take stolen cars apart and sell the pieces.
+They already took my radio. There's tape on the windshield that says THURSDAY. That must be the day they cut mine up.
 The key's still in it. They really didn't think anybody would come.
-I turn it. It's a '92. It isn't quiet about it.
+I start it, and it's LOUD.
 Joe: HEY!
 %road
 @1.1.post stage=me
@@ -627,15 +634,15 @@ Steve looks at the car. He looks at me.
 Steve: You left the broom out.
 Me: Sorry.
 Steve: ...Good driving, $NAME:Rookie. Don't tell anybody I said that.
-Binh called the cops again. This time they went. They called back at two in the morning.
-Binh: It's empty. There's nothing up there. They cleaned out the whole building in three hours.
-Rosie(worried): Three hours? For a whole CHOP SHOP? How many of them are there?
+Binh calls the cops again and tells them where the chop shop is. They drive up there to look. At two in the morning, they call him back.
+Binh: The cops said the building's empty. The thieves moved everything out before they got there.
+Rosie(worried): They moved a whole CHOP SHOP in a couple of hours? How many of them are there?
 @1.2.pre stage=me
 %squishii_in_day me
 # LESSON ONE
 Rosie(explaining): You got away from three cars last night because you were scared. Scared works one time. After that, you've got to be good.
 Me: I'm here to change oil.
-Rosie(clipboard): And you will. But they had a sticker on that car with a day of the week on it. They're going to want it back.
+Rosie(clipboard): And you will. But they'd already picked a day to cut that car up. They're going to want it back.
 She gives me a bag. There's a radio in it. It's old, and it's got a sticker of a frog on it.
 Rosie(normal): It's my old one. It only gets two stations. One of them's mostly weather.
 Rosie(explaining): Lakemont, bottom to top. Brake before the corner, not in it. Look where you want to go. And I'm timing you, so no pressure!
@@ -649,9 +656,9 @@ Me: The bus.
 @1.3.pre stage=me,Sherman,Pat,Dima
 %squishii me,Sherman
 =pay:240
-Sherman: Everybody who works here gets one night on the hill with us. Seat belts, lights on, no phones. I made a sheet.
+Sherman: Everybody who works here gets to race us once. Seat belts, lights on, no phones. I made a sheet.
 Pat: Don't cry when you lose, rookie.
-Dima: He says that to everybody. He cried.
+Dima: He says that to everybody. He's the one who cried when he lost.
 Pat: I had ALLERGIES.
 %road
 @1.3.post stage=me,Sherman,Pat,Dima
@@ -660,10 +667,10 @@ Pat: ...All right, $NAME:Rookie. You can have the good locker.
 Sherman: You've heard of the Nahmean Cruise? New Year's Eve, the whole length of the freeway. Every crew in the state puts eight thousand in the pot. The winner goes home with eighty-eight.
 Eighty-eight thousand dollars. I think about a letter under a cereal box.
 Me: How do you get in?
-Sherman: You need a crew, and you need the other crews to say you belong there. The way they say it is, you beat them.
+Sherman: You need a crew, and every other crew has to vote you in. They only do that if you beat them.
 Me: I don't have a crew.
-Dima: What do you think that shirt is?
-I look down. It says SQUISHII. It's got my name on the other side.
+Dima: Yeah, you do. You're in ours.
+I look down at my work shirt. It says SQUISHII, and it's got my name on it.
 @1.4.pre stage=me,Joe
 %squishii me
 Rosie(annoyed): Don't look. Black EM1, across the street. He's been there for an hour. He's eating chips.
@@ -671,10 +678,10 @@ I look.
 Rosie(annoyed): I said DON'T look!
 I walk over there. He rolls the window down about two inches.
 Joe: That's my car you've got.
-Me: That's MY car I've got.
-Joe: I had it first. I mean, I had it second. Look, man, just give it back. I'm going to be in so much trouble.
+Me: You stole it from ME.
+Joe: Yeah, and then you stole it back. Look, man, just give it to me. I'm going to be in so much trouble.
 Me: Race me for it. If I lose, you can have it. If I win, you tell me who you work for.
-Joe looks at the chips. He looks at the Civic. You can see him doing the math, and you can see him getting it wrong.
+Joe looks at the Civic. He thinks he can beat it.
 Joe: Yeah, okay.
 %road
 @1.4.post stage=me,Joe
@@ -686,13 +693,13 @@ Joe: You were going to be number six.
 He counts them on his fingers. Josiah's MR2. Randy's S2000. Walt's CRX. Yev's hatchback. Kwan's E46.
 Joe: And there's a list, okay? It's a long list. He's not going to stop.
 Me: Then who picks them?
-Joe: Ask the guy in the teal hatch. Chris, from the Sleepers. He's the one who says what's parked where.
+Joe: Ask the guy in the teal hatch. Chris, from the Sleepers. He tells them where the good cars are parked.
 Joe: ...You're not going to tell anybody I told you, right?
 Rosie's standing right behind me. She waves at him.
 @2.1.pre stage=me,Chris,Braniff
 # CHAPTER 2: SLEEPERS IN SEATTLE
-Capitol Hill. A dozen cars that look like nothing at all. And one teal hatchback on white wheels.
-Chris: Whoa, who ordered a pizza?
+Capitol Hill. A dozen cars that look totally stock. And one teal hatchback on white wheels, the one that chased me.
+Chris: Whoa, who's this guy?
 Me: You know this car.
 Chris: I've never seen that car in my life. I'd remember. I'd have nightmares.
 Braniff: Be nice, Chris. Hi! I'm Braniff. That's a super clean hatch. Do you want a banana? I just went to the store.
@@ -703,7 +710,7 @@ Jackson: Your left tail light's out, by the way. I've got an extra bulb. It's th
 He's got a whole box of them. He changes it for me right there on the street.
 Me: Can I ask you guys something? Where was Chris on Monday night?
 Ming: Alki. He's always at Alki on Mondays. Why?
-They really don't know.
+They really don't know what Chris has been doing.
 @2.2.pre stage=me,Janice
 %squishii_in_day me
 Rosie(clipboard): So his whole crew's nice, and he's the only jerk?
@@ -722,25 +729,24 @@ The picture says 11:12 PM. They started chasing me at 11:42.
 @2.3.pre stage=me,Kevin,Jackson
 Kevin: Lake Washington tonight. It's really pretty with the sun going down. Try not to look at it.
 Jackson: I looked at it once.
-Kevin: He looked at it once.
+Kevin: He hit a curb.
 @2.3.post stage=me,Kevin,Chris
 Kevin: $NAME:Rookie, you're FAST. Chris, did you see that?
 Chris: I saw somebody get lucky.
 Kevin: Three times?
 Chris: Then it's a lot of luck, Kevin.
 @2.4.pre stage=me
->Rosie: ok so 30 minutes. alki to cougar mountain. can you even do that
->Me: only if you get off the beach really fast
->Rosie: how fast
->Me: under 1:50 maybe
->Rosie: well. youre the one with the car
+>Rosie: ok so chris is at alki at 11:12. hes chasing you on cougar mountain at 11:42
+>Rosie: can you even get there in 30 minutes
+>Me: only if you get off the beach in under 1:50
+>Rosie: well. youre the one with the car. go try it
 @2.4.post stage=me
-I stop at the end of the beach and look at the clock. He'd have made it. He'd have had time to get gas.
+I stop at the end of the beach and look at the clock. Chris could've made it from here to Cougar Mountain, easy.
 >Me: he could do it
 >Rosie: HA
->Rosie: im making a folder
+>Rosie: so hes lying. im writing this down
 @2.5.pre stage=me,Braniff,Ming,Janice
-I show them all of it. The picture, the time, the clock. Nobody says anything for a while.
+I show them Janice's picture and the time on it. I tell them I drove it, and Chris had plenty of time to get to the chop shop. Nobody says anything for a while.
 Braniff: ...He told me he was sick that night. I brought him soup.
 Janice: Josiah's car got stolen out of my DRIVEWAY. He was at my birthday party.
 Ming: Chris was at that party.
@@ -758,7 +764,7 @@ Me: Everything you know.
 Chris: That's so dramatic. Did the girl with the goggles write that for you?
 She did, actually.
 @2.6.post stage=me,Chris,Ming,Janice
-Chris turns the car off. His whole crew's standing there. Nobody's got a phone out.
+Chris turns the car off. His whole crew's standing there, waiting for him to explain.
 Chris: It was just addresses! I said what was parked where, and I got five hundred bucks. That's it. I needed the money. I didn't think they'd cut them UP.
 Janice: You ate my CAKE.
 Me: Who pays you?
@@ -782,7 +788,7 @@ Braniff: So who runs this crew now?
 Everybody looks at Ming.
 Ming: ...Oh, no.
 Ming: Okay. When you go after these guys, call us. We're parked on every street in this city, and nobody ever looks at our cars.
-Rosie draws a line on the whiteboard. She writes SLEEPERS: EYES.
+Back at the shop, Rosie starts a list on the whiteboard: who's helping us, and what they're good for. She writes SLEEPERS: LOOKOUTS.
 @3.1.pre stage=me,Megan,JP
 %squishii_in_day me
 =pay:260
@@ -797,7 +803,7 @@ Megan: Josiah's here, too. He's in his aunt's car. Don't say anything about it.
 Josiah's in a white AE86 with a box of tissues in the back window.
 @3.1.post stage=me,Josiah,Emmett
 Josiah: Good race. This thing's got no power steering. My arms are gone.
-Me: I saw your car. When I got mine. It was... it wasn't all in one place.
+Me: The guy who took my car says they've got yours, too. The MR2.
 Josiah: ...Yeah. I figured. Four years, man. I did the paint in my mom's yard.
 Emmett: He doesn't like to talk about it.
 Josiah: I just talked about it.
@@ -830,16 +836,15 @@ JP: Okay! Okay. So it's a real car.
 >Rosie: did you eat
 >Rosie: im not worried im just asking
 >Me: jp gave me a granola bar
->Rosie: thats not food thats a rectangle
+>Rosie: thats not dinner
 @3.5.pre stage=me
 # SUNRISE
-My phone wakes me up. It's Megan. The guy moved it up by half an hour. He's there right now.
+My phone wakes me up. It's Megan. The guy selling the stolen parts came half an hour early. He's there right now.
 @3.5.post stage=me
 There's a red FL5 pulling out of the gas station when I get there. New wheels. New everything. He doesn't even look at me.
 There's a box sitting on the curb where he was parked. It's got Megan's name on it. There's a receipt taped to the top, from a car lot. The name's torn off.
->Me: got a receipt. half of one
->Rosie: which half
->Me: the wrong half
+>Me: he left a receipt from a car lot. somebody tore the name off
+>Rosie: keep it. now we know its a car lot
 @3.6.pre stage=me,Megan,Josiah
 Megan: So, I talked to everybody. Whatever you guys are planning, we're in. All of us.
 Me: I didn't say we were planning anything.
@@ -867,19 +872,19 @@ There's a silver AE86 with a giant wave painted across the hood. The guy who own
 Vance: You drive this on purpose?
 Me: It just beat you.
 Vance: I didn't ask that.
-Randy: That's Vance. He's like that until he isn't.
+Randy: That's Vance. He's nicer once you get to know him.
 @4.2.pre stage=me,Vance
 Vance: Hey. How much do you want for it?
 Me: For what?
 Vance: The car. I'll give you fifteen.
 Me: Hundred?
 Vance: Thousand.
-Fifteen thousand dollars. For a '92 with a frog on the radio. I forget how to blink.
+Fifteen thousand dollars. My car's worth about five.
 @4.2.post stage=me
 %squishii_in_day me
 Rosie(surprised): Fifteen THOUSAND?
-Me: That's a lot of the house.
-Rosie(worried): What's wrong with your house?
+Me: That's a big chunk of what we owe on the house.
+Rosie(worried): What do you mean, what you owe on the house?
 I hadn't told anybody. So I tell her. She doesn't say anything. She goes and gets two sodas, and she sits down on a tire next to me.
 Rosie(normal): If you sell it, nobody here's going to say a word. But nobody pays fifteen for a five thousand dollar car because they LIKE it.
 @4.3.pre stage=me,John,Vance
@@ -890,7 +895,7 @@ Vance: ...I need it for parts.
 John: That's the worst lie I've ever heard. Come on, $NAME:Rookie. You're racing me.
 @4.3.post stage=me,John
 John: That was clean. I don't say that a lot.
-John: Vance isn't a bad guy. Somebody's leaning on him. I'd just ask him, straight up, after you beat him. He respects that.
+John: Vance isn't a bad guy. I think somebody's making him do this. I'd just ask him, straight up, after you beat him. He respects that.
 @4.4.pre stage=me,Randy
 Randy: Four years I saved up for that car. Then I go to the dentist for one hour. ONE hour.
 Me: Were you okay?
@@ -923,9 +928,9 @@ Kenji: You belong in the Cruise, $NAME:Rookie. And when you find these cars, som
 Me: All of them?
 John: That's kind of the only thing we do.
 %squishii_in me
-TEAM MINUS: TOOLS. Rosie steps back, and looks at the whiteboard, and gets marker on her nose.
+Rosie writes TEAM MINUS: TOOLS on the whiteboard. She's got marker on her nose.
 Rosie(flirty): Don't say anything. How long has it been there?
-Me: Since the Sleepers.
+Me: About an hour.
 @5.1.pre stage=me,Al-Michael,Walt
 %squishii_in me
 =pay:280
@@ -955,7 +960,7 @@ Roman's back, in the grey Porsche. It's just an oil change. He brought donuts fo
 Roman: I keep hearing about you! Four crews already? In THAT? That's the best thing I've heard all year.
 Me: Thanks. I'm trying to get into the Cruise.
 Roman: Do you have the buy-in? It's eight thousand, right?
-I don't say anything. That's kind of an answer.
+I don't say anything. He can tell I don't have it.
 Roman: Think about it, and come see me after your race. I like to back a winner.
 %road
 @5.3.post stage=me,Roman
@@ -991,7 +996,7 @@ Al-Michael: I'm not going to talk a bunch of trash. I just want a good clean run
 Walt: I'LL talk the trash! Your car's got a FROG in it!
 Al-Michael: Thanks, Walt.
 @5.6.post stage=me,Al-Michael,Walt
-Al-Michael: That was beautiful. I'm not even mad. You're in, man. You belong in that thing.
+Al-Michael: That was beautiful. I'm not even mad. You're in, man. You belong in the Cruise.
 Walt: He named it, so he gets to say.
 Me: Thanks. And we're going to get your car back.
 Walt: Whatever's left of it. I just want the shifter. My brother made me that shifter.
@@ -1008,14 +1013,14 @@ Me: So we're going at two?
 Rosie(laugh): YOU'RE going at two. I'm going to bed.
 %road
 Bill: Hey! You made it! We've got coffee, we've got donuts, we've got a chair that's only a little bit broken.
-There's a guy in a red jumpsuit leaning on a red DC5. He lifts his cup at me. That's Huy. That's hello.
+There's a guy in a red jumpsuit leaning on a red DC5. He lifts his cup at me. That's Huy, and that's how he says hello.
 @6.1.post stage=me,Huy,Mel
 Mel: Nice driving. You're Squishii, right? You guys looking for that chop shop?
 Me: You know about it?
 Mel looks at Huy. Huy thinks about it. He finishes his whole coffee first.
 Huy: Flatbed. 2:41. Every night.
 @6.2.pre stage=me,Brian,Yoshi
-Brian: So it comes down 44th, right? Covered up with a tarp. And I said to Yoshi, that's either a car or a really flat elephant.
+Brian: So this truck comes down 44th, right? Covered up with a tarp. And I said to Yoshi, that's either a car or a really flat elephant.
 Yoshi: It had wheels.
 Brian: Then it's an elephant with WHEELS, Yoshi, and that's worse.
 @6.2.post stage=me,Yoshi
@@ -1026,7 +1031,7 @@ We get there at 2:40. At 2:41, a flatbed goes under the bridge. The tarp's flapp
 %squishii_day me
 Mel's at the shop, before we even open. He's got his keys in his hand, and he looks like he hasn't slept.
 Mel: Somebody tried to take my car last night. Behind the bakery. I only ever told, like, four people that I park there.
-I know who I told. I told a nice man with two coffees.
+I know who told them where he parks. It was me. I told Roman.
 Rosie(worried): How would they know that?
 [! Tell them what you did. | told ]
 Me: It was me. Roman gave me eight thousand dollars, and he asked me where everybody parks. He said it was for stickers.
@@ -1035,7 +1040,7 @@ Rosie(annoyed): ROMAN?
 Mel: ...Did you know?
 Me: No. I swear. I just wanted to help my dad.
 Mel puts his keys back in his pocket.
-Mel: Okay. Then now we know something they don't know we know.
+Mel: Okay. So it's Roman. And he doesn't know that we know.
 Rosie(worried): Thank you for telling us. I'm still mad. I'm going to be mad until about Thursday.
 [! Keep your mouth shut. | hid ]
 Me: That's so weird. I don't know.
@@ -1062,7 +1067,7 @@ Huy: Hm.
 Bill: That's a YES!
 @6.5.pre stage=me,Bill,Mel
 Bill: The last time we followed it, it lost us at the light. So tonight we practice the light.
-Mel: We're going to run the exact same road, at the exact same time. If you can stay ahead of us, you can stay behind him.
+Mel: We're going to run the exact same road, at the exact same time. If you can keep up with us, you can keep up with the truck.
 @6.5.post stage=me,Mel,Huy
 Huy hands me a cup of coffee. It's the good cup. I didn't know there was a good cup.
 Huy: Tomorrow. Me and you. Then we follow the truck.
@@ -1077,14 +1082,19 @@ Huy: You're in. Get in the car. 2:41.
 We follow the flatbed with our lights off. It goes over the bridge, and past the mall, and it turns in at a car lot with a big, friendly sign. There's a guy there holding the gate open.
 He's got a grey Porsche.
 Huy: You know him?
-Me: ...He brought us donuts.
+Me: That's Roman. He's one of our best customers.
 %squishii_in me
-Rosie(surprised): ROMAN? Donut Roman? HALF OF OUR LIGHTS Roman?
+{ told
+Rosie(annoyed): So it IS Roman. The stolen cars go right to his car lot.
+}
+{ !told
+Rosie(surprised): ROMAN? The guy who brings us DONUTS? He's the one stealing the cars?
+}
 Jake Silver: I sang at that man's BIRTHDAY!
-Steve doesn't yell. He just goes and takes Roman's card off the wall. It's the first time I've ever seen him not put something back.
+Steve doesn't yell. He just takes Roman's business card off the wall and throws it in the trash.
 Binh: He was so nice to me.
 Rosie(annoyed): Yeah. That's how he does it.
-MBN: CLOCK. She has to sharpen the marker. I didn't know you could sharpen a marker.
+Rosie adds them to the whiteboard. MBN: THEY KNOW WHEN THE TRUCK RUNS.
 @7.1.pre stage=me,Tony,Voomer
 %squishii_in me
 =pay:320
@@ -1093,7 +1103,7 @@ Rosie(clipboard): So we know who. We don't know where. The car lot's clean, Binh
 Rosie(explaining): But the Ghosts drive every back road there is. If that flatbed goes up in the hills, they've seen it.
 %road
 Tony: You're the one from Squishii. I'm Tony. That's Voomer. We'll help you, but the mountain comes first. Show us you can drive it.
-Voomer: Follow my tail lights. It's the orange one. You can't lose it.
+Voomer: Follow my car. It's the orange Fit. You can't lose it.
 @7.1.post stage=me,Voomer,Johnny
 Voomer: See, $NAME:Rookie? You didn't lose it. You PASSED it. That's a different thing.
 Johnny: He's been saying all week that nobody passes the Fit.
@@ -1109,7 +1119,7 @@ Voomer: Since they took my neighbor's truck. He needed that truck.
 @7.3.pre stage=me,Biggs,Micah
 Biggs: So you're the famous one. I thought you'd be taller. I thought the CAR would be taller.
 Micah: He made you a bowl of chili. He's just not going to tell you.
-Biggs: It's MY chili. I set it down near a person.
+Biggs: It's MY chili. I just happened to put it down next to you.
 @7.3.post stage=me,Biggs,Carter
 Biggs: All right, that was good. It was disgusting how good that was. Eat your chili.
 Carter: The flatbed came up here two nights ago. It turned around at the gate and went right back down. It was empty both ways.
@@ -1122,7 +1132,7 @@ Desmond: Concord got there in time once.
 Concord: It was the wrong truck. I followed a guy home. He was really nice about it.
 @7.4.post stage=me
 I get there. I turn my lights off. Way down at the bottom, there's one set of headlights, going west. It isn't going to the mountains at all. It's going back to the city.
-It goes out onto the floating bridge. It goes halfway across the lake. And then it gets off.
+It goes out onto the floating bridge. Halfway across the lake, it takes the Mercer Island exit.
 >Me: mercer island
 >Rosie: WHAT
 >Rosie: theres nothing on mercer island but nice houses and dentists
@@ -1148,7 +1158,7 @@ Rosie(worried): We're really going to do this, aren't we?
 %squishii_in_day me
 =pay:340
 # CHAPTER 8: APEX R
-Rosie(clipboard): We need trailers. Half of those cars don't have engines in them. You can't drive a car out if it's just the seats.
+Rosie(clipboard): We need trailers. Half of the stolen cars don't have engines anymore, so we can't just drive them out.
 Rosie(explaining): Apex R's got trailers. They've got everything. There are ten of them, and they go to the track like other people go to church.
 %road
 BJ: Hey. You hungry? We've got a grill going.
@@ -1168,7 +1178,7 @@ Yev: This one's my cousin's. It's got a baby seat in it. I can't get the baby se
 Jose: I tried, too. It lives there now.
 @8.3.pre stage=me,Sukhbir,Andrei,Dan
 %squishii_day me
-There are nine crews' worth of cars that need work, and every single one of them's in our parking lot. Doc's eating lunch standing up.
+Every crew that's helping us needs work done before the Cruise, and all of their cars are in our parking lot. Doc's eating lunch standing up.
 Roman drives by. He doesn't stop. He just goes by slowly, and he looks at every car.
 Rosie(annoyed): He's SHOPPING.
 %road
@@ -1182,7 +1192,7 @@ Andrei: That's my guy. That's all it is.
 It's nine at night. We're closed. Roman's standing in the middle of the shop, and I never heard the door.
 Roman: I heard you followed a truck.
 Rosie(annoyed): We're closed.
-Roman: You know what I like about this place? One phone call from me, and nobody brings you a car again. Not one. I'd hate that. I'd miss the donuts.
+Roman: You know what I like about this place? One phone call from me, and nobody brings you a car again. Not one. I'd hate that.
 Roman: So skip the Cruise. That's all. Stay home, watch the ball drop, and everybody here still has a job in January.
 Steve comes out from behind the lift. He's got a wrench. He isn't holding it like he's going to do anything. He's just holding it.
 Steve: Oil change is forty-five dollars. You never tipped ME.
@@ -1292,7 +1302,7 @@ Behind him, there's a ramp going down under an office building with no offices i
 @10.2.pre stage=me,Cole,Troy
 Cole: Boss says you're not worth the gas.
 Troy: Boss says a lot of stuff. I kind of want to see it.
-There's a scratch on his mirror. There's a little bit of yellow under the red.
+There's a scratch on his mirror, and there's yellow paint under the red. It's off Josiah's MR2.
 Me: Nice mirror. Where'd you get it?
 Troy: Shut up.
 @10.2.post stage=me,Cole,Trent
@@ -1399,7 +1409,7 @@ Joe: Chris said we could just go. I didn't know we could just GO.
 Kenji's walking down the line of red cars with a flashlight. He stops at the first one. He takes out a ratchet.
 Kenji: This is Randy's.
 Kaila: Those are Josiah's seats.
-JP: Hey, that's my AUNT'S mirror!
+JP: Hey, that's Josiah's MIRROR, too!
 They don't break anything. They're really careful about it. It takes them forty minutes, and everybody helps, and at the end there are six red cars and a grey Porsche sitting in a row on top of milk crates.
 They don't have wheels. They don't have hoods. One of them's just a floor.
 Roman: You can't DO this!
@@ -1438,27 +1448,27 @@ Josiah: I've got seats.
 Kaila: I've got a set of tail lights that I shouldn't have.
 Vance: I've got a turbo. Don't make it weird.
 Walt: You guys don't have to...
-Kenji: Four years, for one car. That's with five people.
+Kenji: It takes the five of us a year to build one car.
 He counts everybody in the parking lot. It takes him a while.
 Kenji: With this many, I think, a weekend.
 =house
 %squishii_in_day me,Walt
 # JANUARY 5TH
-It took nine days. Sherman made a sheet. There's a CRX in the middle of the shop, and every single piece of it's a different color.
+It took all of us four days. Sherman made a schedule. There's a CRX in the middle of the shop, and every single piece of it's a different color.
 Walt gets in. He screws the shifter on. He puts it in first.
 Walt: ...It's PERFECT. Al, look how UGLY it is!
 Rosie(laugh): I'm not crying, it's the PAINT!
-There's a postcard in the mail that morning. It's got a palm tree on it, and there's no name. It just says SEE YOU NEXT YEAR.
+There's a postcard in the mail that morning. It's got a palm tree on it, and there's no name. It just says SEE YOU NEXT YEAR. It's got to be from Roman.
 Steve reads it. He pins it up on the wall, right where the business card used to be.
 Steve: Good.
 @10.6.post~alone stage=me,Roman,Kenji,Tom
 # CHINATOWN, 1:12 AM
-I won. I'm standing next to the car, and I'm waiting for the noise.
-There's no noise. Nobody's calling me. The parking lot's full of people, and they're all looking at their phones.
+I won. I'm standing next to the car, and I'm listening for the trailers with everybody's cars on them.
+They don't come. Nobody's calling me. The parking lot's full of people, and they're all looking at their phones.
 Roman gets out. He's smiling. He isn't even pretending to be mad.
 Roman: Congratulations! Eight thousand well spent.
 Me: What did you do?
-Roman: Me? Nothing. You told me where everybody was going to be. You've been telling me all year. I just moved a few things.
+Roman: Me? Nothing. You told me who everybody was and where they park, so I kept an eye on them. I knew you were coming. I moved the cars out yesterday.
 >Rosie: its empty
 >Rosie: theres nothing here. they swept the floor
 >Rosie: theres a sign on the wall. it says thank you $NAME:ROOKIE
@@ -1479,7 +1489,7 @@ The house is paid for. Dad hugs me so hard that my feet come off the ground.
 Dad: How'd you DO it?
 Me: I had a sponsor.
 There's a box on the porch. It's got my shirt in it, and it's folded. There's a radio on top, with a frog on it.
-The one with the helmet isn't there.
+Rosie kept the other frog, the one with the helmet.
 @11.1.pre stage=me,Steven,Ry,Ross
 %squishii_in_day me
 # TWO WEEKS LATER
@@ -5096,25 +5106,24 @@ function trackConstrain(c) {
     c.vx *= 1 - .35 * STEP; c.vz *= 1 - .35 * STEP; c.wall = s;
   }
 }
+/* every car is a box of its own real size, turned the way it points (2026-12-27; it was two circles, so bumpers and corners went into each other) */
+const boxA = {}, boxB = {}, AXES = [[boxA, 0], [boxA, 1], [boxB, 0], [boxB, 1]];
+function carBox(c, o) { const B = c.model && c.model.B, n = B ? B.nose : 2.2, t = B ? B.tail : -2.2, m = (n + t) / 2; o.s = Math.sin(c.a); o.k = Math.cos(c.a); o.x = c.x + o.s * m; o.z = c.z + o.k * m; o.l = (n - t) / 2 - .08; o.w = (B ? B.w : .9) - .03; }
 function carCollide(a, b) {
-  const dx = b.x - a.x, dz = b.z - a.z; if (dx * dx + dz * dz > 30) return;
-  for (const sa of [-1.05, 1.05]) for (const sb of [-1.05, 1.05]) {
-    const ax = a.x + Math.sin(a.a) * sa, az = a.z + Math.cos(a.a) * sa, bx = b.x + Math.sin(b.a) * sb, bz = b.z + Math.cos(b.a) * sb;
-    const ddx = bx - ax, ddz = bz - az, dd = Math.hypot(ddx, ddz), R = 1.9;
-    if (dd < R && dd > 1e-4) {
-      const nx = ddx / dd, nz = ddz / dd, pen = (R - dd) / 2;
-      a.x -= nx * pen; a.z -= nz * pen; b.x += nx * pen; b.z += nz * pen;
-      const rv = (b.vx - a.vx) * nx + (b.vz - a.vz) * nz;
-      if (rv < 0) {
-        const imp = -1.3 * rv / 2;
-        a.vx -= imp * nx; a.vz -= imp * nz; b.vx += imp * nx; b.vz += imp * nz;
-        if (-rv > 3 && (a.isPlayer || b.isPlayer)) {
-          Snd.thud(-rv * .8); shake(Math.min(.6, -rv * .05));
-          for (let k = 0; k < 10; k++) emitSpark((ax + bx) / 2, Math.max(a.y, b.y) + .5, (az + bz) / 2, (Math.random() - .5) * 7, 2 + Math.random() * 3, (Math.random() - .5) * 7, SPC.car);
-          if (a.drift) endDrift(a, false); if (b.drift) endDrift(b, false);
-        }
-      }
-    }
+  const qx = b.x - a.x, qz = b.z - a.z; if (qx * qx + qz * qz > 36 || Math.abs(a.y - b.y) > 2.5) return;
+  carBox(a, boxA); carBox(b, boxB); const dx = boxB.x - boxA.x, dz = boxB.z - boxA.z; let pen = 9, nx = 0, nz = 0;
+  for (const [o, side] of AXES) {
+    const ux = side ? o.k : o.s, uz = side ? -o.s : o.k, d = dx * ux + dz * uz, R = q => q.l * Math.abs(q.s * ux + q.k * uz) + q.w * Math.abs(q.k * ux - q.s * uz), g = R(boxA) + R(boxB) - Math.abs(d);
+    if (g <= 0) return; if (g < pen) { pen = g; const m = d < 0 ? -1 : 1; nx = ux * m; nz = uz * m; }
+  }
+  a.x -= nx * pen / 2; a.z -= nz * pen / 2; b.x += nx * pen / 2; b.z += nz * pen / 2;
+  if (a.unstick > 0 || b.unstick > 0) { const i = a.idx, m = (a.lat > b.lat ? 1 : -1) * .014; a.x += lx[i] * m; a.z += lz[i] * m; b.x -= lx[i] * m; b.z -= lz[i] * m; }   // nose to tail and nobody moves: they slide sideways until one can go past
+  const rv = (b.vx - a.vx) * nx + (b.vz - a.vz) * nz; if (rv >= 0) return;
+  const imp = -1.3 * rv / 2; a.vx -= imp * nx; a.vz -= imp * nz; b.vx += imp * nx; b.vz += imp * nz;
+  if (-rv > 3 && (a.isPlayer || b.isPlayer)) {
+    Snd.thud(-rv * .8); shake(Math.min(.6, -rv * .05));
+    for (let k = 0; k < 10; k++) emitSpark((a.x + b.x) / 2, Math.max(a.y, b.y) + .5, (a.z + b.z) / 2, (Math.random() - .5) * 7, 2 + Math.random() * 3, (Math.random() - .5) * 7, SPC.car);
+    if (a.drift) endDrift(a, false); if (b.drift) endDrift(b, false);
   }
 }
 function latOf(c) { return c.lat; }
@@ -5375,11 +5384,11 @@ function step(dt) {
     if (c.out) { c.inp = aiInput(Object.assign(c, { cop: true, aim: c.out * (HW - 1.5) })); c.cop = false; const v = Math.hypot(c.vx, c.vz); c.inp.throttle = 0; c.inp.nitro = false; c.inp.brake = v > 3 ? .45 : 0; if (v < 3) { c.vx *= .9; c.vz *= .9; } }   // taken out: rolls to a stop on the shoulder
     if (c.isPlayer && AUTO.has('drift') && Math.abs(curv[(c.idx + 12) % N]) > .009 && Math.hypot(c.vx, c.vz) > 15) { c.inp = Object.assign({}, c.inp, { hand: !c.drift, steer: Math.sign(curv[(c.idx + 12) % N]) * (c.drift ? .3 : 1), throttle: 1, brake: 0 }); }
     if (c.finished && (CRZ ? crzPark(c, dt) : rollOut(c, dt))) continue;
-    if (!c.isPlayer && !c.out && raceT > 4) { c.slip = Math.max(0, (c.slip || 0) - dt); c.held = c.inp.throttle > 0 && Math.hypot(c.vx, c.vz) < 3 ? (c.held || 0) + dt : 0; if (c.held > .4) { c.held = 0; c.slip = 1.6; } if (c.slip > 0 && Math.hypot(c.vx, c.vz) < 8) c.a += wrapA(ang[c.idx] - c.a) * (1 - Math.exp(-3.5 * dt)); }   // two rivals leaning on each other: let them slide past, and turn a nose off the wall
+    if (!c.isPlayer && !c.out && raceT > 4) { c.unstick = Math.max(0, (c.unstick || 0) - dt); c.held = c.inp.throttle > 0 && Math.hypot(c.vx, c.vz) < 3 ? (c.held || 0) + dt : 0; if (c.held > .4) { c.held = 0; c.unstick = 1.6; } if (c.unstick > 0 && Math.hypot(c.vx, c.vz) < 8) c.a += wrapA(ang[c.idx] - c.a) * (1 - Math.exp(-3.5 * dt)); }   // two rivals leaning on each other: they push apart sideways, and a nose turns off the wall. (Never call this one slip: that is how much the tires slide, and it turned bumping off)
     slipstream(c, dt); physics(c, c.inp, dt);
   }
   if (!NET.on) copStep(dt); if (TRAF) { TRAF.step(dt); if (!NET.on) CAMS.step(dt); }
-  { const A = allCars(); for (let i = 0; i < A.length; i++) for (let j = i + 1; j < A.length; j++) if (!A[i].parked && !A[j].parked && !(!LOOP && (A[i].finished || A[j].finished)) && !(A[i].slip > 0 && !A[j].isPlayer || A[j].slip > 0 && !A[i].isPlayer) && NET.solid(A[i], A[j])) carCollide(A[i], A[j]); }
+  { const A = allCars(); for (let i = 0; i < A.length; i++) for (let j = i + 1; j < A.length; j++) if (!A[i].parked && !A[j].parked && !(!LOOP && (A[i].finished || A[j].finished)) && NET.solid(A[i], A[j])) carCollide(A[i], A[j]); }
   for (const c of cars) { if (c.net) continue; if (c.parked) { c.prevIdx = c.idx; c.idx = nearestIdx(c.x, c.z, c.idx); continue; } trackConstrain(c); lapCheck(c); }
   for (const c of cops) { trackConstrain(c); c.progress = c.idx; }
   if (mode === 'tt' && !player.finished) { recAcc += dt; while (recAcc >= 1 / 30) { recAcc -= 1 / 30; recFrames.push(player.x, player.y, player.z, player.a); } }
@@ -5818,6 +5827,7 @@ updateP2Info();
 // (track choice: the select above)
 if (PF) { { const far = { hurricane: 3300, baker: 3300, sunrise: 3300, chuckanut: 2600, tantalus: 1900, loop: 2000, greenwater: 1800, sultan: 1800 }[TRK.id] || PF.fog[1]; scene.fog.near = far > PF.fog[1] ? Math.max(PF.fog[0], 220) : PF.fog[0]; scene.fog.far = far; } $('optMode').querySelector('[data-v=race]').textContent = 'Sprint Race'; }
 bindSeg('optUnits', v => { cfg.units = v; saveCfg(); });
+setSeg('optMirror', cfg.mirror === 'off' ? 'off' : 'on'); bindSeg('optMirror', v => { cfg.mirror = v; saveCfg(); });
 bindSeg('optSound', v => { cfg.muted = v === 'off'; saveCfg(); Snd.setMuted(cfg.muted); });
 /*MUSIC>*/
 /* ================= music: the songs the user picked (2026-12-25), matched to the time of day, weather and Chinatown. Button on every screen, N key, Settings. Songs are game_models/music/NN.m4a ================= */
@@ -6223,7 +6233,7 @@ const CAST = {   // everybody: [body, wheel, paint, rim colour, extra]. Extra: x
   Desmond: ['dc2_us', 'vega', '#121318', '#c3c8cf'], Carter: ['ef', 'rivet', '#c81e2a', '#f4f4f0'], BJ: ['em1', 'moogen', '#c3c8cf', '#c3c8cf'], Sukhbir: ['ek9', 'ce82', '#1f8f5f', '#16171c'],
   Jose: ['fl5', 'ce82', '#8fc4ea', '#c3c8cf'], Andrei: ['dc5', 'te37', '#f4f4f0', '#f4f4f0'], Dan: ['r34_cwest', 'avx5', '#9be03a', '#c3c8cf'], Peter: ['gr86', 'ce82', '#1a2a5c', '#c3c8cf'],
   Yev: ['eg_mod', 'ce82', '#121318', '#8a5a2c', 'x'], Marvin: ['s14_dbz', 'prot', '#121318', '#cfd3da'], Minh: ['fl5', 'te073', '#d8232f', '#16171c'], Tom: ['e30', 'ml', '#c3c8cf', '#eef2f8'],
-  Toto: ['ek9_mugen', 'ce82', '#4d5158', '#d6a93b'], Ken: ['ek9', 'vega', '#c3c8cf', '#d6a93b'], Terry: ['fk8', 'te37', '#c3c8cf', '#d6a93b'], Josh: ['dc2', 'te37', '#c81e2a', '#c3c8cf'],
+  Toto: ['ek9_mugen', 'te37', '#4d5158', '#f5cf12'], Ken: ['ek9', 'vega', '#c3c8cf', '#d6a93b'], Terry: ['fk8', 'te37', '#c3c8cf', '#d6a93b'], Josh: ['dc2', 'te37', '#c81e2a', '#c3c8cf'],
   Dennis: ['e46', 'stock', '#c3c8cf', '#cfd3da'], Alex: ['eg_mod', 'moogen', '#1f6bff', '#cfd3da'], Sara: ['eg_mod', 'moogen', '#ff6fae', '#f4f4f0'], Tai: ['ek9', 'ce82', '#3a3f4a', '#8a5a2c'],
   Kwan: ['e46_pandem', 'ml', '#c81e2a', '#eef2f8'], 
   
@@ -6872,18 +6882,30 @@ const TRAF = CRZ && (() => {
     const T0 = lat => { let t = 9; for (let l = 0; l < 5; l++) { if (Math.abs(LAT[l] - lat) > 2.35) continue; const d = next(l, s, 7, look), v = sp - V[l]; if (d < 7) t = Math.min(t, 0); else if (d < 1e8 && v > 0) t = Math.min(t, (d - 5.5) / v); } for (const h of hits.values()) { const d = h.s - s; if (d > -6 && d < look && Math.abs(h.lat - lat) < 2.5) t = Math.min(t, Math.max(0, d - 6) / Math.max(1, sp - h.v)); } return t; };
     const cand = [off, c.lat, ...LAT, (LAT[0] + LAT[1]) / 2, (LAT[2] + LAT[3]) / 2]; for (const k of cand) { if (Math.abs(k) > HW - 1.6) continue; const t = T0(k); let q = Math.abs(k - c.lat) * .13 + Math.abs(k - off) * .05 + (t < 3 ? (3 - t) * 2.6 : 0) + (c.tL != null && Math.abs(k - c.tL) < .3 ? 0 : .22); if (Math.abs(k - c.lat) > 3.4 && T0((k + c.lat) / 2) < .8) q += 3; if (q < best) { best = q; bl = k; } }
     const tc = T0(c.lat); if (tc < .5 && T0(bl) < .8) c.tB = 1; return c.tL = bl; }
+  const wid = t => { if (!t) return .9; if (!t.wide) { let w = 0; const g = t.near.paint && t.near.paint.geometry; if (g) { g.computeBoundingBox(); w = Math.max(g.boundingBox.max.x, -g.boundingBox.min.x); } t.wide = clamp(w || .9, .8, 1.02); } return t.wide; }, kind = A => KIND.length ? KIND[A.k % KIND.length] : null;
+  const half = (A, rot) => { const t = kind(A), L = ((t && t.len) || 4.5) / 2 - .06, W = wid(t) - .03, c = Math.abs(Math.cos(rot)), n = Math.abs(Math.sin(rot)); return [L * c + W * n, W * c + L * n]; };   // how long and how wide it stands on the road, also when it has been spun around
+  const own = c => { const B = c.model && c.model.B; return B ? [(B.nose - B.tail) / 2 - .08, B.w - .03, (B.nose + B.tail) / 2] : [2.15, .87, 0]; };
   function hit(c, A, l, s) {
-    let h = hits.get(A), v = h ? h.v : V[l], lat = h ? h.lat : LAT[l], sT = h ? h.s : A.s0 + V[l] * now; const ds = sT - s, dl = lat - c.lat, KL = KIND.length ? KIND[A.k % KIND.length].len || 4.5 : 4.5, HL = 4.35 + (KL - 4.5) / 2; if (Math.abs(ds) > HL || Math.abs(dl) > 1.82) return;
+    let h = hits.get(A), v = h ? h.v : V[l], lat = h ? h.lat : LAT[l], sT = h ? h.s : A.s0 + V[l] * now; const [cl, cw, cm] = own(c), [al, aw] = half(A, h ? h.rot : 0), ds = sT - s - cm, dl = lat - c.lat, HL = al + cl, HW2 = aw + cw, pw = HW2 - Math.abs(dl), pl = HL - Math.abs(ds); if (pw <= 0 || pl <= 0) return;
     const i = c.idx, va = c.vx * tx[i] + c.vz * tz[i], vl = c.vx * lx[i] + c.vz * lz[i], rel = va - v; if (!h) hits.set(A, h = { s: sT, v, lat, vl: 0, rot: 0, w: 0, t: 0, A });
-    const side = Math.abs(dl) > 1.35 && Math.abs(ds) < HL - .55, sg = Math.sign(dl) || 1; let na = va, nl = vl;
-    if (side) { const pen = 1.84 - Math.abs(dl); c.x -= lx[i] * sg * pen; c.z -= lz[i] * sg * pen; nl = vl - sg * (1.2 + Math.abs(vl) * .5); h.vl += sg * 2.6; h.w += sg * -.25; na = va - Math.max(0, rel) * .2; h.v += rel * .08; }
-    else if (rel > 0 && ds > 0) { const back = Math.max(0, HL + .05 - ds) * .7; c.x -= tx[i] * back; c.z -= tz[i] * back; na = v + rel * .2; h.v = v + rel * .5; h.vl += (dl || .3) * 3.4 + (hash(A.k, 3) - .5) * 2; h.w += (dl > 0 ? 1 : -1) * Math.min(2.6, rel * .06); }
-    else return;
-    c.vx = tx[i] * na + lx[i] * nl; c.vz = tz[i] * na + lz[i] * nl; h.t = 0; const imp = side ? 4 : rel;
+    const side = pw < .5 && pl > .55 || pw < pl * .5, sg = Math.sign(dl) || 1; let na = va, nl = vl, imp = Math.abs(rel);
+    if (side) { c.x -= lx[i] * sg * pw; c.z -= lz[i] * sg * pw; const into = sg * (vl - h.vl); imp = 4; if (into > 0 || h.t > .3) { nl = vl - sg * (1.2 + Math.abs(vl) * .5); h.vl += sg * 2.6; h.w += sg * -.25; na = va - Math.max(0, rel) * .2; h.v += rel * .08; } else imp = 0; }
+    else if (ds > 0) { const back = Math.min(pl, .1 + pl * .7); c.x -= tx[i] * back; c.z -= tz[i] * back; if (rel > 0) { na = v + rel * .2; h.v = v + rel * .5; h.vl += (dl || .3) * 3.4 + (hash(A.k, 3) - .5) * 2; h.w += (dl > 0 ? 1 : -1) * Math.min(2.6, rel * .06); } else imp = 0; }
+    else { h.s -= pl; if (rel < 0) { na = va - rel * .45; h.v = v + rel * .75; h.vl += (dl || .3) * 2; h.w += (dl > 0 ? 1 : -1) * Math.min(1.2, -rel * .04); } else imp = 0; }   // it ran into the back of you
+    c.vx = tx[i] * na + lx[i] * nl; c.vz = tz[i] * na + lz[i] * nl; if (imp < .8) return; h.t = 0;
     if (c.isPlayer) { crash(c); Snd.thud(Math.min(22, imp)); shake(Math.min(.9, .2 + imp * .02)); c.lapHit = true; if (c.drift) endDrift(c, false); for (let k = 0; k < 14; k++) emitSpark(c.x + tx[i] * 2, c.y + .5, c.z + tz[i] * 2, c.vx * .5 + (Math.random() - .5) * 8, 2 + Math.random() * 4, c.vz * .5 + (Math.random() - .5) * 8, SPC.car); } }
+  /* a car that was hit is in the way of the others: whoever gets there bumps it too, and rolls to the side with it. Only near a player, where it can be seen */
+  function chain() {
+    if (!hits.size) return; const P = [player, player2].filter(Boolean).map(S), L = []; for (const h of hits.values()) if (P.some(q => Math.abs(h.s - q) < 420)) L.push(h);
+    for (let n = 0; n < L.length; n++) { const h = L[n], [hl, hw] = half(h.A, h.rot);
+      for (let l = 0; l < 5; l++) { if (Math.abs(LAT[l] - h.lat) > hw + 1.1) continue; const Q = lanes[l]; for (let i = from(l, h.s - 7); i < Q.length; i++) { const A = Q[i], sT = A.s0 + V[l] * now; if (sT > h.s + 7) break; if (hits.has(A)) continue; const [al, aw] = half(A, 0); if (Math.abs(sT - h.s) >= hl + al || Math.abs(LAT[l] - h.lat) >= hw + aw) continue; const o = { s: sT, v: V[l], lat: LAT[l], vl: 0, rot: 0, w: 0, t: 0, A }; hits.set(A, o); L.push(o); } }
+      for (let m = 0; m < n; m++) { const o = L[m], ds = h.s - o.s; if (Math.abs(ds) > 7) continue; const [ol, ow] = half(o.A, o.rot), dl = h.lat - o.lat, pl = hl + ol - Math.abs(ds), pw = hw + ow - Math.abs(dl); if (pl <= 0 || pw <= 0) continue;
+        if (pw < pl) { const g = Math.sign(dl) || 1; h.lat += g * pw / 2; o.lat -= g * pw / 2; if ((h.vl - o.vl) * g < 0) { const a = (h.vl + o.vl) / 2; h.vl = a + g * .4; o.vl = a - g * .4; } }
+        else { const g = Math.sign(ds) || 1; h.s += g * pl / 2; o.s -= g * pl / 2; if ((h.v - o.v) * g < 0) { const a = (h.v + o.v) / 2, d = Math.abs(h.v - o.v) * .1; h.v = a + g * d; o.v = Math.max(0, a - g * d); } } } } }
   function step(dt) {
     if (!on || state === 'countdown') return; if (!roll && !NET.on) roll = S(player) > S0 - 450 || cars.some(c => S(c) > S0 - 150); now = NET.on ? Math.max(0, raceT - 60) : roll ? now + dt : 0; nearTick(dt);   // it waits until somebody gets near the freeway, so it hasn't all driven off
-    for (const c of allCars()) { if (c.parked || c.finished) continue; const s = S(c); c.tS = s; if (s < S0 || s > S1 + 900) continue; for (let l = 0; l < 5; l++) { const dl = Math.abs(LAT[l] - c.lat), A = lanes[l]; if (c.isPlayer && dl > 1.84 && dl < 2.8) { const i = from(l, s - 5), A0 = A[i], b0 = A0 ? A0.s0 + V[l] * now - s : 9; if (b0 < -2.5 && !hits.has(A0) && !(A0.by && A0.by.includes(c)) && Math.hypot(c.vx, c.vz) - V[l] > 9) { (A0.by || (A0.by = [])).push(c); pass(c, dl); } } if (dl > 1.9) continue; for (let i = from(l, s - 5); i < A.length && A[i].s0 + V[l] * now < s + 5; i++) if (!hits.has(A[i])) hit(c, A[i], l, s); } for (const h of hits.values()) if (Math.abs(h.s - s) < 5) hit(c, h.A, h.A.l, s); }
+    for (const c of allCars()) { if (c.parked || c.finished) continue; const s = S(c); c.tS = s; if (s < S0 || s > S1 + 900) continue; for (let l = 0; l < 5; l++) { const dl = Math.abs(LAT[l] - c.lat), A = lanes[l]; if (c.isPlayer && dl > 1.84 && dl < 2.8) { const i = from(l, s - 5), A0 = A[i], b0 = A0 ? A0.s0 + V[l] * now - s : 9; if (b0 < -2.5 && !hits.has(A0) && !(A0.by && A0.by.includes(c)) && Math.hypot(c.vx, c.vz) - V[l] > 9) { (A0.by || (A0.by = [])).push(c); pass(c, dl); } } if (dl > 2.1) continue; for (let i = from(l, s - 6); i < A.length && A[i].s0 + V[l] * now < s + 6; i++) if (!hits.has(A[i])) hit(c, A[i], l, s); } for (const h of hits.values()) if (Math.abs(h.s - s) < 6.5) hit(c, h.A, h.A.l, s); }
+    chain();
     for (const h of hits.values()) { h.t += dt; h.s += h.v * dt; h.lat += h.vl * dt; h.rot += h.w * dt; h.v = Math.max(0, h.v - (h.t > .8 ? 7 : 3) * dt); h.vl *= 1 - 1.4 * dt; h.w *= 1 - 1.6 * dt; const lim = HW - 1.1; if (h.t > .8 && h.v > 2) h.vl += Math.sign(h.lat || 1) * 2.4 * dt; if (Math.abs(h.lat) > lim) { h.lat = Math.sign(h.lat) * lim; h.vl *= -.25; } } }
   const M4 = new THREE.Object3D(), cp = new THREE.Vector3(); M4.rotation.order = 'YXZ';
   function draw() {
@@ -6892,12 +6914,15 @@ const TRAF = CRZ && (() => {
     for (const q of park) put(q[0], CRZ.Y + .03, q[1], q[2], q[3]);
     if (on && (state === 'race' || state === 'done' || state === 'paused' || state === 'countdown') && player) for (const P of player2 ? [player, player2] : [player]) { const s = S(P); if (P === player2 && Math.abs(s - S(player)) < 1000) break;
       const at = (sT, lat, rot, k) => { const f = sT / DS, i = clamp(Math.floor(f), 0, N - 2), u = f - i, x = lerp(px[i], px[i + 1], u), z = lerp(pz[i], pz[i + 1], u); put(x + lx[i] * lat, lerp(py[i], py[i + 1], u) + .03, z + lz[i] * lat, ang[i] + rot, k, -Math.atan(slope[i])); };
-      for (let l = 0; l < 5; l++) { const A = lanes[l]; for (let i = from(l, s - 90); i < A.length; i++) { const sT = A[i].s0 + V[l] * now; if (sT > s + 940) break; if (sT > S1 && sT - s > 260) { A[i].gone = 1; } if (A[i].gone || hits.has(A[i]) || sT > (CRZ.ci - 30) * DS) continue; at(sT, LAT[l], 0, A[i].k); } }
+      for (let l = 0; l < 5; l++) { const A = lanes[l]; for (let i = from(l, s - 320); i < A.length; i++) { const sT = A[i].s0 + V[l] * now; if (sT > s + 940) break; if (sT > S1 && sT - s > 260) { A[i].gone = 1; } if (A[i].gone || hits.has(A[i]) || sT > (CRZ.ci - 30) * DS) continue; at(sT, LAT[l], 0, A[i].k); } }
       for (const h of hits.values()) if (Math.abs(h.s - s) < 900) at(h.s, h.lat, h.rot, h.A.k); }
     for (const t of T) for (const [g, n] of [[t.near, t.n], [t.far, t.f]]) for (const q in g) { g[q].count = n; g[q].instanceMatrix.needsUpdate = true; if (g[q].instanceColor) g[q].instanceColor.needsUpdate = true; } }
   /* the row facing 6th is people/spots.js EDGE now: cars here too would stand inside those */
   for (const [x, k] of [[5466.8, 21], [5475, 51], [5520 - 9, 4]]) if (x < 5480) park.push([x, -7559.2, Math.PI / 2, k]);
-  return { near, pass, crash, pay, lanes, KIND, get cash() { return cash; }, get passes() { return passes; }, get best() { return best; }, get now() { return now; }, bake, MAT, start, step, draw, steer, S, LAT, S0, S1, get on() { return on; }, get ready() { return ready; }, hits: () => hits.size, next, load, park, T };
+  return { near, pass, crash, pay, lanes, KIND, get cash() { return cash; }, get passes() { return passes; }, get best() { return best; }, get now() { return now; }, bake, MAT, start, step, draw, steer, S, LAT, S0, S1, get on() { return on; }, get ready() { return ready; }, hits: () => hits.size, test() {   // for the checks: how deep things are inside each other right now
+    const o = { car: [], each: [], cam: 0 }, all = [], s0 = S(player); for (let l = 0; l < 5; l++) for (let i = from(l, s0 - 300); i < lanes[l].length; i++) { const A = lanes[l][i], q = A.s0 + V[l] * now; if (q > s0 + 300) break; if (!hits.has(A)) all.push([q, LAT[l], ...half(A, 0)]); } for (const h of hits.values()) if (Math.abs(h.s - s0) < 300) all.push([h.s, h.lat, ...half(h.A, h.rot)]);
+    const p = (a, b) => Math.min(a[2] + b[2] - Math.abs(a[0] - b[0]), a[3] + b[3] - Math.abs(a[1] - b[1])), me = allCars().filter(c => !c.finished && !c.parked && Math.abs(S(c) - s0) < 300).map(c => { const [l, w, m] = own(c); return [S(c) + m, c.lat, l, w]; });
+    for (const a of me) for (const b of all) if (p(a, b) > 0) o.car.push(p(a, b)); for (let i = 0; i < all.length; i++) for (let j = 0; j < i; j++) if (p(all[i], all[j]) > 0) o.each.push(p(all[i], all[j])); if (CAMS && CAMS.box) { const b = CAMS.box(); if (b) for (const a of me.concat(all)) o.cam = Math.max(o.cam, p(a, b)); } return o; }, half, own, touch(c, s) { for (let l = 0; l < 5; l++) { if (Math.abs(LAT[l] - c.lat) > 2.1) continue; const A = lanes[l]; for (let i = from(l, s - 6); i < A.length && A[i].s0 + V[l] * now < s + 6; i++) if (!hits.has(A[i])) hit(c, A[i], l, s); } for (const h of hits.values()) if (Math.abs(h.s - s) < 6.5) hit(c, h.A, h.A.l, s); }, next, load, park, T };
 })();
 /* after the line: every car rolls to its own space in the lot */
 function crzPark(c, dt) {
@@ -6939,6 +6964,13 @@ const CAMS = CRZ && (() => {
   function start() { off(); wait = 14; shots = cash = fol = streak = best = shot = flash = pops = 0; }
   const lane = x => TRAF.LAT.reduce((b, L, i) => Math.abs(L - x) < Math.abs(TRAF.LAT[b] - x) ? i : b, 0);
   function enter() { const [b, c] = LOOKS[pops++ % 2]; if (!MODELS[b]) return; look = { body: 'coupe', bodyId: b, wheel: 'stock', paint: c, rimColor: '#8b9099', height: 0 }; car = makeCar(look); scene.add(car.root); car.body.position.y = car.bodyY; guy = man(); car.root.add(guy); const pv = Math.hypot(player.vx, player.vz); s = TRAF.S(player) + 230; v = Math.max(34, pv * .8); const l = lane(player.lat), o = [l + 1, l - 1, l + 2, l - 2].filter(k => k >= 0 && k < 5); lat = aim = TRAF.LAT[o[0]]; side(); st = 'in'; tm = 0; fly = false; q = 0; shot = 0; showMsg('CAMERA CAR AHEAD', 1.4); }
+  const cb = () => { const B = BODIES[look.bodyId]; return [s + (B.nose + B.tail) / 2, lat, (B.nose - B.tail) / 2 - .08, B.w - .03]; };
+  function solidCam(c) {   // the camera car can be bumped like any other
+    if (c.parked || c.finished || c.net) return; const q = TRAF.S(c); if (Math.abs(q - s) > 6) return; const [b0, , bl, bw] = cb(), [l, w, m] = TRAF.own(c), ds = b0 - q - m, dl = lat - c.lat, pl = bl + l - Math.abs(ds), pw = bw + w - Math.abs(dl); if (pl <= 0 || pw <= 0) return;
+    const i = c.idx, g = Math.sign(dl) || 1; let va = c.vx * tx[i] + c.vz * tz[i], vl = c.vx * lx[i] + c.vz * lz[i], imp = 0;
+    if (pw < .5 || pw < pl * .5) { c.x -= lx[i] * g * pw * .7; c.z -= lz[i] * g * pw * .7; lat = clamp(lat + g * pw * .3, -HW + 1.2, HW - 1.2); if (vl * g > 0) { imp = Math.abs(vl) + 2; vl *= -.3; } }
+    else { const e = Math.sign(ds) || 1, rel = va - v; c.x -= tx[i] * e * pl / 2; c.z -= tz[i] * e * pl / 2; s += e * pl / 2; if (rel * e > 0) { imp = Math.abs(rel); va -= rel * .6; v += rel * .5; } }
+    c.vx = tx[i] * va + lx[i] * vl; c.vz = tz[i] * va + lz[i] * vl; if (c.isPlayer && imp > 2.5) { Snd.thud(Math.min(20, imp)); shake(Math.min(.7, .1 + imp * .03)); } }
   function side() { const d = player.lat > lat ? 1 : -1, B = BODIES[look.bodyId]; guy.position.set(d * (B.w - .24), 1.1, -.62); guy.scale.set(d, 1, 1); }
   function step(dt) {
     if (!TRAF.on || !player || CE && CE.t === 'clock') return; const pS = TRAF.S(player), pv = Math.hypot(player.vx, player.vz);
@@ -6951,6 +6983,8 @@ const CAMS = CRZ && (() => {
     if (st === 'out' && (gap < -140 || gap > 420 || tm > 12)) { off(); return; }
     // it has to weave too
     { const d = { idx: clamp(Math.floor(s / DS), 0, N - 1), lat, tL: aim, tn: 0 }; d.x = px[d.idx] + lx[d.idx] * lat; d.z = pz[d.idx] + lz[d.idx] * lat; const l = lane(player.lat); let w = aim; if (Math.abs(player.lat - aim) < 2.4) w = TRAF.LAT[l > 2 ? l - 1 : l + 1]; const t = TRAF.steer(d, w, v); aim = t; lat += clamp((t - lat) * 1.6, -5, 5) * dt; }
+    for (const c of allCars()) solidCam(c);
+    { const i = clamp(Math.floor(s / DS), 0, N - 1), x = px[i] + lx[i] * lat, z = pz[i] + lz[i] * lat, d = { idx: i, lat, x, z, vx: tx[i] * v, vz: tz[i] * v, model: car }; TRAF.touch(d, s); const mx = d.x - x, mz = d.z - z; if (mx || mz) { s += mx * tx[i] + mz * tz[i]; lat = clamp(lat + mx * lx[i] + mz * lz[i], -HW + 1.2, HW - 1.2); v = Math.max(0, d.vx * tx[i] + d.vz * tz[i]); } }   // and it bumps the other traffic
     s += v * dt; const f = s / DS, i = clamp(Math.floor(f), 0, N - 2), u = f - i, R = car.root; R.position.set(lerp(px[i], px[i + 1], u) + lx[i] * lat, lerp(py[i], py[i + 1], u) + .02, lerp(pz[i], pz[i + 1], u) + lz[i] * lat); R.rotation.set(-Math.atan(slope[i]), ang[i] + clamp((aim - lat) * .02, -.08, .08), 0); for (const w of car.wheels) w.rotation.x += v * dt / .31; side();
     const dl = Math.abs(player.lat - lat); q = st === 'hold' && gap > 5 && gap < 30 && dl > 1.9 && dl < 10 ? (Math.abs(gap - 13) < 5 && dl < 8.6 ? 2 : 1) : 0; if (q === 2) { streak += dt; best = Math.max(best, streak); } else streak = Math.max(0, streak - dt * (q ? .6 : 3));
     if (st === 'hold') { shot -= dt; if (shot <= 0) { shot = .24; if (q) { shots++; const m = q === 2 ? Math.round(5 + Math.min(20, streak * 2.2)) : 2; cash += m; fol += Math.round(m * 1.3); } flash = 1; CAMS.want = true; Snd.click && Snd.click(); } } flash = Math.max(0, flash - dt * 9); if (guy) guy.userData.f.material.opacity = flash * .9;
@@ -6962,7 +6996,7 @@ const CAMS = CRZ && (() => {
     if (CAMS.want) { CAMS.want = false; guy.localToWorld(wp.set(.2, .5, -.55)); pc.position.copy(wp); tg.set(player.model.root.position.x, player.model.root.position.y + .55, player.model.root.position.z); if (!has) ts.copy(tg); ts.lerp(tg, .7); pc.lookAt(ts); const d = wp.distanceTo(tg); pc.fov = clamp(2 * Math.atan(2.5 / Math.max(5, d)) * 57.3, 12, 46); pc.updateProjectionMatrix(); const vb = player.model.root.visible, kids = player.model.root.children.map(k => k.visible); player.model.root.visible = true; player.model.root.children.forEach(k => { if (!k.visible && k !== player.model.under) k.visible = true; }); const sk = [sky, stars, moon, SUN], sv = sk.map(o => o.position.clone()); sky.position.copy(wp); stars.position.copy(wp); guy.visible = false; const sh = renderer.shadowMap.autoUpdate; renderer.shadowMap.autoUpdate = false; renderer.setRenderTarget(RT); cellCull(pc); origRender(scene, pc); renderer.setRenderTarget(null); renderer.shadowMap.autoUpdate = sh; guy.visible = true; sk.forEach((o, i) => o.position.copy(sv[i])); player.model.root.visible = vb; player.model.root.children.forEach((k, i) => k.visible = kids[i]); has = true; }
     if (!has) return; const r = el.getBoundingClientRect(), ac = renderer.autoClear; renderer.autoClear = false; qm.color.setScalar(1 + flash * .35); renderer.setScissorTest(true); renderer.setViewport(r.left, innerHeight - r.bottom, r.width, r.height); renderer.setScissor(r.left, innerHeight - r.bottom, r.width, r.height); origRender(quadS, quadC); renderer.setScissorTest(false); renderer.setViewport(0, 0, innerWidth, innerHeight); renderer.autoClear = ac; }
   function pay() { el.classList.add('hidden'); const nr = TRAF.pay(); if (!shots && !cash) return nr; const m = Math.min(4000, cash), all = (store.get('followers', 0) || 0) + fol; G.cash += m; saveG(); store.set('followers', all); const h = `<table class="earn"><tr><td>Camera cars: ${shots} good photos</td><td>+$${m.toLocaleString()}</td></tr><tr><td>New followers +${fol.toLocaleString()}</td><td>${all.toLocaleString()}</td></tr></table>`; shots = cash = fol = 0; return nr + h; }
-  return { start, step, render, off, pay, enter, want: false, get st() { return st; }, get q() { return q; }, get cash() { return cash; }, get shots() { return shots; }, get car() { return car; }, set wait(x) { wait = x; } };
+  return { box: () => car && st !== 'off' ? cb() : null, start, step, render, off, pay, enter, want: false, get st() { return st; }, get q() { return q; }, get cash() { return cash; }, get shots() { return shots; }, get car() { return car; }, set wait(x) { wait = x; } };
 })();
 /* the real signs: words and exit numbers from OpenStreetMap and the state's exit list */
 const ROADSIGN = CRZ && (() => {
@@ -7519,7 +7553,7 @@ function frame(now) {
     renderer.setScissorTest(false); renderer.setViewport(0, 0, W, innerHeight);
   } else if (state === 'story' && ST && ST.bg) origRender(PIC.s, PIC.cam);   // a drawn place instead of the road
   else renderer.render(scene, camera);
-  if (CAMS && state === 'race') CAMS.render(); TAGS.draw();
+  if (CAMS && state === 'race') CAMS.render(); MIRROR.render(dt); TAGS.draw();
 }
 // headlight for the player car
 const headL = new THREE.SpotLight(0xfff0cc, 260, 95, .5, .5, 1.4), headL2 = new THREE.SpotLight(0xfff0cc, 0, 95, .5, .5, 1.4);
@@ -7536,6 +7570,31 @@ renderer.render = (s, c) => {
   if (s === scene) cellCull(c);
   origRender(s, c);
 };
+/* the rear view mirror (user, 2026-12-27: "put a rear view mirror so you can see whos behind you"). A small second picture out of the back of the car, drawn every other frame, with only the nearest cars in full detail and shorter fog, so it stays cheap */
+const MIRROR = (() => {
+  const AR = 4.2, pc = new THREE.PerspectiveCamera(17, AR, .1, 4200), qs = new THREE.Scene(), qc = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), qm = new THREE.MeshBasicMaterial({ depthTest: false, depthWrite: false, toneMapped: false, fog: false }), g = new THREE.PlaneGeometry(2, 2), uv = g.attributes.uv; for (let i = 0; i < 4; i++) uv.setX(i, 1 - uv.getX(i));   // left and right swapped, like a real one
+  qs.add(new THREE.Mesh(g, qm)); const wp = new THREE.Vector3(), tg = new THREE.Vector3(), V = [['hud', 0], ['hud2', 1]].map(([h]) => { const el = document.createElement('div'); el.className = 'mirror hidden'; $(h).appendChild(el); return { el, rt: null, r: null, ok: false }; }); let on = false, k = 0, flip = 0;
+  function look(c, v) {
+    const R = c.model.root, B = c.model.B, a = R.rotation.y, z = (B ? B.tail : -2.2) - .08; if (!v.rt) v.rt = new THREE.WebGLRenderTarget(isPhone ? 400 : 672, isPhone ? 95 : 160, { samples: 2, type: THREE.HalfFloatType });
+    wp.set(R.position.x + Math.sin(a) * z, R.position.y + 1.3, R.position.z + Math.cos(a) * z); pc.position.copy(wp); const sl = Math.tan(R.rotation.x); tg.set(wp.x - Math.sin(a) * 20, wp.y - .7 + sl * 20, wp.z - Math.cos(a) * 20); pc.lookAt(tg);
+    const sk = [sky, stars, moon, SUN], sv = sk.map(o => o.position.clone()); sky.position.copy(wp); stars.position.copy(wp); moon.position.copy(wp).addScaledVector(MOON_DIR, 2700); SUN.position.copy(wp).addScaledVector(SUN_DIR, 2600);
+    const L = []; for (const o of allCars()) if (o !== c && o.model.setLod) { L.push([o, o.model.lod]); if (o.model.lod && Math.hypot(o.model.root.position.x - wp.x, o.model.root.position.z - wp.z) > (ROUGH.has(o.look && o.look.bodyId) ? 40 : 18)) o.model.setLod(false); }
+    const rv = R.visible, sh = renderer.shadowMap.autoUpdate, F = scene.fog, fn = F.near, ff = F.far; R.visible = false; renderer.shadowMap.autoUpdate = false; F.far = Math.min(ff, 620); F.near = Math.min(fn, 140);
+    renderer.setRenderTarget(v.rt); cellCull(pc); origRender(scene, pc); renderer.setRenderTarget(null);
+    F.near = fn; F.far = ff; renderer.shadowMap.autoUpdate = sh; R.visible = rv; for (const [o, n] of L) o.model.setLod(n); sk.forEach((o, i) => o.position.copy(sv[i])); v.ok = true;
+  }
+  function show(x) { on = x; document.body.classList.toggle('mir', x); for (const v of V) { v.el.classList.toggle('hidden', !x); v.ok = false; v.r = null; } }
+  function render() {
+    const want = cfg.mirror !== 'off' && !!player && (cars.length > 1 || cops.length > 0) && (state === 'race' || state === 'countdown' || state === 'paused') && !(player.finished && !splitOn); if (want !== on) show(want); if (!on) return;
+    k++; const P = splitOn && player2 ? [player, player2] : [player], two = P.length > 1;
+    if (state !== 'paused' || !V[0].ok) { const ev = avgDt > .019 || pixR < pixR0 ? 4 : 2; if (two) { if (k % (ev / 2) === 0) { flip ^= 1; look(P[flip], V[flip]); } } else if (k % ev === 0 || !V[0].ok) look(player, V[0]); }
+    const ac = renderer.autoClear; renderer.autoClear = false; renderer.setScissorTest(true);
+    P.forEach((c, i) => { const v = V[i]; if (!v.ok) return; if (!v.r || k % 30 === i) v.r = v.el.getBoundingClientRect(); const r = v.r, b = 3; qm.map = v.rt.texture; const x = r.left + b, y = innerHeight - r.bottom + b, w = r.width - 2 * b, h = r.height - 2 * b; if (w < 4) return; renderer.setViewport(x, y, w, h); renderer.setScissor(x, y, w, h); origRender(qs, qc); });
+    renderer.setScissorTest(false); renderer.setViewport(0, 0, innerWidth, innerHeight); renderer.autoClear = ac;
+  }
+  addEventListener('resize', () => { for (const v of V) v.r = null; });
+  return { render, V, get on() { return on; }, pc };
+})();
 
 /*ONLINE>*/
 /* the arcade's name filter (copied from its js/sfonline.js, 2026-12-24). The word lists are scrambled on purpose. */
@@ -7872,7 +7931,7 @@ if (CR && CR.auto) { delete CR.auto; saveCR(); if (menuMode === 'career' && curE
 if (ACC.online) ACC.load().catch(() => { });   // after everything exists: sign-in callbacks can touch the menu car
 if (AUTO.has('auto')) { if (AUTO.get('body')) cfg.body = AUTO.get('body'); cfg.mode = AUTO.get('auto') || 'race'; startRace(); }
 keepSeen();
-window.__hr = { AUTO, curEv, cityScene, cityWon, TAGS, WX, REAL, sprint, slipstream, asGarage, P_: P, AUTO, NET, RIVALS, MEET, PPL, get SPOTS() { return SPOTS; },  get wView() { return wView; }, GRAB, get camT() { return cam.t; }, setView(v) { camView = v; }, get camera() { return camera; }, winsDone, carWins, SHOP, TRAF, CAMS, ROADSIGN, CRZ, HWA, scene, physics, playerPerf, statNow, showCar, SPEC, ENGINES, carOpen, raceLook, get LOAN() { return LOAN; }, CELLS, cellCull, get nearR() { return nearR; }, get pixR() { return pixR; }, padTick, get padEl() { return padEl; }, EV, SCENES, CREWS, GOALS, tierPerf, evRoster, playScene, PICS, storyNext, storyPick, careerGo, get CR() { return CR; }, set CR(v) { CR = v; }, get CE() { return CE; }, set CE(v) { CE = v; }, get ST() { return ST; }, ENG_URL, Snd, engCfg, Ray: THREE.Raycaster, groundAt, G: () => G, MODELS, CELLS, cellCull, BODIES, RIMS, CARS, AI_DEF, loadLook, makeCar, scene, renderer, get cops() { return cops; }, get copZone() { return copZone; }, switchCar, rebuildPlayerModel, saveG, place, step, aiLook, aiInput, fitment, lowest, camera1, get raceT() { return raceT; }, frame, openGarage, setTab: t => { gTab = t; renderGarage(); }, applyTOD, FI, SI, DS, HW, curv, cam, get state() { return state; }, get cars() { return cars; }, get player() { return player; }, get player2() { return player2; }, keys, cfg, startRace, toMenu, N, TLEN };
+window.__hr = { MIRROR, AUTO, curEv, cityScene, cityWon, TAGS, WX, REAL, sprint, slipstream, asGarage, P_: P, AUTO, NET, RIVALS, MEET, PPL, get SPOTS() { return SPOTS; },  get wView() { return wView; }, GRAB, get camT() { return cam.t; }, setView(v) { camView = v; }, get camera() { return camera; }, winsDone, carWins, SHOP, TRAF, CAMS, ROADSIGN, CRZ, HWA, scene, physics, playerPerf, statNow, showCar, SPEC, ENGINES, carOpen, raceLook, get LOAN() { return LOAN; }, CELLS, cellCull, get nearR() { return nearR; }, get pixR() { return pixR; }, padTick, get padEl() { return padEl; }, EV, SCENES, CREWS, GOALS, tierPerf, evRoster, playScene, PICS, storyNext, storyPick, careerGo, get CR() { return CR; }, set CR(v) { CR = v; }, get CE() { return CE; }, set CE(v) { CE = v; }, get ST() { return ST; }, ENG_URL, Snd, engCfg, Ray: THREE.Raycaster, groundAt, G: () => G, MODELS, CELLS, cellCull, BODIES, RIMS, CARS, AI_DEF, loadLook, makeCar, scene, renderer, get cops() { return cops; }, get copZone() { return copZone; }, switchCar, rebuildPlayerModel, saveG, place, step, aiLook, aiInput, fitment, lowest, camera1, get raceT() { return raceT; }, frame, openGarage, setTab: t => { gTab = t; renderGarage(); }, applyTOD, FI, SI, DS, HW, curv, cam, get state() { return state; }, get cars() { return cars; }, get player() { return player; }, get player2() { return player2; }, keys, cfg, startRace, toMenu, N, TLEN };
 </script>
 </body>
 </html>
