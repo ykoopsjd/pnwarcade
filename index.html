@@ -23502,12 +23502,12 @@ const Focus = (() => {
   function pick(i) {
     if (!R || R.done || R.picked >= 0 || !(i >= 0 && i < R.q.choices.length)) return;
     const q = R.q, fast = (performance.now() - R.t0) / 1000 < Questions.minTime(q), right = i === q.answer; R.picked = i; R.list.push({ q, pick: i, right, fast });
-    Quiz.report({ correct: right, q }); screen(); const nx = document.querySelector('.focus [data-action="focus-next"]'); if (nx) nx.scrollIntoView({ block: 'nearest' });
+    screen(); const nx = document.querySelector('.focus [data-action="focus-next"]'); if (nx) nx.scrollIntoView({ block: 'nearest' });
   }
   function finish() {
     const n = R.list.length; if (!n) { leave(); return; } if (!R.done) {
       const right = R.list.filter(x => x.right).length; R.done = 1; R.right = right; R.pct = Math.round(right / n * 100); if (R.pct === 100 && right < n) R.pct = 99;
-      R.pay = R.pct >= PASS ? Math.round(R.list.filter(x => x.right && !x.fast).length * PAY * levelK()) : 0; if (R.pay) { Shop.note(Shop.give(R.who, R.pay)); UI.setPlayerChip(App.avatar); }
+      R.pay = R.pct >= PASS ? Math.round(R.list.filter(x => x.right && !x.fast).length * PAY * levelK()) : 0; if (R.pay) { Shop.note(Shop.give(R.who, R.pay)); UI.setPlayerChip(App.avatar); } /* cash plus the regular arcade XP, nothing of its own (user) */
     } result();
   }
   function result() {
