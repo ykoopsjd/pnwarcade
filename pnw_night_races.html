@@ -463,7 +463,7 @@ body.split #street,body.touch #street{top:152px;width:134px;font-size:12px}
       A80 stock body and wheels: based on "Toyota Supra MK IV (1994)" by Martin Trafas (sketchfab.com), CC-BY-4.0.<br>
       Street Cobra: based on "1994 Toyota Supra MK IV Bomex Fast &amp; Furious" by Ddiaz Design (sketchfab.com), CC-BY-NC-SA-4.0.<br>
       Mad Manta: based on "2018 KRC Japan Toyota Supra (JZA80) Widebody Kit" by Ddiaz Design (sketchfab.com), CC-BY-NC-SA-4.0.<br>
-      AP1 stock body: based on "2009 Honda S2000 Ultimate Edition" by Ddiaz Design (sketchfab.com), CC-BY-NC-SA-4.0.<br>
+      AP2 stock body: based on "2009 Honda S2000 Ultimate Edition" by Ddiaz Design (sketchfab.com), CC-BY-NC-SA-4.0.<br>
       Bamboo Shark: based on "2018 Honda S2000 Pandem Widebody Kit" by Ddiaz Design (sketchfab.com), CC-BY-NC-SA-4.0.<br>
       Carbon Wasp: based on "2008 J's Racing Type S CFRP Ver.2 Honda S2000" by Ddiaz Design (sketchfab.com), CC-BY-NC-SA-4.0.<br>
       DC2 stock body: based on "1998 Honda Integra Type R DC2" by Ddiaz Design (sketchfab.com), CC-BY-NC-SA-4.0.<br>
@@ -692,7 +692,7 @@ Me: Who do you work for?
 Joe: I don't KNOW! I get a text. It's got an address and a car. I bring the car, there's an envelope. I never even see the guy!
 Me: How many cars?
 Joe: You were going to be number six.
-He counts them on his fingers. Josiah's SW20. Randy's AP1. Walt's CRX. Yev's hatchback. Kwan's E46.
+He counts them on his fingers. Josiah's SW20. Randy's AP2. Walt's CRX. Yev's hatchback. Kwan's E46.
 Joe: And there's a list, okay? It's a long list. He's not going to stop.
 Me: Then who picks them?
 Joe: Ask the guy in the teal hatch. Chris, from the Sleepers. He tells them where the good cars are parked.
@@ -1402,7 +1402,7 @@ His phone rings. He looks at it. He lets it ring. It rings again.
 Roman: What? ...What do you mean, empty?
 And then I hear it. It's coming down the street, and it sounds terrible. It's a CRX with no doors.
 Walt: I FOUND MY SHIFTER!
-Behind him there's a yellow SW20 with one red fender. There's a white AP1. There's an E46 on a boat trailer, with Kwan sitting in it, holding the wheel. There's a black hatch. There are trailers, and trucks, and thirty more cars that I've never seen before in my life.
+Behind him there's a yellow SW20 with one red fender. There's a white AP2. There's an E46 on a boat trailer, with Kwan sitting in it, holding the wheel. There's a black hatch. There are trailers, and trucks, and thirty more cars that I've never seen before in my life.
 Rosie's in the front one. She's standing up through the sunroof.
 Rosie(laugh): HAPPY NEW YEAR!
 Me: How'd you get the gate open?
@@ -1437,7 +1437,7 @@ Me: Hey. HEY!
 He doesn't even go fast. The grey Chorpse goes around the corner, and that's it. He leaves all six of his guys standing there.
 Then I hear the trailers.
 Rosie(worried): The gate took too long. It took twenty minutes to cut it. Somebody must have called him.
-Rosie(normal): But we got them. We got the SW20, and the AP1, and the E46, and Yev's. And about twenty more.
+Rosie(normal): But we got them. We got the SW20, and the AP2, and the E46, and Yev's. And about twenty more.
 Me: What about Walt's?
 Nobody says anything. Walt gets out of the truck. He's holding a shifter. That's all that he's holding.
 Walt: They already cut it up.
@@ -1715,7 +1715,7 @@ const CARS = [
     kits: [['e46_pandem', 'Bolted Bison', 'Bolt-on overfenders, splitter and a duckbill.', 5200, 1.07]] },
   { id: 'gr86', code: 'ZN8', price: 30000, lug: 5, drive: 'r', pow: 1.05, top: 1.01, grip: 1.03, rev: 7500, fire: 2, d: 'The ZN6, grown up. More motor, stiffer body.',
     kits: [['gr86_pandem', 'Angry Raccoon', 'Wide fenders, canards, splitter and a swan-neck wing.', 6200, 1.08]] },
-  { id: 's2k', code: 'AP1', price: 36000, lug: 5, drive: 'r', pow: 1.05, top: 1.02, grip: 1.05, rev: 8800, fire: 2, d: 'Rear-drive roadster with a hardtop. Revs forever.',
+  { id: 's2k', code: 'AP2', price: 36000, lug: 5, drive: 'r', pow: 1.05, top: 1.02, grip: 1.05, rev: 8800, fire: 2, d: 'Rear-drive roadster with a hardtop. Revs forever.',
     kits: [['s2k_js', 'Carbon Wasp', 'Carbon hood, vented bumper, big wing.', 4800, 1.05], ['s2k_pandem', 'Bamboo Shark', 'Wide body with canards and a tall wing.', 6500, 1.07]] },
   { id: 'fd', code: 'FD3S', price: 46000, lug: 5, drive: 'r', pow: 1.15, top: 1.05, grip: 1.05, rev: 8000, fire: 3, d: 'Twin-turbo rotary. Turns in like it read your mind.',
     kits: [['fd_origin', 'Vented Viper', 'Aero bumpers, vented hood and fenders.', 5200, 1.06]] },
@@ -1744,7 +1744,7 @@ const CAR = Object.fromEntries(CARS.map(c => [c.id, c]));
 for (const id of ['s13', 's14', 's15', 'fk8', 'fl5', 'p930', 'fc', 'fd', 'a80', 'r34', 'mr2']) CAR[id].fturbo = true;   // came with a turbo: stage 1 is on the car from the start, and its stock power already counts it
 /* real numbers (2026-12-24): [motor, wheel hp stock, curb weight lb, wheel hp fully built]. Stock motors always end below every swap.
    Weights from factory / catalogue figures; ceilings from RACING_NOTES item S (some are estimates, marked there). */
-const SPEC = { eg: ['D15Z1', 80, 2094, 400], zn6: ['FA20', 170, 2758, 560], s13: ['CA18DET', 147, 2580, 550], s14: ['SR20DET', 170, 2762, 550], ae86: ['4A-GE', 101, 2072, 375], ek9: ['B16B', 158, 2359, 600], s15: ['SR20DET', 212, 2734, 550], fk8: ['K20C1', 285, 3111, 750], fl5: ['K20C1', 295, 3181, 750], e30: ['S14B23', 165, 2735, 450], p930: ['930/50', 220, 2635, 650], gs: ['2JZ-GE', 187, 3650, 650], dc5: ['K20A2', 170, 2767, 750], fc: ['13B-T', 182, 2769, 500], e36: ['S50B30', 243, 3219, 650], e46: ['S54B32', 285, 3415, 700], gr86: ['FA24', 197, 2811, 600], s2k: ['F20C', 203, 2855, 800], fd: ['13B-REW', 237, 2802, 600], a80: ['2JZ-GTE', 275, 3434, 950], r34: ['RB26DETT', 250, 3439, 850], hako: ['S20', 125, 2425, 350], dc2: ['B18C', 168, 2381, 600], em1: ['B16A2', 137, 2612, 600], ef: ['D15B2', 78, 2165, 400], crx: ['D16A6', 90, 2017, 400], mr2: ['3S-GTE', 207, 2822, 550], zd8: ['FA24', 197, 2846, 600], fit: ['L15B', 112, 2522, 400], mk2: ['9A', 115, 2435, 400], cu2: ['K24Z3', 173, 3400, 700] };
+const SPEC = { eg: ['D15Z1', 80, 2094, 400], zn6: ['FA20', 170, 2758, 560], s13: ['CA18DET', 147, 2580, 550], s14: ['SR20DET', 170, 2762, 550], ae86: ['4A-GE', 101, 2072, 375], ek9: ['B16B', 158, 2359, 600], s15: ['SR20DET', 212, 2734, 550], fk8: ['K20C1', 285, 3111, 750], fl5: ['K20C1', 295, 3181, 750], e30: ['S14B23', 165, 2735, 450], p930: ['930/50', 220, 2635, 650], gs: ['2JZ-GE', 187, 3650, 650], dc5: ['K20A2', 170, 2767, 750], fc: ['13B-T', 182, 2769, 500], e36: ['S50B30', 243, 3219, 650], e46: ['S54B32', 285, 3415, 700], gr86: ['FA24', 197, 2811, 600], s2k: ['F22C', 203, 2855, 800], fd: ['13B-REW', 237, 2802, 600], a80: ['2JZ-GTE', 275, 3434, 950], r34: ['RB26DETT', 250, 3439, 850], hako: ['S20', 125, 2425, 350], dc2: ['B18C', 168, 2381, 600], em1: ['B16A2', 137, 2612, 600], ef: ['D15B2', 78, 2165, 400], crx: ['D16A6', 90, 2017, 400], mr2: ['3S-GTE', 207, 2822, 550], zd8: ['FA24', 197, 2846, 600], fit: ['L15B', 112, 2522, 400], mk2: ['9A', 115, 2435, 400], cu2: ['K24Z3', 173, 3400, 700] };
 for (const c of CARS) { const q = SPEC[c.id]; c.motor = q[0]; c.whp = q[1]; c.wt = q[2]; c.ceil = q[3]; }
 /* real life (user, 2026-12-24: "they should be accurate to real life"). Per car: top speed in mph with nothing done and no limiter, 0-60 in seconds, mph at redline in top gear, tire circumference in meters, and q = how much of the power reaches the road over a whole run (fitted by tools/test_0.4/fitreal.py so 0-60 comes out right) */
 const REAL = { eg: [112, 9, 138, 1.81, 1.07], zn6: [140, 6.4, 165, 1.98, 0.887], s13: [137, 6.8, 160, 1.95, 1.095], s14: [146, 6.4, 162, 1.97, 1.17], ae86: [124, 8.6, 135, 1.83, 0.735], ek9: [143, 6.5, 150, 1.84, 0.82], s15: [152, 5.6, 165, 1.98, 0.993], fk8: [170, 4.9, 185, 2.07, 1], fl5: [171, 4.9, 187, 2.08, 0.973], e30: [143, 6.9, 160, 1.93, 0.718], p930: [156, 5.2, 172, 1.96, 1.195], gs: [143, 7.8, 178, 2.05, 0.805], dc5: [142, 6.1, 158, 1.96, 0.84], fc: [144, 6.6, 162, 1.96, 1.15], e36: [158, 5.4, 183, 1.97, 0.885], e46: [174, 4.8, 186, 2.05, 0.815], gr86: [142, 5.5, 162, 1.99, 0.935], s2k: [149, 5.4, 165, 1.96, 0.865], fd: [156, 5.1, 180, 1.95, 1.05], a80: [176, 4.9, 205, 2.04, 1.13], r34: [165, 4.8, 190, 2.05, 1.075], hako: [124, 8.2, 137, 1.93, 0.743], dc2: [145, 6.3, 150, 1.86, 0.788], em1: [128, 7.2, 142, 1.84, 0.935], ef: [109, 9.8, 130, 1.8, 1.073], crx: [122, 8.5, 135, 1.8, 0.77], mr2: [149, 5.9, 165, 1.93, 1.085], zd8: [142, 5.4, 162, 1.99, 0.973], fit: [116, 8.2, 135, 1.86, 0.988], mk2: [126, 8, 138, 1.82, 0.825], cu2: [134, 6.9, 160, 2.05, 0.987] };
