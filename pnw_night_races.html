@@ -384,7 +384,7 @@ body.split #street,body.touch #street{top:152px;width:134px;font-size:12px}
     <button class="mode" data-m="quick"><svg viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h13l-2 4 2 4H5"/><path d="M9 4v8M13 4v8M5 8h13"/></svg>QUICK RACE</button>
     <button class="mode" data-m="drift"><svg viewBox="0 0 24 24"><path d="M4 18c4 0 5-3 8-6s5-6 8-6"/><path d="M4 13c3 0 4-2 6-4M14 20c3 0 4-2 6-4"/></svg>DRIFT TRIAL</button>
     <button class="mode" data-m="split" id="modeSplit"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3.5 2.7-6 6-6s6 2.5 6 6M12 15.5c1-1 2.4-1.5 4-1.5 3.3 0 6 2.5 6 6"/></svg>2P SPLIT-SCREEN</button>
-    <button class="mode" data-m="meet"><svg viewBox="0 0 24 24"><circle cx="8" cy="7" r="3"/><path d="M3 20v-3c0-3 2-5 5-5s5 2 5 5v3M14 17l1.5-4h4L21 17v3h-7z"/></svg>CAR MEET<span class="soon">TEST</span></button>
+    <button class="mode" data-m="meet"><svg viewBox="0 0 24 24"><circle cx="8" cy="7" r="3"/><path d="M3 20v-3c0-3 2-5 5-5s5 2 5 5v3M14 17l1.5-4h4L21 17v3h-7z"/></svg>CAR MEET</button>
     <button class="mode" data-m="online"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>ONLINE MULTIPLAYER</button>
   </div>
   <div id="mSub">
@@ -453,6 +453,7 @@ body.split #street,body.touch #street{top:152px;width:134px;font-size:12px}
       Alley Cat: based on "1994 Honda Civic 1.5 V-TEC" by Ddiaz Design (sketchfab.com), CC-BY-NC-SA-4.0.<br>
       E30 stock body: based on "[FREE] BMW M3 E30" by Martin Trafas (sketchfab.com), CC-BY-4.0.<br>
       Brake calipers: from the E30 model above and the Battle Hornet model, slimmed and recolored, logos removed.<br>
+      Prembo and Project Nu calipers: based on "FREE - Brake Caliper Brembo" by Unity Fan youtube channel (sketchfab.com), CC-BY-4.0, slimmed, recolored, new lettering.<br>
       Lowrider Lynx: based on "BMW M3 Coupe (E30) [stance style]" by Myedsu (sketchfab.com), CC-BY-4.0.<br>
       930 stock body: based on "FREE 1975 Porsche 911 (930) Turbo" by Lionsharp Studios (sketchfab.com), CC-BY-4.0.<br>
       Raging Wild Boar: based on "Porsche 911 RAUH-Welt [FREE]" by autoNgraphic (sketchfab.com), CC-BY-4.0.<br>
@@ -1161,7 +1162,7 @@ Rosie(worried): We're really going to do this, aren't we?
 =pay:340
 # CHAPTER 8: APEX R
 Rosie(clipboard): We need trailers. Half of the stolen cars don't have engines anymore, so we can't just drive them out.
-Rosie(explaining): Apex R's got trailers. They've got everything. There are ten of them, and they go to the track like other people go to church.
+Rosie(explaining): Apex R's got trailers. They've got everything. There are eleven of them, and they go to the track like other people go to church.
 %road
 BJ: Hey. You hungry? We've got a grill going.
 Minh: We've got two kinds of hot dogs. One of them's the good kind.
@@ -1811,7 +1812,7 @@ const PARTS = [
   { id: 'tr2', cat: 'Tires', name: 'Semi-slicks', d: '+6% grip.', price: 1500, mins: 90, kind: 'tire' },
   { id: 'tr3', cat: 'Tires', name: 'Race compound tires', d: '+9% grip. As sticky as it gets.', price: 3200, mins: 90, kind: 'tire' },
   { id: 'br1', cat: 'Brakes', name: 'Pads, lines and fluid', d: '+6% braking.', price: 400, mins: 180 },
-  { id: 'br2', cat: 'Brakes', name: 'Big brake kit', d: '+12% more braking.', price: 2800, mins: 300, needs: 'br1' },
+  { id: 'br2', cat: 'Brakes', name: 'Prembo big brake kit', d: 'Bigger discs and red Prembo calipers. +12% more braking.', price: 2800, mins: 300, needs: 'br1' },
   { id: 'lug5', cat: 'Wheels', name: '5-lug conversion', d: 'New hubs, so 5-lug wheels fit. Turn it off to put your 4-lug wheels back.', price: 1200, mins: 480, kind: 'lug5', conv: true },
   { id: 'wt1', cat: 'Weight', name: 'Gut the interior', d: 'Seats, carpet, spare tire: out. 3% lighter.', price: 200, mins: 240 },
   { id: 'wt2', cat: 'Weight', name: 'Bucket seats + plastic windows', d: '4% lighter.', price: 1800, mins: 360 },
@@ -4124,7 +4125,9 @@ function loadModel(id) {
 }
 const rimId = look => look.wheel && look.wheel !== 'stock' ? 'w_' + look.wheel : 'st_' + (look.cop ? look.bodyId : BODY_CAR[look.bodyId] || 'eg');
 const BODY_CAR = {}; for (const c of CARS) { BODY_CAR[c.id] = c.id; for (const k of c.kits) BODY_CAR[k[0]] = c.id; }
-const loadLook = look => look.body === 'bun' ? Promise.resolve() : Promise.all([loadModel(look.bodyId), loadModel(rimId(look)), loadModel('rotor'), loadModel('cal_four'), loadModel('cal_twin'), look.hood && loadArt(look.hood)]);
+/* named calipers (user, 2026-12-28): Prembo on every car that leaves the factory with that brand and on every car with the big brake kit, Project Nu on Mike's. Everybody else keeps the plain ones */
+const CALSTOCK = { r34: 0xc39a35, fk8: 0xc4161c, fl5: 0xc4161c, cop_charger: 0xc4161c }, CALCOL = { prembo: 0xc4161c, nu: 0x12a89f }, calStock = id => CALSTOCK[id] || CALSTOCK[BODY_CAR[id]], calOf = look => look.cal || (calStock(look.bodyId) ? 'prembo' : '');
+const loadLook = look => look.body === 'bun' ? Promise.resolve() : Promise.all([loadModel(look.bodyId), loadModel(rimId(look)), loadModel('rotor'), loadModel('cal_four'), loadModel('cal_twin'), calOf(look) && loadModel('cal_' + calOf(look)), look.hood && loadArt(look.hood)]);
 await Promise.all([loadModel('eg'), loadModel('st_eg'), loadModel('rotor'), loadModel('cal_four'), loadModel('cal_twin'), loadModel('zn6'), loadModel('st_zn6')]);
 /* chrome + steel: a little mirror picture (sky above, dark ground line, light road) so lips and discs look like metal in this art style */
 const metalTex = (stops) => canvasTex(128, 128, (g, w, h) => { const r = g.createLinearGradient(0, 0, 0, h); stops.forEach(([p, c]) => r.addColorStop(p, c)); g.fillStyle = r; g.fillRect(0, 0, w, h); const q = g.createRadialGradient(42, 30, 2, 42, 30, 34); q.addColorStop(0, 'rgba(255,255,255,.95)'); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; g.fillRect(0, 0, w, h); });
@@ -4193,9 +4196,9 @@ function buildModel(look, ghost, out, root, body, mat, basic, glowM) {
     const wn = new THREE.Group(), wf = new THREE.Group(); flip.add(wn, wf); out.near.push(wn); out.far.push(wf); wf.visible = false;
     putRim(MODELS[ri].near, wn); if (MODELS[ri].far) putRim(MODELS[ri].far, wf);
     if (MODELS.rotor) {   // the disc sits behind the spokes of this very wheel, the caliper stands still on it
-      const back = spokeBack(ri), DR = rimR * Math.min(.64, (BARREL[ri] - .02) / 1.2), four = !BLUECAL.has(id), cal = !ghost && MODELS[four ? 'cal_four' : 'cal_twin'], face = shift + (back - dish) * rimR * xs - .007 - (cal ? DR * (four ? .03 : .1) : 0), q = DR / .57, r = MODELS.rotor.near.clone(true);
+      const back = spokeBack(ri), DR = rimR * Math.min(.64, (BARREL[ri] - .02) / 1.2), brand = MODELS['cal_' + calOf(look)] ? calOf(look) : '', four = !!brand || !BLUECAL.has(id), cal = !ghost && MODELS[brand ? 'cal_' + brand : four ? 'cal_four' : 'cal_twin'], face = shift + (back - dish) * rimR * xs - .007 - (cal ? DR * (four ? .03 : .1) : 0), q = DR / .57, r = MODELS.rotor.near.clone(true);
       r.traverse(o => { if (o.isMesh) { o.material = ghost ? M('rotor', 0xb4b9c1) : STEEL_M; o.castShadow = false; } }); r.scale.set(q * .45, q, q); r.position.x = face - .235 * q * .45; wn.add(r);   // stainless steel, never the rim colour
-      if (cal) { const g = new THREE.Group(), k = cal.near.clone(true); k.traverse(o => { if (o.isMesh) { o.material = M('cal', four ? 0xc4161c : 0x4db4e6); o.castShadow = false; } }); k.position.x = face - DR * (four ? .19 : .16); k.scale.set(DR, DR, !four && sz < 0 ? -DR : DR); g.scale.set(sx, 1, 1); g.add(k); const b = new THREE.Mesh(BACKG, BACKM); b.scale.set(1, rimR * .9, rimR * .9); b.position.x = -hw * .88; g.add(b);   // dark behind the disc, so the far wheel does not show through
+      if (cal) { const g = new THREE.Group(), k = cal.near.clone(true); k.traverse(o => { if (o.isMesh) { const n = o.material.name; o.material = n === 'Logo' ? M('calLogo', brand === 'prembo' && calStock(id) === CALSTOCK.r34 ? 0x15161b : 0xffffff) : n === 'Dark' ? M('calDark', 0x1b1c20) : n === 'Metal' ? M('calPin', 0xb4b9c1) : M('cal', brand ? brand === 'prembo' && calStock(id) || CALCOL[brand] : four ? 0xc4161c : 0x4db4e6); o.castShadow = false; } }); k.position.x = face - DR * (four ? .19 : .16); k.scale.set(DR, brand ? sx * DR : DR, !four && sz < 0 ? -DR : DR); if (brand) k.rotation.x = -.5;   /* the name reads the right way round on both sides */ g.scale.set(sx, 1, 1); g.add(k); const b = new THREE.Mesh(BACKG, BACKM); b.scale.set(1, rimR * .9, rimR * .9); b.position.x = -hw * .88; g.add(b);   // dark behind the disc, so the far wheel does not show through
         camb.add(g); out.near.push(g); }
     }
     const tire = new THREE.Mesh(tireGeo(Rt, rimR, hw), M('tire', 0x15161b)); tire.castShadow = !ghost; flip.add(tire);
@@ -4406,7 +4409,7 @@ const playerLook = () => {
   return { body: cfg.body, bodyId: f.body, paint: cfg.paints[cfg.body], rimStyle: +cfg.rimStyle, rimColor: cfg.rimColor, plate: MYPLATE,
     underglow: has('glow') && G.glow || glowPeek, glowColor: G.glowColor, glowFx: G.glowFx,   // underglow is a bought upgrade now, not stock
     wheel: wView && state === 'menu' && !$('garage').classList.contains('hidden') ? wView : wheelOn(), height: f.height, offF: f.offF, offR: f.offR, dishF: t.dishF, dishR: t.dishR,
-    camF: f.camF, camR: f.camR, toeF: has('tierod') ? t.toeF : 0, toeR: has('rtoe') ? t.toeR : 0 };
+    cal: has('br2') ? 'prembo' : undefined, camF: f.camF, camR: f.camR, toeF: has('tierod') ? t.toeF : 0, toeR: has('rtoe') ? t.toeR : 0 };
 };
 
 /* ================= effects ================= */
@@ -5269,7 +5272,7 @@ function setupMenuScene() {
 }
 let lookTok = 0;
 async function rebuildPlayerModel() {   // the model file may still be on its way: swap the car when it is here
-  if (!player) return; if (state === 'menu') LOAN = null; const tok = ++lookTok, look = playerLook(), miss = look.body !== 'bun' && !(MODELS[look.bodyId] && MODELS[rimId(look)]);
+  if (!player) return; if (state === 'menu') LOAN = null; const tok = ++lookTok, look = playerLook(), miss = look.body !== 'bun' && !(MODELS[look.bodyId] && MODELS[rimId(look)] && (!calOf(look) || MODELS['cal_' + calOf(look)]));
   if (miss) { toast(wView ? 'Getting the wheels...' : 'Getting the car...'); await loadLook(look); if (tok !== lookTok || !player || state !== 'menu') return; if (!MODELS[look.bodyId]) toast('This car\'s file is missing, so you see an EG. The game_models folder is not complete.'); }
   disposeModel(player.model); player.look = look; player.model = makeCar(look); player.drv = drvOf(look, true); player.perf = playerPerf(); if (gView && CAR[BODY_CAR[gView]] && !carOpen(CAR[BODY_CAR[gView]])) player.model.root.traverse(o => { if (o.isMesh || o.isLine || o.isLineSegments) { const m = [].concat(o.material)[0]; if (m.transparent && !m.depthWrite) o.visible = false; else o.material = SHADOWCAR; } }); syncModels(1);
 }
@@ -5902,7 +5905,7 @@ const MODE_INFO = {
   quick: ['QUICK RACE', 'Start at the back and fight through ' + (TRK.cars - 1) + ' rivals, or run a time trial against your ghost.'],
   drift: ['DRIFT TRIAL', 'Solo run. Chain drifts for points; cleaner, longer slides score more.'],
   split: ['2P SPLIT-SCREEN', 'Two players on one screen: player 1 on top, player 2 on the bottom.'],
-  meet: ['CAR MEET', 'Test: pull into the Chinatown lot, get out as your PNW Arcade avatar and walk around.'],
+  meet: ['CAR MEET', 'Go straight to the Chinatown lot, just for fun. Walk around, look at the cars and talk to the owners.'],
   online: ['ONLINE MULTIPLAYER', 'Race up to 5 friends. Everybody is on their own computer or phone, with their own car.']
 };
 let menuMode = MODES.includes(cfg.menuMode) ? cfg.menuMode : 'quick';
@@ -6246,7 +6249,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) touch
 
 /*CAREER>*/
 /* ================= CAREER (2026-12-20): 10 crews, 5 races + a boss each, told as a story. Text lives in career/story_*.txt ================= */
-const CAST = {   // everybody: [body, wheel, paint, rim colour, extra]. Extra: x = 5-lug swap done, wave = the painting on the hood. Roster by the user, 2026-12-24.
+const CAST = {   // everybody: [body, wheel, paint, rim colour, extra]. Extra: x = 5-lug swap done, wave = the painting on the hood, nu = Project Nu brakes. Roster by the user, 2026-12-24.
   Rosie: ['e30', 'stock', '#9aa3ad', '#cfd3da'], Voomer: ['fit', 'stock', '#ff7a1a', '#cfd3da'],
   
   Chris: ['eg', 'vega', '#0b6467', '#f4f4f0', 'x'], Ming: ['dc5', 'prf1', '#1f4fc8', '#c3c8cf'], Jackson: ['e36', 'ml', '#121318', '#c3c8cf'],
@@ -6254,15 +6257,15 @@ const CAST = {   // everybody: [body, wheel, paint, rim colour, extra]. Extra: x
   Josiah: ['mr2', 'tn30', '#ffd21f', '#c3c8cf'], JP: ['zn6_rhino', 'r75', '#f4f4f0', '#16171c'], Emmett: ['zd8', 'emoshun', '#a5582a', '#cfd3da'], Kaila: ['e36', 'souper', '#b79be0', '#c3c8cf'],
   Kenji: ['a80', 'te37', '#f4f4f0', '#c3c8cf'], Randy: ['s2k_pandem', 'te073', '#f4f4f0', '#16171c'], John: ['dc2', 'te37', '#8fc4ea', '#f4f4f0'], Greg: ['fd', 'te37', '#ffd21f', '#f4f4f0'],
   Huff: ['ek9_spoon', 'te37', '#f4f4f0', '#c3c8cf'], Vance: ['ae86_street', 'equip03', '#c3c8cf', '#d6a93b', 'wave'], David: ['hako', 'stock', '#efe6cf', '#3a3d45'],
-  'Al-Michael': ['dc2', 'stock', '#f4f4f0', '#f4f4f0'], Walt: ['crx', 'stock', '#8b9099', '#cfd3da'], Mike: ['zn6_tiger', 'meister', '#f4f4f0', '#f4f4f0'],
+  'Al-Michael': ['dc2', 'stock', '#f4f4f0', '#f4f4f0'], Walt: ['crx', 'stock', '#8b9099', '#cfd3da'], Mike: ['zn6_tiger', 'meister', '#f4f4f0', '#f4f4f0', 'nu'],
   'Jake Silver': ['fc', 'meister', '#0a3b3f', '#c3c8cf'], Steve: ['s15_tuned', 'gr1', '#c3c8cf', '#d6a93b'], Sherman: ['ae86_street', 'rivet', '#d8232f', '#f4f4f0'],
   Pat: ['ae86', 'ogre2l', '#8b9099', '#d8232f'], Dima: ['zn6_panda', 'prf1', '#f4f4f0', '#c3c8cf'], Huy: ['dc5_ings', 'ce82', '#c81e2a', '#8a5a2c'], Bill: ['ek9', 'vega', '#1f4fc8', '#f4f4f0', 'x'],
   Mel: ['ek9_spoon', 'ce82', '#f4f4f0', '#8a5a2c'], Brian: ['eg_mod', 'ce82', '#f4f4f0', '#8a5a2c', 'x'], Yoshi: ['s14', 'prf1', '#1a2a5c', '#c3c8cf'],
   Tony: ['em1', 'vega', '#1f4fc8', '#16171c', 'x'], Micah: ['fc_akagi', 'prf1', '#5e1424', '#c3c8cf'],
   Biggs: ['gs', 'vsvx', '#efe6cf', '#c3c8cf'], Johnny: ['gs', 'ml', '#efe6cf', '#eef2f8'], Concord: ['s15_drift', 'meister', '#1f4a33', '#d6a93b'],
   Desmond: ['dc2_us', 'vega', '#121318', '#c3c8cf'], Carter: ['ef', 'rivet', '#c81e2a', '#f4f4f0'], BJ: ['em1', 'moogen', '#c3c8cf', '#c3c8cf'], Sukhbir: ['ek9', 'ce82', '#1f8f5f', '#16171c'],
-  Jose: ['fl5', 'ce82', '#1670cb', '#c3c8cf'], Andrei: ['dc5', 'te37', '#f4f4f0', '#f4f4f0'], Dan: ['r34_cwest', 'r75', '#3b5a33', '#17181c'], Peter: ['gr86', 'ce82', '#1a2a5c', '#c3c8cf'],
-  Yev: ['eg_mod', 'ce82', '#121318', '#8a5a2c', 'x'], Marvin: ['s14_dbz', 'prot', '#121318', '#cfd3da'], Minh: ['fl5', 'te073', '#d8232f', '#16171c'], Tom: ['e30', 'ml', '#c3c8cf', '#eef2f8'],
+  Jose: ['fl5', 'ce82', '#1670cb', '#c3c8cf'], Andrei: ['dc5', 'te37', '#f4f4f0', '#f4f4f0'], Dan: ['r34_cwest', 'r75', '#3b5a33', '#17181c'], Peter: ['gr86_pandem', 'ce82', '#1a2a5c', '#c3c8cf'],
+  Yev: ['eg_mod', 'ce82', '#121318', '#8a5a2c', 'x'], Gary: ['crx', 'te37', '#f4f4f0', '#3a3d44', 'x'], Marvin: ['s14', 'te37', '#121318', '#8a5a2c'], Minh: ['fl5', 'ce82', '#d8232f', '#8a5a2c'], Tom: ['e30', 'ml', '#c3c8cf', '#eef2f8'],
   Toto: ['ek9_mugen', 'te37', '#83888f', '#f5cf12'], Ken: ['ek9', 'vega', '#c3c8cf', '#d6a93b'], Terry: ['fk8', 'te37', '#c3c8cf', '#d6a93b'], Josh: ['dc2', 'te37', '#c81e2a', '#c3c8cf'],
   Dennis: ['e46', 'stock', '#c3c8cf', '#cfd3da'], Alex: ['eg_mod', 'moogen', '#1f6bff', '#cfd3da'], Sara: ['eg_mod', 'moogen', '#ff6fae', '#f4f4f0'], Tai: ['ek9', 'ce82', '#3a3f4a', '#8a5a2c'],
   Kwan: ['e46_pandem', 'ml', '#c81e2a', '#eef2f8'], 
@@ -6289,7 +6292,7 @@ const CREWS = [
   { name: 'Nahmean', tag: 'Two brothers. That is the whole crew.', boss: 'Al-Michael', m: team('Walt') },
   { name: 'MBN', tag: 'Two to five in the morning.', boss: 'Huy', m: team('Bill', 'Mel', 'Brian', 'Yoshi') },
   { name: 'Cascade Ghosts', tag: 'They know every back road there is.', boss: 'Tony', m: team('Voomer', 'Micah', 'Biggs', 'Johnny', 'Concord', 'Desmond', 'Carter') },
-  { name: 'Apex R', tag: 'Track days and a grill.', boss: 'BJ', m: team('Minh', 'Marvin', 'Mike', 'Sukhbir', 'Jose', 'Andrei', 'Dan', 'Peter', 'Yev') },
+  { name: 'Apex R', tag: 'Track days and a grill.', boss: 'BJ', m: team('Minh', 'Marvin', 'Mike', 'Sukhbir', 'Jose', 'Andrei', 'Dan', 'Peter', 'Yev', 'Gary') },
   { name: 'Quikspeed', tag: 'Fast cars, a clipboard and noodles.', boss: 'Tom', m: team('Toto', 'Terry', 'Ken', 'Josh', 'Dennis', 'Alex', 'Sara', 'Tai', 'Kwan') },
   { name: 'Redline Mafia', tag: 'Red cars, built out of everybody else\'s.', boss: 'Roman', m: team('Dex', 'Cole', 'Troy', 'Marcus', 'Nico', 'Trent') },
   { name: 'Tantalus Boyz', tag: '', boss: 'Ross', m: team('Steven', 'Ry') }
@@ -6335,7 +6338,7 @@ const rivalPerf = e => { if (e.city) return cityPerf(e); const t = tierPerf(e.x 
   if (e.field) { t.pow *= .97; k *= .97; }   // 32 of them against you: a touch slower each
   if (hardRun()) { const q = .92 + .05 * e.x + (e.boss ? .01 : 0); k = Math.max(k, q); t.grip = Math.max(t.grip, m.grip * q); }   // replays: rivals keep up with whatever you built
   return realAI(t, m, k); };
-const castLook = a => { const lug = CAR[BODY_CAR[a[0]]].lug; return { body: 'coupe', bodyId: a[0], wheel: a[1] !== 'stock' && (a[4] || wheelLug(a[1]) === lug) ? a[1] : 'stock', paint: a[2], rimColor: a[3], hood: /wave/.test(a[4]) ? 'wave' : undefined, height: lowest(a[0], -.02, -.02, 1, 1) * .6, camF: -1, camR: -1, offF: -.02, offR: -.02 }; };
+const castLook = a => { const lug = CAR[BODY_CAR[a[0]]].lug; return { body: 'coupe', bodyId: a[0], wheel: a[1] !== 'stock' && (a[4] || wheelLug(a[1]) === lug) ? a[1] : 'stock', paint: a[2], rimColor: a[3], hood: /wave/.test(a[4]) ? 'wave' : undefined, cal: /nu/.test(a[4]) ? 'nu' : undefined, height: lowest(a[0], -.02, -.02, 1, 1) * .6, camF: -1, camR: -1, offF: -.02, offR: -.02 }; };
 function evRoster(e) {
   const cr = CREWS[e.ch - 1], help = Math.min(5, CR.loss || 0) * .02;   // every loss makes the next try a little easier
   if (e.city) return cityRoster(e, help);
@@ -7277,11 +7280,25 @@ const RIVALS = CRZ && (() => {
   const RED = new Set(['Roman', 'Joe', 'Dex', 'Cole', 'Troy', 'Marcus', 'Nico', 'Trent']); let order_ = null;
   function guests() {
     const ran = typeof CR !== 'undefined' && CR && Array.isArray(CR.ran) ? CR.ran.map(key).filter(Boolean) : [], A = [...new Set([...beat(), ...ran])], in_ = new Set(A), cr = typeof CR !== 'undefined' && CR;
-    if (!order_) order_ = Object.keys(CAST).map(n => [Math.random(), n]).sort((a, b) => a[0] - b[0]).map(a => a[1]); return A.concat(order_.filter(n => !in_.has(n) && !(RED.has(n) && cr && !cr.fin)));
+    if (!order_) order_ = Object.keys(CAST).map(n => [Math.random(), n]).sort((a, b) => a[0] - b[0]).map(a => a[1]); const near = new Set(A.map(crewOf)); guests.ran = near; const rest = order_.filter(n => !in_.has(n) && !(RED.has(n) && cr && !cr.fin)), first = [...new Set(rest.map(crewOf))]; return A.concat(rest.sort((a, b) => near.has(crewOf(b)) - near.has(crewOf(a)) || first.indexOf(crewOf(a)) - first.indexOf(crewOf(b))));
+  }
+  /* user, 2026-12-28: "make it so the crews line up by each other". Everybody gets a spot close to the rest of the crew, best in the same row; your own crew is around your spot, the ones from your last Cruise close to the gate, the street fills up last */
+  const crewOf = n => { if (RED.has(n)) return 'Redline Mafia'; const c = CREWS.find(c => c.boss === n || c.m.some(m => m[0] === n)); return c ? c.name : n; }; let plan_ = null;
+  function lineUp(B, spots) {
+    const key = B.join() + '|' + spots.map(s => (s[0] * 10 | 0) + ',' + (s[1] * 10 | 0)).join(' '); if (plan_ && plan_.key === key) return plan_.at;   // the lot is laid out again while it loads: nobody changes place
+    const N = spots.length, M = Math.min(B.length, N), row = spots.map(s => { const x = Math.abs(Math.sin(s[2])) > .7 !== (s[6] === 'street'); return (s[6] === 'street' ? 's' : '') + (x ? 'x' + Math.round(s[0] / 2) : 'z' + Math.round(s[1] / 2)); });
+    const D = spots.map((s, i) => spots.map((q, j) => Math.hypot(s[0] - q[0], s[1] - q[1]) + (row[i] === row[j] ? 0 : 3))), ran = new Set(guests.ran), me = CRZ.stalls.find(s => s.best) || { x: 5484, z: -7594 }, G = [], id = {};
+    const g = B.slice(0, M).map((n, i) => { const c = crewOf(n); if (id[c] == null) { id[c] = G.length; G.push([]); } G[id[c]].push(i); return id[c]; }), base = B.slice(0, M).map((n, i) => { const c = crewOf(n); return spots.map(s => (s[6] === 'street' ? 14 : 0) + (c === 'Squishii Motors' ? .5 * Math.hypot(s[0] - me.x, s[1] - me.z) : ran.has(c) ? .12 * Math.hypot(s[0] - 5492, s[1] + 7590) : 0)); });
+    let best = null, low = 1e9; const t0 = performance.now(); for (let run = 0; run < 40 && low > 0 && (run < 2 || performance.now() - t0 < 260); run++) { const at = B.slice(0, M).map((_, i) => i), by = new Array(N).fill(-1); at.forEach((s, i) => { by[s] = i; });
+    const cost = (i, s, skip) => { let c = base[i][s]; const L = G[g[i]]; for (const j of L) if (j !== i && j !== skip) c += 2 * D[s][at[j]] / L.length; return c; }, T0 = 14, IT = 60000;
+    for (let k = 0; k < IT; k++) { const T = T0 * Math.pow(.012, k / IT), i = Math.random() * M | 0, t = Math.random() * N | 0, s = at[i], j = by[t]; if (t === s || j >= 0 && g[j] === g[i]) continue; const d = cost(i, t) - cost(i, s) + (j >= 0 ? cost(j, s) - cost(j, t) : 0); if (d < 0 || Math.random() < Math.exp(-d / T)) { at[i] = t; by[t] = i; by[s] = j; if (j >= 0) at[j] = s; } }
+      let bad = 0; for (const L of G) { const in_ = [L[0]], left = L.slice(1); while (left.length) { let d = 1e9, w = 0; left.forEach((j, q) => { for (const i of in_) { const e = Math.hypot(spots[at[i]][0] - spots[at[j]][0], spots[at[i]][1] - spots[at[j]][1]); if (e < d) { d = e; w = q; } } }); bad += Math.max(0, d - 7.8); in_.push(left.splice(w, 1)[0]); } }   // the loosest gap inside each crew
+      if (bad < low) { low = bad; best = at; } }
+    plan_ = { key, at: best, ms: performance.now() - t0, low }; return best;
   }
   function park(spots) {
-    clear(); if (state !== 'walk') return; const B = guests().slice(0, isPhone ? 22 : 99), gate = s => Math.hypot(s[0] - 5492, s[1] + 7590) + (s[6] === 'street' ? 200 : 0), F = spots.map((s, i) => i).sort((a, b) => gate(spots[a]) - gate(spots[b])), got = [];
-    B.forEach((n, i) => { const s = spots[F[i]]; if (!s) return; s[7] = n; if (s[6] === 'stall') s[5] = 0; const p = person(n, s[0], s[1], s[2] + s[5], i); const q = away(n) && visit(p); if (q) { p.roam = 1; p.at = q[0]; p.x = q[1][0]; p.z = q[1][1]; p.y = CRZ.Y + (STREET.curb(p.x, p.z) ? .14 : .015); p.path = []; p.off = 0; p.t = 3 + Math.random() * 14; p.t2 = 0; p.a = Math.atan2(p.at[0] - p.x, p.at[1] - p.z); } else if (s[6] !== 'stall') stand(p, s, i); out.push(p); got.push(n); }); if (got.length) load(got);
+    clear(); if (state !== 'walk') return; const B = guests().slice(0, isPhone ? 22 : 99), gate = s => Math.hypot(s[0] - 5492, s[1] + 7590) + (s[6] === 'street' ? 200 : 0), at = lineUp(B, spots), got = [];
+    B.map((n, i) => [n, spots[at[i]]]).filter(q => q[1]).sort((a, b) => gate(a[1]) - gate(b[1])).forEach(([n, s], i) => { s[7] = n; if (s[6] === 'stall') s[5] = 0; else if (s[6] !== 'street' && Math.abs(s[5]) > 1) s[5] -= Math.PI;   /* a whole row faces the same way */ const p = person(n, s[0], s[1], s[2] + s[5], i); const q = away(n) && visit(p); if (q) { p.roam = 1; p.at = q[0]; p.x = q[1][0]; p.z = q[1][1]; p.y = CRZ.Y + (STREET.curb(p.x, p.z) ? .14 : .015); p.path = []; p.off = 0; p.t = 3 + Math.random() * 14; p.t2 = 0; p.a = Math.atan2(p.at[0] - p.x, p.at[1] - p.z); } else if (s[6] !== 'stall') stand(p, s, i); out.push(p); got.push(n); }); if (got.length) load(got);
   }
   /* not in a marked stall: there is no room to stroll behind the car, so the owner stands next to it and talks */
   function stand(p, s, i) {
@@ -7309,7 +7326,7 @@ const RIVALS = CRZ && (() => {
     }
     if (dt) for (const p of out) if (!p.chat) move(p, dt);
   }
-  return { out, park, step, person, beat, want, car: n => cars_.get(n), get cars() { return cars_; }, get loading() { return loading; }, blocks: (x, z) => out.some(p => p.path.some((A, i) => { const B = p.path[i + 1]; if (!B) return false; const dx = B[0] - A[0], dz = B[1] - A[1], t = clamp(((x - A[0]) * dx + (z - A[1]) * dz) / (dx * dx + dz * dz || 1), 0, 1); return Math.hypot(A[0] + dx * t - x, A[1] + dz * t - z) < .62; })) };
+  return { out, get plan() { return plan_; }, park, step, person, beat, want, car: n => cars_.get(n), get cars() { return cars_; }, get loading() { return loading; }, blocks: (x, z) => out.some(p => p.path.some((A, i) => { const B = p.path[i + 1]; if (!B) return false; const dx = B[0] - A[0], dz = B[1] - A[1], t = clamp(((x - A[0]) * dx + (z - A[1]) * dz) / (dx * dx + dz * dz || 1), 0, 1); return Math.hypot(A[0] + dx * t - x, A[1] + dz * t - z) < .62; })) };
 })();
 /* ---- who stands where ---- */
 const SPOTS = (() => {
@@ -7356,7 +7373,7 @@ const SPOTS = (() => {
   /* a parking lot full of built cars. Every design is melted into a few meshes and shared by all its copies */
   const EDGE = [5467.2, 5470.2, 5473.2, 5476.2].map(x => [x, -7578.6, 0]).concat([-7583.4, -7586.3, -7589.2, -7605.2, -7608.1].map(z => [5464.6, z, -Math.PI / 2]));
   /* the open part of the lot is a show floor (user, 2026-12-24: "fill up the lot with more cars and more people"): two slanted rows, a row down each aisle. The way in from the gate to your spot stays open */
-  const SHOW = []; if (CRZ) { for (let k = 0; k < 9; k++) { SHOW.push([5495.6, -7580.6 - k * 3.35, 2.25 + (k % 3 - 1) * .05]); SHOW.push([5503, -7579.2 - k * 3.35, -2.25 + (k % 4 - 1.5) * .05]); } for (let k = 0; k < 7; k++) SHOW.push([5468.4 + k * 3.05, -7608.2, k % 2 ? 0 : Math.PI]); for (let k = 0; k < 3; k++) SHOW.push([5470.6 + k * 3.5, -7586, .35 + Math.PI]); }
+  const SHOW = []; if (CRZ) { for (let k = 0; k < 9; k++) { SHOW.push([5495.6, -7580.6 - k * 3.35, 2.25 + (k % 3 - 1) * .05]); SHOW.push([5503, -7579.2 - k * 3.35, -2.25 + (k % 4 - 1.5) * .05]); } for (let k = 0; k < 7; k++) SHOW.push([5468.4 + k * 3.05, -7608.2, Math.PI]); for (let k = 0; k < 3; k++) SHOW.push([5470.6 + k * 3.5, -7586, .35 + Math.PI]); }
   /* curb parking around the lot, only at the meet: both sides of King and both sides of 6th. The last number = which side of the car the sidewalk is on */
   const CURB = []; if (CRZ) { for (let x = 5465; x < 5538; x += 5.55) if (Math.abs(x - 5526) > 4.5) CURB.push([x, -7559.35, Math.PI / 2, 0, 0, 0, 'street', 0, -1]); for (const x of [5464.2, 5470, 5475.7, 5509, 5514.8]) CURB.push([x, -7570, -Math.PI / 2, 0, 0, 0, 'street', 0, -1]); for (let z = -7579; z > -7643; z -= 5.7) { CURB.push([5456.8, z, Math.PI, 0, 0, 0, 'street', 0, -1]); CURB.push([5444.5, z, 0, 0, 0, 0, 'street', 0, -1]); } }
   const free = (x, z, g) => { for (const s of spots) { const dx = x - s[0], dz = z - s[1]; if (dx * dx + dz * dz > 9) continue; const a = s[2] + s[5], sn = Math.sin(a), cs = Math.cos(a); if (Math.abs(dx * sn + dz * cs) < 2.25 + g && Math.abs(dx * cs - dz * sn) < .95 + g) return false; } const p = player; if (p) { const dx = x - p.x, dz = z - p.z, sn = Math.sin(p.a), cs = Math.cos(p.a); if (Math.abs(dx * sn + dz * cs) < 2.25 + g && Math.abs(dx * cs - dz * sn) < .95 + g) return false; } return STREET.open(x, z); };
@@ -7988,7 +8005,7 @@ const NET = (() => {
   const myName = () => tidy(RACER || cfg.netName || 'Player'), own = (o, k) => Object.prototype.hasOwnProperty.call(o, k), HEX = /^#[0-9a-f]{6}$/i;
   function cleanLook(l) {
     l = l && typeof l === 'object' ? l : {}; const n = (k, a, b) => { const v = +l[k]; return isFinite(v) ? clamp(v, a, b) : 0; }, col = (k, d) => HEX.test(l[k]) ? l[k] : d, id = typeof l.bodyId === 'string' && own(BODIES, l.bodyId) && !/^cop/.test(l.bodyId) ? l.bodyId : 'eg';
-    return { body: l.body === 'bun' ? 'bun' : 'coupe', bodyId: id, paint: col('paint', '#f4f4f0'), rimStyle: clamp(l.rimStyle | 0, 0, 9), rimColor: col('rimColor', '#cfd3da'), plate: l.plate ? tidy(l.plate) : '', underglow: !!l.underglow, glowColor: col('glowColor', '#2fd3ff'), glowFx: GLOW_FX.some(q => q[0] === l.glowFx) ? l.glowFx : 'solid', wheel: typeof l.wheel === 'string' && own(RIMS, 'w_' + l.wheel) ? l.wheel : 'stock', height: n('height', -.25, .12), offF: n('offF', -.2, .2), offR: n('offR', -.2, .2), dishF: n('dishF', -1, 1), dishR: n('dishR', -1, 1), camF: n('camF', -15, 5), camR: n('camR', -15, 5), toeF: n('toeF', -3, 3), toeR: n('toeR', -3, 3) };
+    return { body: l.body === 'bun' ? 'bun' : 'coupe', bodyId: id, paint: col('paint', '#f4f4f0'), rimStyle: clamp(l.rimStyle | 0, 0, 9), rimColor: col('rimColor', '#cfd3da'), cal: l.cal === 'prembo' || l.cal === 'nu' ? l.cal : undefined, plate: l.plate ? tidy(l.plate) : '', underglow: !!l.underglow, glowColor: col('glowColor', '#2fd3ff'), glowFx: GLOW_FX.some(q => q[0] === l.glowFx) ? l.glowFx : 'solid', wheel: typeof l.wheel === 'string' && own(RIMS, 'w_' + l.wheel) ? l.wheel : 'stock', height: n('height', -.25, .12), offF: n('offF', -.2, .2), offR: n('offR', -.2, .2), dishF: n('dishF', -1, 1), dishR: n('dishR', -1, 1), camF: n('camF', -15, 5), camR: n('camR', -15, 5), toeF: n('toeF', -3, 3), toeR: n('toeR', -3, 3) };
   }
   const lookNow = () => { if (!$('garage').classList.contains('hidden')) closeGarage(); return cleanLook(playerLook()); };
   /* ---- the direct connection ---- */
