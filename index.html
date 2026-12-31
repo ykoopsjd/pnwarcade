@@ -13628,7 +13628,7 @@ class BoxedIn extends PuzzleGame {
     const t = this.t, G = this.G, C = G.C, S = F.S, rim = [[G.lw + 9, '#f4f6fa'], [G.lw + 4, '#8d95a5'], [G.lw, '#4b5160']];
     for (const [w, c] of rim) { ctx.strokeStyle = c; this.road(ctx, G.L, w); this.road(ctx, G.R, w); if (w > G.lw) this.road(ctx, G.o, w, true); } ctx.strokeStyle = '#4b5160'; this.road(ctx, G.o, G.lw, true); { const a = G.L.length, k = G.lw / 2; ctx.fillStyle = '#4b5160'; ctx.fillRect(G.cx - G.rx - k - 6, G.cy - k + 1, 16, G.lw - 2); ctx.fillRect(G.cx + G.rx + k - 10, G.cy - k + 1, 16, G.lw - 2); }
     // the middle of the loop
-    this.text(ctx, this.two ? this.name(F.p) : 'LEVEL ' + (this.o.n + 1), G.cx, G.cy - (this.two ? 7 : 11), this.two ? 15 : this.tall ? 27 : 23, '#e23a34', { stroke: false }); this.text(ctx, `${S.left} boxes left`, G.cx, G.cy + (this.two ? 10 : 13), this.two ? 13 : this.tall ? 19 : 15, '#23283a', { stroke: false });
+    this.text(ctx, this.two ? this.name(F.p) : 'LEVEL ' + (this.o.n + 1), G.cx, G.cy - (this.two ? 7 : 11), this.two ? 15 : this.tall ? 27 : 23, '#e23a34', { stroke: false }); this.text(ctx, `${S.left} box${S.left === 1 ? '' : 'es'} left`, G.cx, G.cy + (this.two ? 10 : 13), this.two ? 13 : this.tall ? 19 : 15, '#23283a', { stroke: false });
     this.lane(ctx, F, G.tl, 0, this.ql, Math.min(F.fq, this.ql)); this.lane(ctx, F, G.tr, this.ql, this.nq, Math.max(this.ql, F.fq));
     { const D = []; for (let i = 0; i < 120; i++) if (F.belt[i]) { const [x, y] = this.slot(i, F.off); D.push([x, y, F.belt[i]]); } D.sort((a, b) => a[1] - b[1]); for (const [x, y, c] of D) { if (c.a < 1) ctx.globalAlpha = c.a; BoxArt.draw(ctx, c.m, c.c, x, y, G.cw, c.f); ctx.globalAlpha = 1; } }
     // the gate of the right lane
