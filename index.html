@@ -872,7 +872,7 @@ body.padon #topbar button:focus,body.padon #overlay :is(button,input,select,text
 <script>(function () {
 /* js/app-config.js */
 // Name and save prefix of the game. The single-file build can set window.APP_CONFIG before this runs.
-const APP = Object.assign({ id: 'husky', name: 'PNW ARCADE', title: 'PNW Arcade', prefix: 'husky', version: '3.5.0' }, window.APP_CONFIG || {}); // version: shown small on the title screen; bump it with every build
+const APP = Object.assign({ id: 'husky', name: 'PNW ARCADE', title: 'PNW Arcade', prefix: 'husky', version: '3.5.1' }, window.APP_CONFIG || {}); // version: shown small on the title screen; bump it with every build
 
 ;
 /* js/brand.js */
@@ -16213,7 +16213,7 @@ class HuskyKeep {
   gunStat(id) { const g = KEEP.GUNS[id], l = this.gunLv(id), m = KEEP.GUNUP; return { dmg: g.dmg * m[0].mul(l.dmg || 0), rate: g.rate * m[1].mul(l.rate || 0), heat: g.heat * m[2].mul(l.cool || 0) }; }
   walkAim(dt) {
     const K = this.keys, M = this.me, sp = 7.5 * dt, side = (K.d ? 1 : 0) - (K.a ? 1 : 0), fwd = (K.w ? 1 : 0) - (K.s ? 1 : 0); const c = Math.cos(this.yaw), s = Math.sin(this.yaw); M.x = U.clamp(M.x + (side * c + fwd * s) * sp, -KFP.WALK, KFP.WALK); M.z = U.clamp(M.z + (fwd * c - side * s) * sp, -1.2, 0.3); /* you walk the way you look */ if (side || fwd) M.bob += dt * 9;
-    let ax = (K.ArrowRight ? 1 : 0) - (K.ArrowLeft ? 1 : 0), ay = (K.ArrowDown ? 1 : 0) - (K.ArrowUp ? 1 : 0), v = 380; const p = this.co && !this.net ? this.padI == null ? null : Pad.nth(this.padI) : Pad.get(); if (p && p.mapping === 'standard') { const rx = p.axes[2] || 0, ry = p.axes[3] || 0, m = Math.hypot(rx, ry); if (m > 0.16) { const q = (m - 0.16) / 0.84, c = q * q * 0.7 + q * 0.3; ax = rx / m * c; ay = ry / m * c; v = 620; this.padAim = this.t; } }
+    let ax = (K.ArrowRight ? 1 : 0) - (K.ArrowLeft ? 1 : 0), ay = (K.ArrowDown ? 1 : 0) - (K.ArrowUp ? 1 : 0), v = 380; const p = this.co && !this.net ? this.padI == null ? null : Pad.nth(this.padI) : Pad.get(); if (p && p.mapping === 'standard' && !Pad.isWheel(p)) { const rx = p.axes[2] || 0, ry = p.axes[3] || 0, m = Math.hypot(rx, ry); if (m > 0.16) { const q = (m - 0.16) / 0.84, c = q * q * 0.7 + q * 0.3; ax = rx / m * c; ay = ry / m * c; v = 620; this.padAim = this.t; } }
     if (ax || ay) this.edge = 0; else if (this.edge) { ax = this.edge; v = 700; } /* the mouse is not captured and sits at the side of the screen: keep turning */
     /* holding a turn speeds it up, so spinning around does not take forever; near an alien it slows down for aiming */
     this.spinT = Math.abs(ax) > 0.9 ? (this.spinT || 0) + dt : 0;
@@ -17189,11 +17189,19 @@ const Pad = (() => {
   const order = [];
   function pads() { const L = all(); for (const g of L) if (!order.includes(g.index) && g.buttons.some(x => x.pressed || x.value > 0.5)) order.push(g.index); for (let i = order.length - 1; i >= 0; i--) if (!L.some(g => g.index === order[i])) order.splice(i, 1); const A = order.map(i => L.find(g => g.index === i)); return A.concat(L.filter(g => !order.includes(g.index))); }
   const get = () => pads()[0] || null;
-  function read(g) {
-    const b = g.buttons.map(x => x.pressed || x.value > 0.5), ax = g.axes, std = g.mapping === 'standard'; let l = false, r = false, u = false, d = false;
-    if (std || b.length > 15) { u = b[12]; d = b[13]; l = b[14]; r = b[15]; }
-    if (!std && ax.length > 9 && ax[9] <= 1.01) { const a = Math.round((ax[9] + 1) * 3.5); u = u || [7, 0, 1].includes(a); r = r || [1, 2, 3].includes(a); d = d || [3, 4, 5].includes(a); l = l || [5, 6, 7].includes(a); } // some controllers report the D-pad as one dial
-    if (ax[0] < -0.5) l = true; if (ax[0] > 0.5) r = true; if (ax[1] < -0.5) u = true; if (ax[1] > 0.5) d = true; return { b, l: !!l, r: !!r, u: !!u, d: !!d, rx: std ? ax[2] || 0 : 0, ry: std ? ax[3] || 0 : 0 };
+  /* 3.5.1 (user: a Logitech G29 made the menus scroll down all the time). A pedal nobody touches rests at the END of its axis, so an axis alone is never trusted:
+     menus only listen to the D-pad. In games a normal controller's stick works as before; a steering wheel only steers left and right. */
+  const WHEEL = /wheel|racing|driving force|\bG(25|27|29|920|923)\b|c24f|c262|c266|c267|c294|c29b|thrustmaster|fanatec|\bT(80|128|150|248|300|500|818)\b|moza|simucube/i, isWheel = g => WHEEL.test(g.id || '');
+  const seen = {}; // per device: how far each axis was from the middle when it was first seen
+  function rests(g) { const k = g.index + g.id; const R = seen[k] || (seen[k] = []); g.axes.forEach((a, i) => { if (R[i] == null) R[i] = Math.abs(a) > 0.45; }); return R; }
+  // some controllers report the D-pad as one dial on axis 9: eight exact steps from -1 to 1, and past 1 (or a plain 0 before the first press) when nobody touches it
+  const dialOK = {}; function dial(g) { const v = g.axes[9], k = g.index + g.id; if (v == null) return null; if (v === 0 || v > 1.01) { dialOK[k] = 1; return null; } if (!dialOK[k]) return null; const q = (v + 1) * 3.5, a = Math.round(q); return a >= 0 && a <= 7 && Math.abs(q - a) < 0.12 ? a : null; }
+  function read(g, inMenu) {
+    const b = g.buttons.map(x => x.pressed || x.value > 0.5), ax = g.axes, std = g.mapping === 'standard', wheel = isWheel(g); let l = false, r = false, u = false, d = false;
+    if (std || b.length > 15 && !wheel) { u = b[12]; d = b[13]; l = b[14]; r = b[15]; } // on a wheel these can be shifter gears
+    if (!std) { const a = dial(g); if (a != null) { u = u || [7, 0, 1].includes(a); r = r || [1, 2, 3].includes(a); d = d || [3, 4, 5].includes(a); l = l || [5, 6, 7].includes(a); } }
+    const R = rests(g); if (!inMenu) { if (std || !R[0]) { if (ax[0] < -0.5) l = true; if (ax[0] > 0.5) r = true; } if (!wheel && (std || !R[1])) { if (ax[1] < -0.5) u = true; if (ax[1] > 0.5) d = true; } }
+    const rs = std && !wheel; return { b, l: !!l, r: !!r, u: !!u, d: !!d, rx: rs ? ax[2] || 0 : 0, ry: rs ? ax[3] || 0 : 0 };
   }
   // ---------- which keys each button sends ----------
   // Buttons: 0 ✕ · 1 ○ · 2 □ · 3 △ · 4 L1 · 5 R1 · 6 L2 · 7 R2
@@ -17238,7 +17246,7 @@ const Pad = (() => {
     const s = S[i]; s.i = i;
     if (s.game !== game) { letGo(s); s.game = game; }
     if (!g) { letGo(s); s.was = {}; s.wasB = []; return; }
-    const p = read(g), edge = k => p[k] && !s.was[k], hit = [], up = []; p.b.forEach((x, n) => { if (x && !s.wasB[n]) hit.push(n); if (!x && s.wasB[n]) up.push(n); }); const menu = UI.visible() || PadNav.modal();
+    const menu = UI.visible() || PadNav.modal(), p = read(g, menu || !game), edge = k => p[k] && !s.was[k], hit = [], up = []; p.b.forEach((x, n) => { if (x && !s.wasB[n]) hit.push(n); if (!x && s.wasB[n]) up.push(n); });
     if (i === 1 && hit.length && !joined && !(game && game.multi)) { joined = true; UI.toast('PLAYER 2 JOINED! 2-player games are on'); Sound.sfx('fanfare'); if (UI.screenName && UI.screenName() === 'games' && UI.actions['go-games']) UI.actions['go-games'](); } /* 1.9.39: a 2nd controller joins by pressing any button */
     if (i === 0 && cap) { if (hit.length) { const f = cap; cap = null; f(hit[0]); } }
     else if (hit.includes(9)) { letGo(s); if (menu) { if (i === 0) PadNav.menu(p, s.was, hit); } else if (game && game.padStart && game.padStart(i)) { /* handled */ } else send('Escape', true); }
@@ -17270,7 +17278,7 @@ const Pad = (() => {
   const GLYPH = { 0: '✕', 1: '○', 2: '□', 3: '△', 4: 'L1', 5: 'R1', 6: 'L2', 7: 'R2' };
   const NAMES = ['✕ / A', '○ / B', '□ / X', '△ / Y', 'L1', 'R1', 'L2', 'R2', 'Share', 'Options', 'L3', 'R3'];
   let joined = false;
-  return { keysFor, get p2() { return joined; }, join() { joined = true; }, frame, reset, get, nth: i => pads()[i] || null, all, save, GLYPH, set: (k, i) => { const old = Object.keys(map).find(q => map[q] === i); if (old && old !== k) map[old] = map[k]; map[k] = i; save(); }, name: k => NAMES[map[k]] || `button ${map[k]}`, capture: f => { cap = f; }, cancel: () => { cap = null; }, get waiting() { return !!cap; } };
+  return { read, isWheel, keysFor, get p2() { return joined; }, join() { joined = true; }, frame, reset, get, nth: i => pads()[i] || null, all, save, GLYPH, set: (k, i) => { const old = Object.keys(map).find(q => map[q] === i); if (old && old !== k) map[old] = map[k]; map[k] = i; save(); }, name: k => NAMES[map[k]] || `button ${map[k]}`, capture: f => { cap = f; }, cancel: () => { cap = null; }, get waiting() { return !!cap; } };
 })();
 
 ;
@@ -20752,7 +20760,8 @@ const Stats = (() => {
   const today = () => { try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date()); } catch (e) { return new Date().toISOString().slice(0, 10); } };
   const touch = () => { lastInput = Date.now() / 1000; };
   if (typeof window !== 'undefined') { ['keydown', 'pointerdown', 'pointermove', 'touchstart', 'wheel'].forEach(ev => window.addEventListener(ev, touch, { passive: true, capture: true })); document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); }); window.addEventListener('pagehide', () => flush()); }
-  function padActive() { try { const P = navigator.getGamepads ? [...navigator.getGamepads()] : []; return P.some(g => g && g.connected && (g.buttons.some(b => b.pressed) || g.axes.some(a => Math.abs(a) > 0.4))); } catch (e) { return false; } }
+  let padWas = ''; /* 3.5.1: only something that CHANGED counts, so a resting pedal or a gear left in is not activity */
+  function padActive() { try { const P = navigator.getGamepads ? [...navigator.getGamepads()] : [], s = P.filter(g => g && g.connected).map(g => g.index + ':' + g.buttons.map(b => b.pressed ? 1 : 0).join('') + ':' + g.axes.map(a => Math.round(a * 4)).join()).join('|'), ch = s !== padWas; padWas = s; return ch && !!s; } catch (e) { return false; } }
   // called every frame by App with the real frame time and the running game's key (null in menus)
   function frame(dt, key) {
     if (typeof document !== 'undefined' && document.hidden) return; if (!(dt > 0)) return;
