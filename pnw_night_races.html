@@ -295,7 +295,7 @@ body.split #street,body.touch #street{top:152px;width:134px;font-size:12px}
 .lock{font:600 12px Arial,sans-serif;color:#8d93c4;padding:4px 0 8px}
 .stats{font:700 12px Arial,sans-serif;color:#2fd3ff;margin:4px 0 8px;line-height:1.5}
 #boost{position:absolute;bottom:236px;right:56px;width:130px;height:130px}
-#wiz .panel{background:#0a0f2a;width:min(600px,96vw);max-height:92vh;max-height:92dvh;overflow-y:auto}#wizPads{width:100%;font:700 14px Arial,sans-serif;padding:8px;background:#161a39;color:#fff;border:2px solid #2a3166}#wizMsg{margin:8px 0;min-height:34px;text-align:left}#wizTab .wr{display:grid;grid-template-columns:minmax(96px,1.1fr) minmax(90px,1.3fr) 60px auto;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid #232a55;text-align:left;font:800 13px Arial,sans-serif}#wizTab .wr i{font:700 12px Arial,sans-serif;color:#9fb0ff}#wizTab .wr u{display:block;height:8px;background:#161a39;overflow:hidden;text-decoration:none}#wizTab .wr u em{display:block;height:100%;width:0;background:#2fd3ff}#wizTab .wr.on{background:#2a1238}#wizTab .wr .pbtn{min-width:62px}#wizTab summary{font:800 13px Arial,sans-serif;padding:8px 0;cursor:pointer}#wiz .foot{box-shadow:0 30px 0 #0a0f2a;z-index:2;display:flex;gap:10px;position:sticky;bottom:-1px;background:#0a0f2a;padding:8px 0}
+#wiz .panel{background:#0a0f2a;width:min(600px,96vw);max-height:92vh;max-height:92dvh;overflow-y:auto}#wizPads{width:100%;font:700 14px Arial,sans-serif;padding:8px;background:#161a39;color:#fff;border:2px solid #2a3166}#wizMsg{margin:8px 0;min-height:34px;text-align:left}#wizTab .wgear{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;text-align:left;padding:12px 0 6px;font:800 13px Arial,sans-serif}#wizTab .wgear b{color:#2fd3ff;letter-spacing:.08em}#wizSee{color:#ffd24a;flex-basis:100%}#wizTab .wr{display:grid;grid-template-columns:minmax(96px,1.1fr) minmax(90px,1.3fr) 60px auto;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid #232a55;text-align:left;font:800 13px Arial,sans-serif}#wizTab .wr i{font:700 12px Arial,sans-serif;color:#9fb0ff}#wizTab .wr u{display:block;height:8px;background:#161a39;overflow:hidden;text-decoration:none}#wizTab .wr u em{display:block;height:100%;width:0;background:#2fd3ff}#wizTab .wr.on{background:#2a1238}#wizTab .wr .pbtn{min-width:62px}#wizTab summary{font:800 13px Arial,sans-serif;padding:8px 0;cursor:pointer}#wiz .foot{box-shadow:0 30px 0 #0a0f2a;z-index:2;display:flex;gap:10px;position:sticky;bottom:-1px;background:#0a0f2a;padding:8px 0}
 #credits{font:600 11px Arial,sans-serif;color:#8d93c4;margin-top:8px;line-height:1.45}
 #credits summary{cursor:pointer;color:#c9cff5}
 #fin .earn td:last-child{color:#7dff9a}
@@ -358,7 +358,7 @@ body.split #street,body.touch #street{top:152px;width:134px;font-size:12px}
 .tpills button:hover{border-color:#2fd3ff}
 #mSub .tpills{gap:4px;margin-bottom:8px}#mSub .tpills button{flex:1;padding:7px 2px;font-size:10px}
 .trkline{fill:none;stroke:#fff;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 3px rgba(0,0,0,.7))}
-#tpick{position:absolute;left:0;right:0;top:66px;bottom:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;padding-bottom:58px;background:linear-gradient(180deg,rgba(6,8,22,.42),rgba(6,8,22,.18) 50%,rgba(6,8,22,.6));overflow:hidden;--w:min(680px,38vw,calc((100vh - 372px)*1.76))}
+#tpick{position:absolute;left:0;right:0;top:66px;bottom:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;padding-bottom:98px;background:linear-gradient(180deg,rgba(6,8,22,.42),rgba(6,8,22,.18) 50%,rgba(6,8,22,.6));overflow:hidden;--w:min(680px,38vw,calc((100vh - 462px)*1.76))}
 #tpick.hidden{display:none}
 #menu.picking #mModes,#menu.picking #mSub,#menu.picking .mTrack{visibility:hidden;pointer-events:none}#menu.picking #mCar,#menu.picking #mGo{z-index:4}
 #tpRow{position:relative;width:100%;height:calc(var(--w)*.5682 + 34px)}
@@ -378,13 +378,15 @@ body.split #street,body.touch #street{top:152px;width:134px;font-size:12px}
 .tcn{position:absolute;left:50%;top:50%;width:calc(var(--w) + 30px);height:calc(var(--w)*.5682 + 30px);transform:translate(-50%,-50%);z-index:3;pointer-events:none}
 .tcn i{position:absolute;width:26px;height:26px;border:3px solid #37e6ff;filter:drop-shadow(0 0 6px rgba(55,230,255,.9))}
 .tcn i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}.tcn i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}.tcn i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}.tcn i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+#tpCat{display:flex;gap:9px;align-items:center}#tpCat button{font:900 italic 14px "Arial Black",Arial,sans-serif;letter-spacing:.5px;padding:9px 20px;color:#c9cff5;background:rgba(16,19,44,.92);border:2px solid #37407c;border-radius:4px;transform:skewX(-10deg);cursor:pointer}#tpCat button.on{background:#0f7fa8;border-color:#2fd3ff;color:#fff;box-shadow:0 0 14px rgba(47,211,255,.5)}#tpCat button:hover{border-color:#2fd3ff}#tpCat i{font:800 11px Arial,sans-serif;color:#9aa4e6}
+@media (max-width:900px),(max-height:520px){#tpCat button{font-size:11px;padding:6px 12px}#tpCat i{display:none}}
 #tpNav{display:flex;align-items:center;gap:18px;font:900 italic 19px "Arial Black",Arial,sans-serif;color:#37d8ff;text-shadow:0 0 12px rgba(47,211,255,.5)}
 #tpNav button{background:none;border:0;color:#fff;font:900 34px Arial,sans-serif;line-height:.8;padding:4px 12px;cursor:pointer}#tpNav button:hover{color:#ff5fa2}
 #tpMode{font:900 italic 13px Arial,sans-serif;color:#fff;background:#ff2f82;border-radius:4px;padding:5px 13px;transform:skewX(-10deg)}
 #tpBtns{display:flex;gap:10px}
 #dgate{z-index:60}#dgate .panel{max-width:520px;text-align:center}#dgate p{font:600 15px/1.5 Arial,sans-serif;color:#d5dafc;margin:8px 0 16px}#dgate ul{display:inline-block;text-align:left;margin:0 0 16px;padding-left:18px;font:600 13px/1.6 Arial,sans-serif;color:#aeb5e6}
 #dgate .big{display:block;width:100%;margin:0 0 9px;white-space:normal}#dgate .sm{background:none;border:0;color:#9aa2d8;font:700 13px Arial,sans-serif;text-decoration:underline;padding:8px;cursor:pointer}#dgate .sm.padf{color:#fff}
-@media (max-width:900px),(max-height:520px){#tpick{top:50px;gap:7px;padding-bottom:50px;--w:min(60vw,calc((100vh - 235px)*1.76))}#tpNav{font-size:13px}#tpNav button{font-size:26px}.tpills button{padding:6px 11px;font-size:11px}#tpMode{display:none}#tpBtns .mBtn{padding:6px 10px}}
+@media (max-width:900px),(max-height:520px){#tpick{top:50px;gap:7px;padding-bottom:50px;--w:min(60vw,calc((100vh - 268px)*1.76))}#tpNav{font-size:13px}#tpNav button{font-size:26px}.tpills button{padding:6px 11px;font-size:11px}#tpMode{display:none}#tpBtns .mBtn{padding:6px 10px}}
 #tpRow{touch-action:none}
 @media (orientation:portrait){body.phone #tpick{top:92px;padding-bottom:140px;--w:min(80vw,440px)}body.phone #tpNav span{font-size:12px}body.phone .tc h4{font-size:18px}body.phone .tc .bd span,body.phone .tc .pb,body.phone .tc .sb,body.phone .tc .sl{font-size:11px}body.phone .tc .sl{bottom:auto;top:6%}body.phone .mTrack{display:none}}
 body.phone #trkCard{aspect-ratio:16/6}
@@ -455,7 +457,7 @@ body.phone #trkCard{aspect-ratio:16/6}
     <div class="row sub-split" id="rowPlayers"><div class="seg hidden" id="optPlayers"><button data-v="1">1</button><button data-v="2">2</button></div><div class="pd" id="p2info"></div><div class="pd">P1 top: WASD, Space drift, Left Shift nitro, E/Q shift. P2 bottom: arrows, / drift, Right Shift nitro, . and , shift. A controller each works too.</div></div>
   </div>
   <div id="careerMap" class="hidden"></div>
-  <div id="tpick" class="hidden"><div id="tpRow"><div class="tcn"><i></i><i></i><i></i><i></i></div></div><div id="tpNav"><button id="tpL" aria-label="Track before">&#10094;</button><span>[L1 / D-PAD / STEER WHEEL]</span><button id="tpR" aria-label="Next track">&#10095;</button></div><div class="tpills" id="tpTod"></div><div id="tpMode"></div><div id="tpBtns"><button class="mBtn cyan" id="tpOK">[A / ENTER] CONFIRM TRACK</button><button class="mBtn" id="tpBack">BACK</button></div></div>
+  <div id="tpick" class="hidden"><div id="tpCat"><button data-c="0">ROADS &amp; TRACKS</button><button data-c="1">HIGH SPEED RUNS</button><i>[Y / TAB]</i></div><div id="tpRow"><div class="tcn"><i></i><i></i><i></i><i></i></div></div><div id="tpNav"><button id="tpL" aria-label="Track before">&#10094;</button><span>[L1 / D-PAD / STEER WHEEL]</span><button id="tpR" aria-label="Next track">&#10095;</button></div><div class="tpills" id="tpTod"></div><div id="tpMode"></div><div id="tpBtns"><button class="mBtn cyan" id="tpOK">[A / ENTER] CONFIRM TRACK</button><button class="mBtn" id="tpBack">BACK</button></div></div>
   <div id="mCar">
     <div class="cName"><small>SELECTED CAR</small><b id="carName"></b><em id="carSub"></em></div>
     <div class="stats2"><span>POWER</span><div class="bar"><i id="stPow"></i></div><span>GRIP</span><div class="bar"><i id="stGrip"></i></div><span>TOP SPEED</span><div class="bar"><i id="stTop"></i></div></div>
@@ -675,15 +677,19 @@ Dad: Eat something. You've got a job now. You can't be fainting on people.
 # SQUISHII MOTORS, 3:55 PM
 The whole place smells like hot brakes and coffee. There's a grey Chorpse out front that costs more than my street.
 %squishii_in_day
-Akiko(clipboard): You're $NAME:Rookie, right? I'm Akiko. I'm training you. If you break something, I get yelled at, so break something small.
+Rosie(clipboard): You're $NAME:Rookie, right? I'm Rosie. I'm training you. If you break something, I get yelled at, so break something small.
 Me: I won't break anything.
-Akiko(laugh): That's what Sherman said, and Sherman OWNS the place!
-Akiko(explaining): Three owners. Jake Silver, you'll hear him before you see him. Sherman does the paperwork. And the one who's staring at you is Steve.
-Steve: You're late.
-Me: I'm five minutes early.
-Steve: Ten minutes early is on time. Get a broom.
-He walks off. Then he comes back with the broom, and a sandwich, and he sets them both down next to me like he's mad at them.
-Akiko(laugh): You got a sandwich on day ONE? I worked here for a month before I got a sandwich.
+Rosie(laugh): That's what Sherman said, and Sherman OWNS the place!
+Rosie(explaining): Three owners. Jake Silver, you'll hear him before you see him. Sherman does the paperwork. And the one who's staring at you is Steve.
+Steve: Is that your hatchback? The blue one?
+Me: Yeah. Am I late?
+Steve: You're early. You're also parked in front of bay two. I've got a guy standing here waiting for that car.
+Me: Sorry. I'll move it.
+Steve: Put it over by the window. Then get a broom.
+I move it. When I come back, he's already got the broom, and a sandwich, and he sets them both down next to me.
+Steve: You didn't bring a lunch. Nobody brings a lunch on the first day.
+He goes back to work before I can say thank you.
+Rosie(laugh): You got a sandwich on day ONE? I worked here for a month before I got a sandwich.
 Gabe's under a lift, singing. Doc's under the next one, wishing he wasn't. Binh and Aiden are up at the service desk.
 Binh: Welcome! Do you want a water? They're the good ones. They've got the sport cap.
 The guy with the Chorpse comes over to shake my hand. Mine's already got grease on it. He shakes it anyway, and he doesn't even look for a towel.
@@ -691,32 +697,32 @@ Roman: First day? I'm Roman. You're with the best people in the state. Is that y
 Me: My dad just gave it to me.
 Roman: Those are getting hard to find. Hang on to that one.
 He leaves me a hundred dollar tip, for sweeping.
-Akiko(explaining): That's Roman. He's got a car lot, and he keeps half our lights on. Be nice to him.
+Rosie(explaining): That's Roman. He's got a car lot, and he keeps half our lights on. Be nice to him.
 ...
 %squishii
 # 10:15 PM
 It's been raining for an hour. The whole parking lot's shining, except for one dry rectangle, and it's exactly the size of a Civic.
 I stand there with my key out, pointing it at nothing.
-Akiko(surprised): Where's your CAR?
+Rosie(surprised): Where's your CAR?
 Me: I had it for one day.
-Akiko(annoyed): I called the cops. They said they can have somebody here on Tuesday.
+Rosie(annoyed): I called the cops. They said they can have somebody here on Tuesday.
 Me: It's Monday.
-Akiko(annoyed): NEXT Tuesday.
+Rosie(annoyed): NEXT Tuesday.
 Binh comes out so fast that his wheels throw water.
 Binh: A guy came in at six and asked for a price on tires, and he never looked at a single tire. He was looking out the window at your car. Black EM1, black wheels. His name's Joe.
-Akiko(surprised): He gave you his NAME?
+Rosie(surprised): He gave you his NAME?
 Binh: I can't write up a price without a name. He spelled it for me.
 Binh: And three different customers have told me about a storage place up on Cougar Mountain. Cars go in at night, and nothing comes out. That's four minutes from here.
 [ I'm going up there. | goup ]
 Me: I'm going up there.
-Akiko(annoyed): By yourself? With what, the broom?
+Rosie(annoyed): By yourself? With what, the broom?
 I look at the broom.
-Akiko(annoyed): That wasn't a suggestion. Get in the truck.
+Rosie(annoyed): That wasn't a suggestion. Get in the truck.
 [ We should wait for the cops. | waitcops ]
 Me: We should wait for the cops.
-Akiko(annoyed): By Tuesday, somebody's going to be wearing your doors. Get in the truck.
+Rosie(annoyed): By Tuesday, somebody's going to be wearing your doors. Get in the truck.
 [ end ]
-Akiko(worried): I'll drop you at the gate. If it's not there, you walk right back out. If it IS there, you drive it straight to the shop, and you don't stop for anything. Not even signs. Okay, big signs.
+Rosie(worried): I'll drop you at the gate. If it's not there, you walk right back out. If it IS there, you drive it straight to the shop, and you don't stop for anything. Not even signs. Okay, big signs.
 %toto me
 # COUGAR MOUNTAIN, 11:40 PM
 It smells like cut metal in here. There are doors leaning on the wall, a whole row of them, and every one's a different color.
@@ -730,7 +736,7 @@ Joe: You'll never make it down that hill, man! It's all corners! We've got three
 @1.1.post stage=me
 %squishii me
 I come off that hill with the brakes smoking, and I don't breathe until I can see the front door of the shop.
-Akiko(surprised): You GOT it! You actually GOT it!
+Rosie(surprised): You GOT it! You actually GOT it!
 Me: They were right behind me. A black one, a red one, and a teal hatchback.
 Jake Silver: I leave for ONE dinner! One! I didn't even get to the breadsticks!
 Sherman: Is anybody hurt? No? Is the car hurt? Okay. I've got a form for this. I've actually got a form for this.
@@ -740,28 +746,28 @@ Me: Sorry.
 Steve: It's hot, but it isn't hurt. You drove it right. Don't tell anybody I said that.
 Binh calls the cops again and gives them the address of the chop shop. They go up and look. At two in the morning, they call him back.
 Binh: They said the building's empty. They said it's really clean. Somebody mopped.
-Akiko(worried): They moved a whole CHOP SHOP in two hours, and they MOPPED?
+Rosie(worried): They moved a whole CHOP SHOP in two hours, and they MOPPED?
 Steve: Huh. I can't get this one to put the broom away.
 @1.2.pre stage=me
 %squishii_in_day me
 # LESSON ONE
-Akiko(explaining): You lost three cars last night because you were scared. Scared's free. You get it one time. After that, you've got to be good.
+Rosie(explaining): You lost three cars last night because you were scared. Scared's free. You get it one time. After that, you've got to be good.
 Me: I'm here to change oil.
-Akiko(clipboard): And you will. But somebody wrote THURSDAY on your windshield, and it's Tuesday. You think they threw out the calendar?
+Rosie(clipboard): And you will. But somebody wrote THURSDAY on your windshield, and it's Tuesday. You think they threw out the calendar?
 She hands me a bag. There's an old radio in it, with a sticker of a frog on the front.
-Akiko(normal): You've got a hole in your dash, and it's bugging me. It was mine. It gets two stations, and one of them's mostly weather.
+Rosie(normal): You've got a hole in your dash, and it's bugging me. It was mine. It gets two stations, and one of them's mostly weather.
 Me: What's with the frog?
-Akiko(annoyed): The frog has never lost a race. Don't be the one who ruins it for him.
-Akiko(explaining): Lakemont, bottom to top. Brake BEFORE the corner. Look where you want to go, not at the thing you're scared of. I'm holding a stopwatch, so no pressure.
-Akiko(laugh): That was a joke. It's all the pressure.
+Rosie(annoyed): The frog has never lost a race. Don't be the one who ruins it for him.
+Rosie(explaining): Lakemont, bottom to top. Brake BEFORE the corner. Look where you want to go, not at the thing you're scared of. I'm holding a stopwatch, so no pressure.
+Rosie(laugh): That was a joke. It's all the pressure.
 @1.2.post stage=me
 The engine's ticking. My hands smell like steering wheel. She's looking at the stopwatch, and she isn't saying anything.
-Akiko(surprised): Huh.
+Rosie(surprised): Huh.
 Me: Is that a good huh?
 She shakes it, like it might be broken. She looks at it again.
-Akiko(normal): That's two seconds faster than Pat. We're not telling Pat.
+Rosie(normal): That's two seconds faster than Pat. We're not telling Pat.
 Me: We're not?
-Akiko(laugh): No, we're telling EVERYBODY. I just want to do it when he's eating.
+Rosie(laugh): No, we're telling EVERYBODY. I just want to do it when he's eating.
 @1.3.pre stage=me,Sherman,Pat,Dima
 %squishii me,Sherman
 =pay:240
@@ -787,9 +793,9 @@ Dima: What does your shirt say?
 I look down. It says SQUISHII, and under that it's got my name. Somebody sewed that on before I even started.
 @1.4.pre stage=me,Joe
 %squishii me
-Akiko(annoyed): Don't look. Black EM1, across the street. He's been there for an hour. He's on his second bag of chips.
+Rosie(annoyed): Don't look. Black EM1, across the street. He's been there for an hour. He's on his second bag of chips.
 I look.
-Akiko(annoyed): What did I JUST say?
+Rosie(annoyed): What did I JUST say?
 I walk over there. He rolls the window down about two inches, and a whole lot of sour cream and onion comes out.
 Joe: That's my car you've got.
 Me: You stole it from ME.
@@ -809,7 +815,7 @@ Joe: You were going to be my thumb.
 Me: Who picks them?
 Joe: Ask the guy with the teal hatch. Chris, from the Sleepers. He knows where all the good ones sleep.
 Joe: And there's a list, okay? It's long. You don't get off it just because you're fast. ...You're not going to tell anybody I said that, right?
-Akiko's standing right behind me. She waves at him.
+Rosie's standing right behind me. She waves at him.
 Joe: AW, MAN.
 @2.1.pre stage=me,Chris,Braniff
 # CHAPTER 2: SLEEPERS IN SEATTLE
@@ -845,13 +851,13 @@ Me: I'm sorry.
 Braniff: Are you kidding? I took that last corner at FIFTY! That's ten eggs that have seen some stuff! Tell people. Tell them TEN.
 @2.2.pre stage=me,Janice,Kevin
 %squishii_in_day me
-Akiko(clipboard): So his whole crew's nice, and he's the only jerk?
+Rosie(clipboard): So his whole crew's nice, and he's the only jerk?
 Me: One of them fixed my tail light. Janice told me to come back tonight, so she can beat me.
-Akiko(jealous): Janice.
+Rosie(jealous): Janice.
 Me: White hatchback.
-Akiko(jealous): I know who Janice is. I know about the hair. Everybody knows about the hair.
+Rosie(jealous): I know who Janice is. I know about the hair. Everybody knows about the hair.
 Me: Her boyfriend's racing, too.
-Akiko(laugh): Oh, KEVIN! I love Kevin! Poor Kevin. Well, go! Have fun! The floor's not going to mop itself!
+Rosie(laugh): Oh, KEVIN! I love Kevin! Poor Kevin. Well, go! Have fun! The floor's not going to mop itself!
 %road
 Kevin: No offense, but you're not who I'm racing tonight. She's won eleven in a row.
 Janice: Fourteen.
@@ -891,19 +897,19 @@ He's smiling when he says it. But he looks at my tail light, the new one, and th
 @2.4.pre stage=me
 # ALKI BEACH
 It's just me, and the sand blowing across the road, and the ferry out there with all its lights on.
->Akiko: ok so chris is at alki at 11:12. hes chasing you on cougar mountain at 11:42
->Akiko: can you even get there in 30 minutes
+>Rosie: ok so chris is at alki at 11:12. hes chasing you on cougar mountain at 11:42
+>Rosie: can you even get there in 30 minutes
 >Me: only if you get off the beach in under 1:50
->Akiko: pat says nobody can do it in that car
->Akiko: i told him to put twenty dollars on it
+>Rosie: pat says nobody can do it in that car
+>Rosie: i told him to put twenty dollars on it
 >Me: how much did you put
->Akiko: drive the car $NAME:rookie
+>Rosie: drive the car $NAME:rookie
 @2.4.post stage=me
 I stop at the end of the beach. The brakes are clicking, and the clock says he had time. He had time to stop for gas.
 >Me: he could do it
->Akiko: HA
->Akiko: so hes lying to his whole crew. im writing that down
->Akiko: also pat owes us forty dollars
+>Rosie: HA
+>Rosie: so hes lying to his whole crew. im writing that down
+>Rosie: also pat owes us forty dollars
 @2.4a.pre stage=me,Ming
 Ming: You keep asking everybody where Chris was on Monday.
 Me: I think he helped those guys take my car.
@@ -976,23 +982,23 @@ Ming: Okay. Um. First order. We're parked on every street in this city, and nobo
 Janice: That was really good.
 Ming: Was it? I think I'm going to be sick.
 %squishii_in me
-Akiko's got a whiteboard. She writes SLEEPERS: LOOKOUTS on it, and she steps back, and she looks way too happy.
-Akiko(laugh): That's ONE!
+Rosie's got a whiteboard. She writes SLEEPERS: LOOKOUTS on it, and she steps back, and she looks way too happy.
+Rosie(laugh): That's ONE!
 @3.1.pre stage=me,Megan,JP
 %squishii_in_day me
 =pay:260
 # CHAPTER 3: RAINY DAY RACERS
-Akiko(explaining): Josiah's crew. They only come out when it's pouring, and they drive like nobody told them.
+Rosie(explaining): Josiah's crew. They only come out when it's pouring, and they drive like nobody told them.
 Me: Are they mean?
-Akiko(worried): No. They're NICE. Megan's going to ask how your day was, and then she's going to pass you on the outside, in a puddle.
+Rosie(worried): No. They're NICE. Megan's going to ask how your day was, and then she's going to pass you on the outside, in a puddle.
 Sherman's taping a flyer up next to the time clock. There's a picture of a car on it, and the car's going sideways.
 Sherman: Drift Night, at the speedway! Anybody with a rear-wheel-drive car can sign up. They let ME do it.
-Akiko(explaining): He got an eleven.
+Rosie(explaining): He got an eleven.
 Sherman: And there's a whole ladder after that, all the way up to the pros! Look, $NAME:Rookie, you don't have to. I'm just saying, if you ever buy something that pushes from the back.
 %road
 It's raining so hard that it's bouncing. Five cars with their wipers on low.
 Megan: Hey! You're the one who stole your own car back! How was your day?
-Akiko said that would happen.
+Rosie said that would happen.
 JP: Did you leave a note? I would've left a note.
 Megan: Okay, so there's standing water at the bottom, and it gets kind of scary! If you want to slow down there, we won't say anything!
 JP: We'll say something. We'll just say it really nicely, from in front of you.
@@ -1063,10 +1069,10 @@ His engine catches on the third try. It coughs up about a cup of water, and then
 @3.4.post stage=me,JP
 JP: Okay! Okay. So it's a real car.
 He puts the wet hat on my roof and salutes it.
->Akiko: did you eat
->Akiko: im not worried im doing a survey
+>Rosie: did you eat
+>Rosie: im not worried im doing a survey
 >Me: jp gave me a granola bar
->Akiko: thats not dinner. survey says go home
+>Rosie: thats not dinner. survey says go home
 @3.5.pre stage=me
 # SUNRISE
 The phone wakes me up. It's Megan, and she's whispering. The guy with the stolen parts is half an hour early, and he's there right now.
@@ -1075,8 +1081,8 @@ My windshield's frozen. I scrape a hole in it the size of a sandwich, and I go.
 There's a red FL5 pulling out of the gas station when I come down the hill. New wheels, new wing, and a turbo that whistles like a teakettle. The guy inside looks at my car the way you look at a shopping cart.
 He left a box on the curb with Megan's name on it. There's a receipt taped to the top, from a car lot, and somebody tore the name off.
 >Me: he left a receipt from a car lot. somebody tore the name off
->Akiko: so its a car lot. keep it
->Akiko: also who tears off a name and leaves the RECEIPT
+>Rosie: so its a car lot. keep it
+>Rosie: also who tears off a name and leaves the RECEIPT
 >Me: a busy man
 @3.6.pre stage=me,Megan,Josiah
 Megan: So, I talked to everybody. Whatever you guys are planning, we're in.
@@ -1093,13 +1099,13 @@ Me: The defroster's broken.
 Josiah: When you find that place, I want to be there. I don't care if there's only a door left. I want to carry out my own door.
 Megan: And if it's raining that night, give us the slow stuff to drive home. I'd like to see somebody try and catch us.
 %squishii_in_day me
-Akiko(laugh): She made you a sticker? It's got a little cloud on it!
+Rosie(laugh): She made you a sticker? It's got a little cloud on it!
 She looks at it a little longer.
-Akiko(jealous): It's got a little FACE on it.
+Rosie(jealous): It's got a little FACE on it.
 RAINY DAY: DRIVERS. She presses so hard that the marker squeaks.
 @4.1.pre stage=me,Kenji,John,Randy
 # CHAPTER 4: TEAM MINUS
-Akiko(explaining): Team Minus builds one car at a time. It takes them a year, and it's perfect. Kenji runs it. Don't lean on anything. Don't even lean NEAR anything.
+Rosie(explaining): Team Minus builds one car at a time. It takes them a year, and it's perfect. Kenji runs it. Don't lean on anything. Don't even lean NEAR anything.
 It's really quiet up here. Six cars in a straight line, the same distance apart. I think somebody measured.
 Kenji: You are from Squishii. Your lug nuts are uneven.
 Me: You can see that from there?
@@ -1130,13 +1136,13 @@ My car's worth about five. Four, if you've met the defroster.
 Vance: Think about it while you're behind me. You'll have plenty of time. I'm the one with the ocean on the hood, and you're the one it lands on.
 @4.2.post stage=me
 %squishii_in_day me
-Akiko(surprised): Fifteen THOUSAND?
+Rosie(surprised): Fifteen THOUSAND?
 Me: That's a big piece of what we owe on the house.
 It's out of my mouth before I even hear it.
-Akiko(worried): What do you mean, what you owe on the house?
+Rosie(worried): What do you mean, what you owe on the house?
 So I tell her. The letter, and the cereal box, and January 2nd. She doesn't say "I'm sorry." She goes and gets two sodas, and she sits down on a tire, and she opens both of them.
-Akiko(normal): If you sell it, nobody here's going to say a word. Steve'll make you two sandwiches.
-Akiko(explaining): But nobody pays fifteen for a five thousand dollar car because they LIKE it. I've seen that car. I've SMELLED that car.
+Rosie(normal): If you sell it, nobody here's going to say a word. Steve'll make you two sandwiches.
+Rosie(explaining): But nobody pays fifteen for a five thousand dollar car because they LIKE it. I've seen that car. I've SMELLED that car.
 @4.3.pre stage=me,John,Vance
 Vance: Twenty. Twenty thousand. That's the number.
 Me: Why do you want it so bad?
@@ -1191,18 +1197,18 @@ Me: All of them?
 John: That's kind of the only thing we do.
 Kenji: The bolts will match.
 %squishii_in me
-TEAM MINUS: TOOLS. Akiko's got marker on her nose, and she's very serious, and I don't say anything for as long as I can.
-Akiko(annoyed): WHAT?
+TEAM MINUS: TOOLS. Rosie's got marker on her nose, and she's very serious, and I don't say anything for as long as I can.
+Rosie(annoyed): WHAT?
 Me: Nothing. You've got a little lookout on your face.
-Akiko(surprised): How LONG has that been there?
+Rosie(surprised): How LONG has that been there?
 Me: Two crews.
 @5.1.pre stage=me,Al-Michael,Walt
 %squishii_in me
 =pay:280
 # CHAPTER 5: NAHMEAN
-Akiko(explaining): Nahmean's two brothers. That's the whole crew. They named the biggest race in the state after themselves, and nobody ever stopped them.
+Rosie(explaining): Nahmean's two brothers. That's the whole crew. They named the biggest race in the state after themselves, and nobody ever stopped them.
 Me: Which one's the boss?
-Akiko(laugh): Ask them that. Ask them both at the same time. I'll get popcorn.
+Rosie(laugh): Ask them that. Ask them both at the same time. I'll get popcorn.
 %road
 You can hear them before you can see them. They're at the top of Beacon Hill, yelling about whose turn it was to get gas.
 Al-Michael: Hey, man. You're $NAME:Rookie? We've heard about you. Take it easy tonight, there's gravel at the bottom.
@@ -1295,14 +1301,14 @@ Al-Michael looks at the ground.
 Al-Michael: I didn't know you liked it. You said it was crooked.
 Walt: It IS crooked! It's the only one in the world that's crooked like that! What are you, STUPID?
 %squishii_in me
-NAHMEAN: START LINE. They say who lines up, and they say when to go. Akiko draws a little garage door next to it.
+NAHMEAN: START LINE. They say who lines up, and they say when to go. Rosie draws a little garage door next to it.
 @6.1.pre stage=me,Huy,Bill
 %squishii_in me
 =pay:300
 # CHAPTER 6: MBN
-Akiko(explaining): MBN only races between two and five in the morning. They all work nights. If something moves in this town when it's dark, they've seen it, and they know what it had for dinner.
+Rosie(explaining): MBN only races between two and five in the morning. They all work nights. If something moves in this town when it's dark, they've seen it, and they know what it had for dinner.
 Me: So we're going at two?
-Akiko(laugh): YOU'RE going at two. I'm going to bed. Say hi to Huy. He won't say it back.
+Rosie(laugh): YOU'RE going at two. I'm going to bed. Say hi to Huy. He won't say it back.
 %road
 It's so late that the traffic lights have given up. They're just blinking.
 Bill: Hey! You made it! We've got coffee, we've got donuts, we've got a chair that's only a little bit broken!
@@ -1349,20 +1355,20 @@ Mad Dog: Okay! Okay, so now there's a NEW story! That guy timed us on his phone,
 Mel's at the shop, before we even open. He's holding his keys so tight that his knuckles are white.
 Mel: Somebody tried to take my car last night. Behind the bakery. I've told, like, four people in my life that I park there.
 I know who told them. It was me. I was standing on Beacon Hill, with an envelope in my hand.
-Akiko(worried): How would they know that?
+Rosie(worried): How would they know that?
 [! Tell them what you did. | told ]
 Me: It was me. Roman gave me eight thousand dollars, and he asked me where everybody parks. He said it was for stickers.
 Somewhere in the back, Gabe quits singing.
-Akiko(annoyed): ROMAN?
+Rosie(annoyed): ROMAN?
 Mel: ...Did you know?
 Me: No. I swear. I just wanted to help my dad.
 Mel looks at me for a long time. Then he gets his bag of seeds out, and he holds it open, and he waits until I take one.
 Mel: Okay. So it's Roman. And he doesn't know that we know.
-Akiko(worried): Thank you for telling us. I'm still mad. I'm going to be mad until about Thursday.
+Rosie(worried): Thank you for telling us. I'm still mad. I'm going to be mad until about Thursday.
 [! Keep your mouth shut. | hid ]
 Me: That's so weird. I don't know.
-Akiko's looking at me. She looks for one second longer than she needs to.
-Akiko(worried): Yeah. Weird.
+Rosie's looking at me. She looks for one second longer than she needs to.
+Rosie(worried): Yeah. Weird.
 The frog's looking at me, too.
 [ end ]
 %road
@@ -1418,22 +1424,22 @@ Huy: You know him?
 Me: He shook my hand.
 %squishii_in me
 { told
-Akiko(annoyed): So it IS Roman. The stolen cars go right to his car lot.
+Rosie(annoyed): So it IS Roman. The stolen cars go right to his car lot.
 }
 { !told
-Akiko(surprised): ROMAN? The guy who brings us DONUTS? He's the one stealing the cars?
+Rosie(surprised): ROMAN? The guy who brings us DONUTS? He's the one stealing the cars?
 }
 Jake Silver: I sang at that man's BIRTHDAY! I did the HIGH part!
 Binh: He always took the water. He always said thank you for the water.
 Steve doesn't say anything. He takes Roman's business card off the wall, and he folds it in half, and he folds it in half again, and he puts it in with the used oil.
-Akiko writes it up on the board. MBN: THEY KNOW WHEN THE TRUCK RUNS. Then she gets the red marker, the one we never use, and she writes ROMAN.
+Rosie writes it up on the board. MBN: THEY KNOW WHEN THE TRUCK RUNS. Then she gets the red marker, the one we never use, and she writes ROMAN.
 @7.1.pre stage=me,Tony,Voomer
 %squishii_in me
 =pay:320
 # CHAPTER 7: CASCADE GHOSTS
-Akiko(clipboard): So we know who. We don't know where. The car lot's clean, because Binh went and looked. He bought an air freshener so it wouldn't be weird.
+Rosie(clipboard): So we know who. We don't know where. The car lot's clean, because Binh went and looked. He bought an air freshener so it wouldn't be weird.
 Binh: It's pine.
-Akiko(explaining): So where do the cars go after that? The Ghosts drive every back road there is. If that flatbed went up in the hills, they've seen it.
+Rosie(explaining): So where do the cars go after that? The Ghosts drive every back road there is. If that flatbed went up in the hills, they've seen it.
 %road
 The pavement's black, and the trees are blacker, and there's fog lying across the road like somebody left it there.
 Tony: You're the one from Squishii. I'm Tony. That's Voomer. We'll help you, but you've got to run with us first. It's how we get to know people.
@@ -1481,8 +1487,8 @@ Desmond: So that's the record. It's Concord, in some guy's driveway. I don't thi
 I get there. I kill the lights. My heart's going so hard that I can see it in my eyes.
 Way down at the bottom, there's one set of headlights, and it isn't going to the mountains. It's going back to the city. It goes out onto the floating bridge, and halfway across the lake, it takes an exit.
 >Me: mercer island
->Akiko: WHAT
->Akiko: theres nothing on mercer island but nice houses and dentists
+>Rosie: WHAT
+>Rosie: theres nothing on mercer island but nice houses and dentists
 >Me: desmond owes me a wheel
 @7.5.pre stage=me,Tony,Micah,Johnny
 Tony: If it's on the island, there's one bridge on and one bridge off. So you'd have to get a lot of cars over it in a hurry.
@@ -1506,15 +1512,15 @@ Voomer: Micah drove around the island this morning. There's an office building o
 Me: That's it. That's the shop.
 Nobody cheers. Biggs puts a hand on my shoulder, and it's got a bowl in it.
 %squishii_in me
-CASCADE GHOSTS: THE WAY OUT. Akiko finishes the T, and she just stands there, with the cap in her other hand.
-Akiko(worried): We're really going to do this, aren't we?
+CASCADE GHOSTS: THE WAY OUT. Rosie finishes the T, and she just stands there, with the cap in her other hand.
+Rosie(worried): We're really going to do this, aren't we?
 Steve: Did you think you were decorating?
 @8.1.pre stage=me,BJ,Minh,Marvin
 %squishii_in_day me
 =pay:340
 # CHAPTER 8: APEX R
-Akiko(clipboard): We need trailers. Half of the stolen cars don't have engines anymore, and I've done the math, and you can't push an E46 over a bridge.
-Akiko(explaining): Apex R's got trailers. There are twelve of them, and they go to the track like other people go to church. They bring more food, though.
+Rosie(clipboard): We need trailers. Half of the stolen cars don't have engines anymore, and I've done the math, and you can't push an E46 over a bridge.
+Rosie(explaining): Apex R's got trailers. There are twelve of them, and they go to the track like other people go to church. They bring more food, though.
 %road
 You can smell the grill from the road. It smells like onions and race gas.
 BJ: Hey. You hungry?
@@ -1543,7 +1549,7 @@ Yev: I beat eleven people tonight in a car with a BABY SEAT in it. I just want s
 %squishii_day me
 Every crew that's helping us needs work done before the Cruise, and every one of their cars is in our parking lot. Doc's eating lunch standing up.
 It gets quiet. A grey Chorpse is rolling by, about as fast as you'd walk. Roman's got the window down, and he's looking at every car, one at a time. His lips are moving.
-Akiko(annoyed): He's COUNTING them.
+Rosie(annoyed): He's COUNTING them.
 %road
 Andrei: Don't think about him right now. Think about turn four.
 Dan: Yeah, think about turn four. That's where I'm going to pass you. I've got four wheels pushing, and you've got two that are trying their best.
@@ -1572,14 +1578,14 @@ Dan: It comes and goes.
 %squishii_in me,Roman
 It's a little after six, and we're closed. I turn around, and Roman's standing in the middle of the shop. I never heard the door.
 Roman: I heard you followed a truck.
-Akiko(annoyed): We're closed.
+Rosie(annoyed): We're closed.
 Roman: You know what I like about this place? One phone call from me, and nobody brings you a car again. Not one. I'd hate that.
 He picks up a wrench off the bench. He looks at it, and he puts it back in the wrong spot.
 Roman: So skip the Cruise. Stay home. Watch the ball drop. And everybody here still has a job in January.
 Steve comes out from behind the lift. He walks right past Roman, and he moves the wrench back to where it goes.
 Steve: Oil change is forty-five dollars. You never tipped ME.
 Roman smiles at him. He closes the door so gently that it doesn't even click.
-Akiko(worried): ...Is anybody else's heart going really fast?
+Rosie(worried): ...Is anybody else's heart going really fast?
 %road
 My hands are still shaking when I get there. Minh's leaning in my window, with a hot dog.
 Minh: You're MAD! That's great! I love it when they're mad! Mad people brake late, and then they run wide, and then I go right under them, and I WAVE! Here, eat this. You're going to need something to cry on!
@@ -1616,7 +1622,7 @@ Yev takes the baby seat's giraffe out of his pocket, and he squeezes it, and he 
 BJ: We'll load anything that doesn't roll.
 %squishii_in me
 APEX R: TRAILERS. She has to write it up the side, because there's no room left.
-Akiko(laugh): I'm going to need a second whiteboard! I've always WANTED a second whiteboard!
+Rosie(laugh): I'm going to need a second whiteboard! I've always WANTED a second whiteboard!
 @9.1.pre stage=me,Tom,Ken
 =pay:360
 # CHAPTER 9: QUIKSPEED
@@ -1642,7 +1648,7 @@ Me: Thanks.
 Ken: It's the last thing I'm going to like tonight. Statistically, you lose this by six car lengths. I rounded down. I didn't want to hurt your feelings before you signed the form.
 He sets his stopwatch on the dash and lines it up with the edge. Then he looks at the road like it owes him a receipt.
 @9.2.post stage=me,Ken
-Ken's looking at his stopwatch the way Akiko looked at hers.
+Ken's looking at his stopwatch the way Rosie looked at hers.
 Ken: I'm going to have to throw out the whole tab.
 Ken: I've been thinking about your garage. There's a gate, right? Somebody has to push a button. If I were you, I'd want to know who that somebody is.
 { chrisin
@@ -1715,7 +1721,7 @@ Me: That's fine. That's where I started.
 Ken: ...Can I have the pen back?
 %squishii_in me
 QUIKSPEED: THE LIST. That's all of them. Eight crews and one whiteboard.
-Akiko(normal): You know, $NAME:Rookie, a couple of months ago, you were scared of the broom.
+Rosie(normal): You know, $NAME:Rookie, a couple of months ago, you were scared of the broom.
 Me: I'm still scared of the broom.
 Steve, from the back: Good.
 @10.1.pre stage=me,Dex,Marcus
@@ -1723,7 +1729,7 @@ Steve, from the back: Good.
 =pay:400
 # CHAPTER 10: REDLINE MAFIA
 # DECEMBER 27TH
-Akiko(clipboard): Okay, everybody listen! We need three things. How long that garage is empty. How long the drive out takes. And we've got to know that they're ALL going to be on that freeway.
+Rosie(clipboard): Okay, everybody listen! We need three things. How long that garage is empty. How long the drive out takes. And we've got to know that they're ALL going to be on that freeway.
 Jake Silver: So we make them mad.
 Sherman: So we make them mad SAFELY.
 Me: I'll go race them on their own street.
@@ -1767,22 +1773,22 @@ Me: You did. You've got really good manners.
 Roman: New Year's Eve. All of us. You're going to finish thirty-third, and then I'm going to buy that shop, and I'm going to put a car wash on it. And I'll hire you, because I'm a nice guy. You can hold the sponge.
 He drives off. My hands won't quit shaking. I put them in my pockets, so it looks like I'm cold.
 >Me: theyre all racing. every one of them
->Akiko: YES
->Akiko: wait are you ok
+>Rosie: YES
+>Rosie: wait are you ok
 >Me: yeah
->Akiko: you put your hands in your pockets didnt you
+>Rosie: you put your hands in your pockets didnt you
 @10.4.pre stage=me
 %squishii_in me
 # DECEMBER 28TH
-Akiko(explaining): Bottom of the ramp to the bridge. Three minutes. That's how far away the nearest red car's going to be. If you can't make it in three, then nobody can, and we call the whole thing off.
+Rosie(explaining): Bottom of the ramp to the bridge. Three minutes. That's how far away the nearest red car's going to be. If you can't make it in three, then nobody can, and we call the whole thing off.
 Me: And if I can?
 She's already got a page from a catalog folded up in her pocket. She smooths it out on the bench.
-Akiko(normal): It's got WHEELS, $NAME:Rookie. It flips over. There's a whole other side.
+Rosie(normal): It's got WHEELS, $NAME:Rookie. It flips over. There's a whole other side.
 Pat: I give it three-ten. I've got twenty dollars.
-Akiko(annoyed): Pat, you still owe us forty.
+Rosie(annoyed): Pat, you still owe us forty.
 @10.4.post stage=me
 I call her from the other side of the bridge. I can't really talk yet. I just hold the phone up to the engine, so she can hear it breathing.
-Akiko(laugh): I'm BUYING it! I'm buying the whiteboard! PAT! Get your WALLET!
+Rosie(laugh): I'm BUYING it! I'm buying the whiteboard! PAT! Get your WALLET!
 @10.5.pre stage=me,Nico
 %home me
 # DECEMBER 30TH
@@ -1808,7 +1814,7 @@ He sits there with his engine running. Then he turns his lights on, and he goes 
 %squishii me
 # NEW YEAR'S EVE
 There are more cars in our lot than there are parking spots, and everybody's breath is showing. Josiah's got a door handle in his pocket, for luck. Walt brought eggs. They're the brown ones.
-Akiko(clipboard): When the last red car goes over the bridge, we go down the ramp! Josiah, Randy, Walt, Yev, Kwan, you find yours first! Gabe and Doc, you're with me! Aiden's got the trailers! Binh's got the gate!
+Rosie(clipboard): When the last red car goes over the bridge, we go down the ramp! Josiah, Randy, Walt, Yev, Kwan, you find yours first! Gabe and Doc, you're with me! Aiden's got the trailers! Binh's got the gate!
 Binh: I've got a pizza!
 { chrisin
 Chris is standing at the back with his hands in his pockets. There's about six feet of nobody all the way around him.
@@ -1818,18 +1824,18 @@ Josiah: You still owe me forty-one lunches.
 }
 { !chrisin
 Sherman: What if the guy in the booth doesn't open the gate?
-Akiko(worried): Then we've got bolt cutters, and we've got Doc.
+Rosie(worried): Then we've got bolt cutters, and we've got Doc.
 Everybody looks at Doc. Doc's eating a burrito.
 Doc: It'll be fine.
 }
 { hid
 I should tell her. I've got a whole freeway to go before midnight, and I should tell her right now.
-Akiko(normal): What?
+Rosie(normal): What?
 Me: Nothing. Be careful.
 }
-Akiko(annoyed): Hold still. No, the other way.
+Rosie(annoyed): Hold still. No, the other way.
 She sticks something on my dash, right next to the frog. It's another frog. This one's got a tiny helmet on.
-Akiko(normal): He needed a crew chief. Now go keep them busy.
+Rosie(normal): He needed a crew chief. Now go keep them busy.
 %road
 # THE NAHMEAN CRUISE
 Thirty-three cars on the on-ramp, and you can feel all of them in the pavement. The whole freeway's wet, and it's got the city upside down in it.
@@ -1863,8 +1869,8 @@ Then I hear it. It's coming down the street, and it sounds like a dryer full of 
 Walt: I FOUND MY SHIFTER!
 Behind him there's a yellow SW20 with one red fender. There's a white AP2.
 There's an E46 on a boat trailer, with Kwan sitting in it, steering. There's a black hatch, with Yev in it, and he's waving at everybody. And then there are trailers, and more trailers, and about thirty cars that I've never seen before in my life.
-Akiko's in the front one. She's standing up through the sunroof.
-Akiko(laugh): HAPPY NEW YEAR!
+Rosie's in the front one. She's standing up through the sunroof.
+Rosie(laugh): HAPPY NEW YEAR!
 Me: How'd you get the gate open?
 Binh: I asked Joe what he likes on his pizza. We talked for an hour. He's got a lot going on.
 Joe: Chris said we could just go. I didn't know we could just GO.
@@ -1878,7 +1884,7 @@ They don't have wheels. They don't have hoods. One of them's just a floor.
 Roman: You can't DO this!
 Steve: Oil change is forty-five dollars.
 The cops come at two. It isn't even Tuesday. Sherman's got a folder for them, with tabs. He's been waiting his whole life for this.
-Akiko(normal): Hey. Hero. Look at your phone.
+Rosie(normal): Hey. Hero. Look at your phone.
 It's from the Nahmean brothers. It's eighty-eight thousand dollars. I read it four times, and it's the same every time.
 =house
 %home me
@@ -1899,8 +1905,8 @@ Me: Hey. HEY!
 He doesn't even go fast. He uses his turn signal. The grey Chorpse goes around the corner, and all six of his guys are still standing there, watching the corner.
 Dex: ...Is he coming back?
 Then I hear the trailers.
-Akiko(worried): The gate took too long. It took twenty minutes to cut it. Somebody must have called him.
-Akiko(normal): But we got them. We got the SW20, and the AP2, and the E46, and Yev's. And about twenty more.
+Rosie(worried): The gate took too long. It took twenty minutes to cut it. Somebody must have called him.
+Rosie(normal): But we got them. We got the SW20, and the AP2, and the E46, and Yev's. And about twenty more.
 Me: What about Walt's?
 Everybody gets really interested in the ground. Walt climbs down out of the truck. He's holding a shifter. That's all he's holding.
 Walt: They already cut it up.
@@ -1922,7 +1928,7 @@ Kenji: With this many, I think, a weekend.
 It took all of us four days. Sherman made a schedule. Ken fixed Sherman's schedule. There's a CRX in the middle of the shop, and every single piece of it's a different color.
 Walt gets in. He screws the shifter on, and it's still crooked. He puts it in first.
 Walt: ...It's PERFECT. Al, look how UGLY it is!
-Akiko(annoyed): I'm not crying, it's the PAINT!
+Rosie(annoyed): I'm not crying, it's the PAINT!
 There's a postcard in the mail that morning. It's got a palm tree on it, and there's no name. It just says SEE YOU NEXT YEAR, in really nice handwriting. I've seen that handwriting. It was on my windshield.
 Steve reads it. He pins it up on the wall, right where the business card used to be.
 Steve: Good.
@@ -1934,17 +1940,17 @@ Roman gets out. He's smiling. He isn't even pretending to be mad.
 Roman: Congratulations! Eight thousand, well spent.
 Me: What did you do?
 Roman: Me? Nothing. You told me who everybody was and where they park, so I kept an eye on them. I knew you were coming before you did. I moved the cars out yesterday.
->Akiko: its empty
->Akiko: theres nothing here. they swept the floor
->Akiko: theres a sign on the wall. it says thank you $NAME:ROOKIE
+>Rosie: its empty
+>Rosie: theres nothing here. they swept the floor
+>Rosie: theres a sign on the wall. it says thank you $NAME:ROOKIE
 I read it again. It doesn't turn into something else.
 Roman: Keep the pot. You earned it. And if you ever want a job, I'm always looking for somebody who's good with people.
 %squishii_in me
 # SQUISHII MOTORS, 3 AM
 Everybody's here, and nobody's sitting down. The envelope's on the workbench. It's still got his car lot's name on it. They found it in my locker. The good one.
-Akiko(worried): Tell me it's not what it looks like.
+Rosie(worried): Tell me it's not what it looks like.
 Me: I was going to tell you.
-Akiko(annoyed): WHEN?
+Rosie(annoyed): WHEN?
 Mel: I asked you. I stood right there, and I asked you.
 Walt doesn't yell. I keep waiting for him to yell. He puts his mom's car keys in his pocket, and he goes home.
 Steve's holding the broom. He looks at me, and then he starts sweeping the floor himself.
@@ -1955,13 +1961,13 @@ The house is paid for. Dad's dancing in the kitchen in his slippers, and he's te
 Dad: How'd you DO it?
 Me: I had a sponsor.
 There's a box on the porch. It's got my work shirt in it, and somebody folded it. There's a radio on top, with a frog on it.
-Akiko kept the other frog, the one with the helmet.
+Rosie kept the other frog, the one with the helmet.
 @11.1.pre stage=me,Steven,Ry,Ross
 %squishii_in_day me
 # TWO WEEKS LATER
 Jake Silver: Pack your bags! Jake Silver has MILES!
 Sherman: We have miles. The SHOP has miles. I've been saving them for nine years. I've got a folder.
-Akiko(surprised): HAWAII? All of us? Who's going to watch the shop?
+Rosie(surprised): HAWAII? All of us? Who's going to watch the shop?
 Steve: I will. I hate the beach.
 Steve's the first one at the airport. He's got a hat on.
 %road
@@ -2032,48 +2038,48 @@ Steven: I nevah get one place fo' stay!
 Ross: You live next door, Steven.
 %tantalus me,Ross,Steven
 Later we're all out on the wall at the lookout with paper plates on our knees, and the whole city's lit up down there, and it's so warm that nobody's even wearing a jacket.
-Akiko(clipboard): So. What are you doing when we get back?
+Rosie(clipboard): So. What are you doing when we get back?
 Me: Changing oil. Why?
-Akiko(laugh): Because I already signed you up for next year! I need a THIRD whiteboard!
+Rosie(laugh): Because I already signed you up for next year! I need a THIRD whiteboard!
 Steve's asleep in a beach chair behind us. He's still got the hat on. Somebody's put a broom next to him.
-@drift.night.pre stage=me,Akiko,Sherman
+@drift.night.pre stage=me,Rosie,Sherman
 # DRIFT NIGHT
 The whole speedway's in a cloud. It smells like somebody set fire to a shoe store. Something screams past the wall, completely sideways, and three people in lawn chairs hold up numbers.
-Akiko(explaining): Okay. You bought a car that pushes from the back, so now you have to do this. You slide it, they give you a score. It's the only sport where you get points for what Pat does by accident.
+Rosie(explaining): Okay. You bought a car that pushes from the back, so now you have to do this. You slide it, they give you a score. It's the only sport where you get points for what Pat does by accident.
 Me: What's a good number?
 Sherman: I got an eleven last week.
 Me: Out of what?
 Sherman: A hundred. But I only hit the wall twice! I'm working on getting it down to one!
-Akiko(laugh): Start your slide before the bank. Stay close to the wall. Don't touch the wall. Sherman touches the wall.
+Rosie(laugh): Start your slide before the bank. Stay close to the wall. Don't touch the wall. Sherman touches the wall.
 Sherman: And I'm going to beat you tonight, $NAME:Rookie! I've had eleven points for a WEEK! You've got zero!
-@drift.night.post stage=me,Akiko,Sherman
-Akiko(surprised): The guy with the clipboard asked me how to spell your name!
+@drift.night.post stage=me,Rosie,Sherman
+Rosie(surprised): The guy with the clipboard asked me how to spell your name!
 Me: What'd you tell him?
-Akiko(normal): I spelled it right. I thought about it first.
+Rosie(normal): I spelled it right. I thought about it first.
 Sherman: He's never asked how to spell mine.
-Akiko(laugh): He's got you down as Wall Guy.
+Rosie(laugh): He's got you down as Wall Guy.
 Over by the gate, there's a man watching with his arms crossed. Nobody's standing near him. He looks at my tires, and then he leaves.
 Me: Who was that?
 Sherman: That's DK. He's the Formula Slide champion. He comes to one of these a year. He's never stayed for the whole thing.
-Akiko(explaining): So there's a ladder, $NAME:Rookie. The Novice Cup's first, down at Specific Raceways. And he's at the top of it.
-@drift.novice.pre stage=me,Pat,Akiko
+Rosie(explaining): So there's a ladder, $NAME:Rookie. The Novice Cup's first, down at Specific Raceways. And he's at the top of it.
+@drift.novice.pre stage=me,Pat,Rosie
 # THE NOVICE CUP
 Pat: You're in this too? Ha! Oh, this is great. I borrowed these tires from a guy at work. He thinks I'm going camping.
 Me: Is this your first one?
 Pat: It's my ninth.
 Me: Your ninth NOVICE Cup?
 Pat: I'm the most experienced novice in the STATE, $NAME:Rookie. I know every wall out there by name. You're going to be looking at my smoke, and you're going to go, "wow, is that Pat?" And it's going to be Pat.
-Akiko(explaining): You get two runs, and only the best one counts. So do a safe one first, and then do a dumb one.
-@drift.novice.post stage=me,Akiko
-Akiko(laugh): You got a ribbon!
+Rosie(explaining): You get two runs, and only the best one counts. So do a safe one first, and then do a dumb one.
+@drift.novice.post stage=me,Rosie
+Rosie(laugh): You got a ribbon!
 Me: It says "participant."
-Akiko(normal): They ran out of the good ones. The money's real.
+Rosie(normal): They ran out of the good ones. The money's real.
 Pat's going by with a tire under each arm. One of them's got a wall on it.
 Pat: See you next year!
-Akiko(explaining): You won't. You're doing tandems next Sunday. Two cars slide through the same corner at the same time.
+Rosie(explaining): You won't. You're doing tandems next Sunday. Two cars slide through the same corner at the same time.
 Me: On purpose?
-Akiko(laugh): On PURPOSE!
-@drift.sunday.pre stage=me,Sherman,Akiko
+Rosie(laugh): On PURPOSE!
+@drift.sunday.pre stage=me,Sherman,Rosie
 # SUNDAY TANDEMS
 Sherman: So one car leads, and the other one chases. Then you switch, and the judges add it up.
 Me: What do I do when I'm chasing?
@@ -2082,64 +2088,64 @@ Me: What if the front car spins?
 Sherman: Then you get REALLY close to it.
 Somebody's car door goes by on the back of a golf cart. Nobody else seems to think that's strange.
 Sherman: I brought the form with me, $NAME:Rookie! I filled in YOUR name already! You're about to have a very detailed view of my bumper!
-@drift.sunday.post stage=me,Akiko
-Akiko(laugh): You won the whole DAY! I got it on video! My thumb's in front of about half of it.
+@drift.sunday.post stage=me,Rosie
+Rosie(laugh): You won the whole DAY! I got it on video! My thumb's in front of about half of it.
 Me: Which half?
-Akiko(worried): The half where you won.
-Akiko(explaining): So, the next one's the qualifier for the Amateur Circuit. Sixteen cars, and the top eight get in. And these people aren't borrowing tires from a guy at work. They've got TRAILERS.
-@drift.qual.pre stage=me,Akiko
+Rosie(worried): The half where you won.
+Rosie(explaining): So, the next one's the qualifier for the Amateur Circuit. Sixteen cars, and the top eight get in. And these people aren't borrowing tires from a guy at work. They've got TRAILERS.
+@drift.qual.pre stage=me,Rosie
 # THE AMATEUR QUALIFIER
 Every car here's got a matching truck, and every truck's got a matching tent. We've got the Civic's old floor mats to stand on.
-Akiko(surprised): That trailer has a couch in it. There's a whole COUCH.
+Rosie(surprised): That trailer has a couch in it. There's a whole COUCH.
 Me: What do we have?
-Akiko(annoyed): A cooler. It used to have a lid, and then Sherman sat on it.
+Rosie(annoyed): A cooler. It used to have a lid, and then Sherman sat on it.
 Vance's two spots down, with the big wave on his hood. He's looking at the floor mats.
 Vance: Is that your pit? I've seen better garage sales. I'll try and throw some smoke your way, so nobody has to look at it.
-@drift.qual.post stage=me,Akiko
-Akiko(laugh): You're IN! Amateur Circuit! Three rounds, and one of them's in California!
+@drift.qual.post stage=me,Rosie
+Rosie(laugh): You're IN! Amateur Circuit! Three rounds, and one of them's in California!
 Me: How are we getting the car to California?
-Akiko(explaining): You're driving it there. Then you're drifting it. Then you're driving it home. So please don't break it in the middle part.
+Rosie(explaining): You're driving it there. Then you're drifting it. Then you're driving it home. So please don't break it in the middle part.
 Vance sets something down on our floor mats, and he walks away without saying anything. It's a cooler lid.
-@drift.proam.pre stage=me,Akiko,Sherman
+@drift.proam.pre stage=me,Rosie,Sherman
 # THE AMATEUR CIRCUIT
-Akiko(explaining): You get points for how far you make it each round. The top three at the end go up to AlmostPro.
+Rosie(explaining): You get points for how far you make it each round. The top three at the end go up to AlmostPro.
 Me: It's really called AlmostPro?
-Akiko(normal): They wanted it to sound like the pros. This is how close they got.
+Rosie(normal): They wanted it to sound like the pros. This is how close they got.
 Sherman: I made a SIGN! I spelled "drift" wrong, but only on one side!
 Greg: Hey, $NAME:Rookie! You hear that? That's a rotary! I've got four quarts of oil, two triangles, and no plan! I'm going to smoke so much, you're going to have to find the corner by SMELL!
-@drift.proam.r2 stage=me,Akiko,Randy
+@drift.proam.r2 stage=me,Rosie,Randy
 # ROUND 2: SNOOZOMA
 Fourteen hours on the freeway, and the radio only got the weather. It's ninety degrees here. I've still got a jacket on from home.
-Akiko(annoyed): I've eaten nothing but gas station almonds since Oregon. If you go out in the first round, you're walking back.
+Rosie(annoyed): I've eaten nothing but gas station almonds since Oregon. If you go out in the first round, you're walking back.
 Randy's two spots over, with the music up so loud that the almonds are moving.
 Randy: California, BABY! I've been practicing in a grocery store parking lot! I got kicked out of THREE of them! That's how good I am! You're going to hear me coming, and then you're going to hear me LEAVING!
-@drift.proam.r3 stage=me,Akiko,Sherman
+@drift.proam.r3 stage=me,Rosie,Sherman
 # ROUND 3: EVERGREEN
 We're home. It's the same bank, and the same wall, and the same three lawn chairs. But now there are four thousand people behind them.
 Sherman: They asked me to be a flag guy! I've got a VEST!
-Akiko(explaining): It's the last round. The top three go up. Everybody else goes home and tells people about it.
+Rosie(explaining): It's the last round. The top three go up. Everybody else goes home and tells people about it.
 The man with his arms crossed is back, up at the top of the stands. Nobody's sitting near him.
 Me: He never comes twice.
-Akiko(worried): I know. Don't look at him. Look at the wall. No, don't look at the wall, either!
+Rosie(worried): I know. Don't look at him. Look at the wall. No, don't look at the wall, either!
 Tom: I'd get some rest after this, $NAME:Rookie. It's a long way to fall, from the top three. I've got clean gloves on, and I don't plan on getting them dirty for you.
-@drift.proam.post stage=me,Akiko
-Akiko(surprised): Somebody wants to SPONSOR you!
+@drift.proam.post stage=me,Rosie
+Rosie(surprised): Somebody wants to SPONSOR you!
 My stomach does a little flip when I hear that word.
 Me: Who?
-Akiko(laugh): The noodle place. They'll put a sticker on your car and give you four bowls.
+Rosie(laugh): The noodle place. They'll put a sticker on your car and give you four bowls.
 Me: Four bowls a race?
-Akiko(normal): Four bowls.
+Rosie(normal): Four bowls.
 Me: And they don't want to know where anybody parks?
-Akiko(annoyed): They want to know if you want the spicy.
+Rosie(annoyed): They want to know if you want the spicy.
 Me: Tell them yes.
-@drift.prospec.pre stage=me,Steve,Akiko
+@drift.prospec.pre stage=me,Steve,Rosie
 # ALMOSTPRO
 Steve: I'll drive the van. I'm not paying for the tires.
 Me: Who's running the shop?
 Steve: I gave Jake Silver the keys. So, nobody.
-Akiko(explaining): Three rounds. These people do this every weekend, and the top three get a pro license.
+Rosie(explaining): Three rounds. These people do this every weekend, and the top three get a pro license.
 Steve: What does a license cost?
-Akiko(annoyed): Steve. Let the kid drive first.
+Rosie(annoyed): Steve. Let the kid drive first.
 Kenji's in the next pit. His tools are laid out on a white towel, in order of size.
 Kenji: I have watched your video. Half of it was a thumb. In the other half, you are too wide at the exit. I will be there. I will use the space.
 @drift.prospec.r2 stage=me,Steve,Letty
@@ -2150,23 +2156,23 @@ Me: I'm still in it.
 Steve: You're still in it, and you were early on the gas. You can be both.
 Letty walks up with grease on both her arms. She looks at my car, and she looks at my floor mats.
 Letty: Cute. I welded my own diff this morning. I'm going to put my door on your door, and I'm going to leave it there until you move. You're going to move.
-@drift.prospec.r3 stage=me,Steve,Akiko,Jake_Silver
+@drift.prospec.r3 stage=me,Steve,Rosie,Jake_Silver
 # ROUND 3: SHOULDER FIELD
 It's a football stadium. Somebody paved a football stadium. You can hear the engines bouncing off the top rows and coming back down.
 Jake Silver: Ladies and gentlemen! JAKE! SILVER!
-Akiko(surprised): Who's watching the SHOP?
+Rosie(surprised): Who's watching the SHOP?
 Jake Silver: Pat!
 Steve takes his phone out, and he walks away, and he walks pretty fast.
 Jake Silver: And I'm not here to clap, $NAME:Rookie! I ENTERED! I taught you how to hold a broom, and now I'm going to sweep the floor with you! I've been saving that one since INDIANA!
-@drift.prospec.post stage=me,Akiko
-Akiko(laugh): You've got a pro LICENSE! Look at your picture!
+@drift.prospec.post stage=me,Rosie
+Rosie(laugh): You've got a pro LICENSE! Look at your picture!
 Me: My eyes are closed.
-Akiko(normal): They took six of them, and your eyes are closed in all six. I picked the best one.
-Akiko(explaining): So. Formula Slide. Six rounds, all over the country. The champion gets a quarter of a million dollars.
+Rosie(normal): They took six of them, and your eyes are closed in all six. I picked the best one.
+Rosie(explaining): So. Formula Slide. Six rounds, all over the country. The champion gets a quarter of a million dollars.
 Me: Say that again.
-Akiko(worried): A quarter of a million dollars. I've been saying it to myself the whole way here. It doesn't get any more normal.
+Rosie(worried): A quarter of a million dollars. I've been saying it to myself the whole way here. It doesn't get any more normal.
 She holds up a piece of paper. It's the entry list, and there's one name at the top, and it's two letters long.
-@drift.fd.pre stage=me,DK,Akiko
+@drift.fd.pre stage=me,DK,Rosie
 # FORMULA SLIDE, ROUND 1: STRONG BEACH
 There are concrete walls on both sides of the street. They're covered in paint, and every color used to be somebody's bumper.
 DK: You're the one from the lawn chairs.
@@ -2175,16 +2181,16 @@ DK: I saw enough. You brake too early. I walked this course at five this morning
 Me: Sleeping.
 DK: Good. You'll be rested when you lose.
 He walks off. There isn't a single speck of rubber on his shoes.
-Akiko(annoyed): I don't like him. His car's really clean, though. I HATE how clean it is.
-@drift.fd.r2 stage=me,Akiko,Brian
+Rosie(annoyed): I don't like him. His car's really clean, though. I HATE how clean it is.
+@drift.fd.r2 stage=me,Rosie,Brian
 # ROUND 2: ROAD ATLANTIS
 It's all red dirt and pine trees, and the track goes down a hill like somebody dropped it.
 Brian: Hey. I saw you in Strong Beach. You're fun to watch. You do everything a little bit wrong, and then it works.
 Me: Thanks?
 Brian: I'm going to put you in the trees, though. No hard feelings. You waved at me last time when I passed you. I thought that was really nice.
-Akiko(annoyed): You WAVED?
+Rosie(annoyed): You WAVED?
 Me: I was trying to see through the smoke!
-@drift.fd.r3 stage=me,Akiko,Han
+@drift.fd.r3 stage=me,Rosie,Han
 # ROUND 3: BORLANDO
 It's night. It's so humid that the smoke doesn't go anywhere. It just sits on the track, like it paid for a ticket.
 Han's sitting on his front bumper, with a bag of chips. He holds it out to me. I take one.
@@ -2193,7 +2199,7 @@ Me: It's a race.
 Han: It's not a race. It's a dance, and DK's been leading for nine years. You and me get to find out who steps on whose feet.
 He folds the bag up, and he puts it in his pocket.
 Han: I'll finish those when I'm done with you. It won't take long.
-@drift.fd.r4 stage=me,Akiko,DK
+@drift.fd.r4 stage=me,Rosie,DK
 # ROUND 4: STIFFARD
 It's a little bullring in the trees. The wall's so close to the grandstand that the front row gets rubber in their popcorn.
 There's a kid at the fence, with a marker and a hat. DK signs it. Then the kid holds it out to me.
@@ -2201,9 +2207,9 @@ Me: I'm not anybody.
 DK: Sign the hat.
 I sign the hat. My name's right under his, and it's crooked.
 DK: There. Now that kid's got the champion on there, and the guy who's going to finish behind him. You brake too early in turn one. You did it here, and you did it in Borlando, and I've stopped being surprised.
-Akiko(annoyed): You know what's funny? He watches ALL your runs.
+Rosie(annoyed): You know what's funny? He watches ALL your runs.
 DK doesn't say anything. But he stops walking for a second.
-@drift.fd.r5 stage=me,Akiko,Sherman,DK
+@drift.fd.r5 stage=me,Rosie,Sherman,DK
 # ROUND 5: EVERGREEN
 This is where it started. The smoke's the same, and the wall's the same. There's still a mark on it that's the exact height of Sherman.
 Sherman: They named it! Look! There's a PLAQUE!
@@ -2213,27 +2219,27 @@ DK: These are your people?
 Me: Yeah.
 DK: They're loud. I'm going to make them quiet. I've done it in eleven states.
 Up in the stands, Walt yells something about DK's shoes.
-@drift.fd.r6 stage=me,Akiko,DK
+@drift.fd.r6 stage=me,Rosie,DK
 # ROUND 6: ERWINDULL
 It's the last round. They call this place the House of Loud. The bank goes up so steep that the cars look like they're hanging on the wall, and when the lights come on, twenty thousand people stop talking.
-Akiko's checking my belts. She's checked them three times.
-Akiko(worried): You remember when you got a ribbon that said "participant"?
+Rosie's checking my belts. She's checked them three times.
+Rosie(worried): You remember when you got a ribbon that said "participant"?
 Me: It's in the glove box.
-Akiko(normal): Good. Leave it there. He can have it when you're done with him.
+Rosie(normal): Good. Leave it there. He can have it when you're done with him.
 DK pulls up next to me. His window comes down about an inch.
 DK: I've watched you since the lawn chairs. I kept waiting for you to get scared. So let's find out. I'm going to put it an inch off that wall at the top, and you're going to lift, $NAME:Rookie. They all lift.
 I think about a bridge, and a guy's thumb.
 Me: No, I won't.
-@drift.fd.post stage=me,DK,Akiko
+@drift.fd.post stage=me,DK,Rosie
 # FORMULA SLIDE CHAMPION
 They hand me a check that's as big as a door. It says $250,000 on it.
-Akiko(surprised): It doesn't fit in the CAR!
+Rosie(surprised): It doesn't fit in the CAR!
 Me: Tie it to the roof!
 DK's standing there with his arms crossed. There's rubber all over his shoes.
 DK: You brake too early. You did it all year.
 Me: I won all year.
 DK: You did both. It makes me sick. There's a series in Japan. I learned to drive on those roads. Come and do it there, and then we'll see what you are.
-Akiko(laugh): I already looked it up! It's four rounds, and we're eating FIRST!
+Rosie(laugh): I already looked it up! It's four rounds, and we're eating FIRST!
 @drift.japan.pre stage=me,Neela,DK
 # FORMULA SLIDE JAPAN, ROUND 1: FUGU
 There's a mountain behind the track with snow on top, and it's so big that it doesn't look real. Nobody's honking. Nobody's even yelling. They're just waiting, very politely, to see if I'm any good.
@@ -2242,29 +2248,29 @@ Me: At a speedway, next to a county fair. There were goats.
 Neela: Were the goats any good?
 DK: Better than this one. Get in the car. Both of you.
 Neela: I'll go easy on you in the first corner, $NAME:Rookie. I want you to see how it's supposed to look.
-@drift.japan.r2 stage=me,Akiko,Han
+@drift.japan.r2 stage=me,Rosie,Han
 # ROUND 2: EBI
 It's tiny, and it's on top of a hill, and the wall starts exactly where the road stops. There's an old man at the gate who's been raking the gravel since before I was born.
-Akiko(laugh): I've had noodles for breakfast. You can just DO that here. Nobody stops you!
+Rosie(laugh): I've had noodles for breakfast. You can just DO that here. Nobody stops you!
 Han's got a different bag of chips. It's got a shrimp on it.
 Han: People jump that hill with all four wheels in the air. They don't tell you about it. You find out when you're up there. I thought I'd mention it, since you'll be behind me, and you won't be able to see.
-@drift.japan.r3 stage=me,Akiko,Neela
+@drift.japan.r3 stage=me,Rosie,Neela
 # ROUND 3: OKU-IBIKI
 We drove for three hours, straight up into the mountains. There's fog in the trees. It looks like home, if somebody'd cleaned it.
 Neela: You've been watching the wall all week.
 Me: It's a really close wall.
 Neela: You go where you look. So tonight, look at me. I'll be in front. You'll have lots of time to get used to it.
-Akiko(jealous): She's good at that.
+Rosie(jealous): She's good at that.
 Me: At drifting?
-Akiko(annoyed): At TALKING.
-@drift.japan.r4 stage=me,Akiko,DK
+Rosie(annoyed): At TALKING.
+@drift.japan.r4 stage=me,Rosie,DK
 # ROUND 4: SUZUME
 It's the last one. My whole car's made of tape. DK's wiping his down with a white cloth, and he's been on the same spot for ten minutes.
 DK: My first teacher's up there. Third row. He's ninety. He's never once told me that I did a good job.
 An old man in a tan coat is asleep in the third row.
 DK: So I can't lose to you here. You understand. It's not personal. I'm going to take you apart one corner at a time, and I want him awake for it.
 Me: I'll try to be loud.
-@drift.japan.post stage=me,DK,Akiko
+@drift.japan.post stage=me,DK,Rosie
 # CHAMPION IN JAPAN, TOO
 The old man in the tan coat's wide awake. He walks all the way down the steps, and he looks at my car. He looks at DK. He says about four words, and he goes home.
 Me: What'd he say?
@@ -2273,7 +2279,7 @@ Me: That's it?
 DK: He said I should try it.
 It looks like it hurt him to say that. He holds his hand out, and I shake it, and it's over in about half a second.
 DK: I'm not saying it again.
-Akiko(laugh): He's SO mad! I love it here! I've had noodles three times today, and we're about to make it four!
+Rosie(laugh): He's SO mad! I love it here! I've had noodles three times today, and we're about to make it four!
 @1.3a.pre stage=me,Pat
 Pat: Three of us raced you at the same time last night. That doesn't count. Dima was in my WAY. I want to know if you can beat just me.
 Me: You gave me the good locker already.
@@ -2329,7 +2335,7 @@ He crosses something out on the card, and he writes something else.
 Binh: I've got a better one now. I'll save it.
 @3.4a.pre stage=me,Gabe
 I can hear Gabe before I can see him. The windows are down, and he's singing, and he doesn't know the words to the second part, so he's just singing it louder.
-Gabe: Akiko says you can't hear anything over your engine.
+Gabe: Rosie says you can't hear anything over your engine.
 Me: I can hear you.
 Gabe: Good! If you can still hear me at the bottom, then I'm winning! And I'm going to be doing the HIGH part, $NAME:Rookie! People have pulled over for the high part!
 @3.4a.post stage=me,Gabe
@@ -2406,7 +2412,7 @@ Yoshi: Do you want some seeds? They're Mel's. He doesn't know I've got them.
 @6.2b.pre stage=me,Jay
 %squishii_day me
 Jay's sitting on the hood of his car with two coffees. He holds one out before I even say hi.
-Jay: Akiko says you've been up until three every night this week. I didn't know how you take it, so I guessed.
+Jay: Rosie says you've been up until three every night this week. I didn't know how you take it, so I guessed.
 Me: What'd you guess?
 Jay: A lot of sugar.
 He's right. It's got about half a bag in it.
@@ -2417,7 +2423,7 @@ Jay: I know! But your hair looks great!
 @6.2b.post stage=me,Jay
 Jay: That was a really nice pass. I'd have clapped, but I was driving.
 Me: You could've blocked me there.
-Jay: I thought about it! But it was such a nice PASS. Go take your nap. I'll tell Akiko you're at the parts store.
+Jay: I thought about it! But it was such a nice PASS. Go take your nap. I'll tell Rosie you're at the parts store.
 @7.1a.pre stage=me,Johnny
 Johnny: Biggs says I drive like I'm picking up my grandma.
 Me: Do you?
@@ -2692,7 +2698,7 @@ He calls Dex to come get him. I sit on the curb with him until Dex shows up. Nei
 Jake Silver: Listen up! Two nights from now, $NAME:Rookie's got thirty-two cars to beat! Tonight, there's ten of us, and we're not being nice about it!
 Sherman: We're being nice about seat belts.
 Pat: I'm not being nice about ANYTHING! I've lost sixty dollars this year!
-Akiko(explaining): I'll be at the top with the stopwatch. Everybody who works here is racing. Yes, Steve, that means you.
+Rosie(explaining): I'll be at the top with the stopwatch. Everybody who works here is racing. Yes, Steve, that means you.
 Steve: I'm already in the car.
 Jake Silver: Cougar Mountain! That's where they took your Civic, so that's where I'm going to take your LUNCH MONEY! You're about to get beat by JAKE! SILVER! And nine other people! But mostly by JAKE! SILVER!
 %road
@@ -3044,7 +3050,7 @@ const TRACKS = [
   { id: 'lakealice', cars: 6, name: 'Lake Alice', group: 'Touge: Medium', data: 'trk_lakealice', mi: 2.9 },
   { id: 'caphill', cars: 5, name: 'Capitol Hill', group: 'Touge: Easy', data: 'trk_caphill', mi: 1.8 },
   { id: 'cougar', cars: 4, name: 'Cougar Mountain', group: 'Touge: Easy', data: 'trk_cougar', mi: 1.2 },
-  { id: 'highspeed', cars: 25, name: 'The Nahmean Cruise', group: 'Highway', data: 'trk_highspeed', mi: 44.5 },
+  { id: 'highspeed', cars: 25, name: 'The Nahmean Cruise', group: 'High Speed Runs', data: 'trk_highspeed', mi: 44.5 },
   { id: 'tantalus', cars: 8, name: 'Tantalus (Oahu)', group: 'Special', data: 'trk_tantalus', mi: 4.5 },
   { id: 'akina', cars: 7, name: 'Akina Downhill', group: 'Touge: Japan', data: 'trk_akina', file: true, mi: 6.4 },
   { id: 'irohazaka', cars: 7, name: 'Irohazaka', group: 'Touge: Japan', data: 'trk_irohazaka', file: true, mi: 4.5 },
@@ -3096,7 +3102,7 @@ const TRACKS = [
   { id: 'specific', cars: 9, name: 'Specific Raceways', group: 'Circuit', data: 'trk_pack_home', file: true, mi: 2.2 },
   { id: 'taydona', cars: 33, name: 'Taydona 500', group: 'Oval', data: 'trk_pack_home', file: true, mi: 2.5 },
   { id: 'kentdrag', cars: 2, name: 'Kent: 72nd Ave S', group: 'Drag', data: 'trk_kentdrag', file: true, mi: 1.0 },
-  { id: 'midnight', cars: 16, name: 'Chinatown to Kent', group: 'Highway', data: 'trk_midnight', file: true, mi: 16.5 },
+  { id: 'midnight', cars: 16, name: 'Chinatown to Kent', group: 'High Speed Runs', data: 'trk_midnight', file: true, mi: 16.5 },
   { id: 'specificdrag', cars: 2, name: 'Specific Raceways: Drag Strip', group: 'Drag', data: 'trk_pack_home', file: true, mi: 0.8 },
   { id: 'chinatown', cars: 8, name: 'Chinatown Loop', group: 'Circuit', data: 'trk_chinatown', file: true, mi: 3.1 },
   { id: 'waterfront', cars: 8, name: 'Waterfront Sprint', group: 'City sprint', data: 'trk_waterfront', file: true, mi: 2.6 },
@@ -4837,6 +4843,7 @@ if (PF) {
       window.__lanes = { gy: gY, pieces: PC.length, arrows: na, stops: ns, steps: nst, at: PC.map(q => [+(q[0] / E1).toFixed(3), +(q[1] / E1).toFixed(3), q[2]]), sg: SG.map(s => +(s / E1).toFixed(3)) };
     } catch (e) { console.warn('lanes', e.message, e.stack); } }
   /*<LANES*/
+
 
 
 
@@ -6637,7 +6644,7 @@ const Snd = {
 const keys = {};
 const touch = { left: 0, right: 0, gas: 0, brake: 0, hand: 0, nitro: 0 };
 const pin = { throttle: 0, brake: 0, steer: 0, hand: false, nitro: false };
-let gpPrev = {}, wheelSeen = false, shiftQ = 0, shiftQ2 = 0, hGear = 0, hClutch = -1, hIn = 0, hWas = -1, hMiss = false, hKick = 0; const gpPrevs = [{}, {}];
+let gpPrev = {}, wheelSeen = false, shiftQ = 0, shiftQ2 = 0, hGear = 0, hClutch = -1, hIn = 0, hWas = -1, hMiss = false, hKick = 0, h67 = 0, stickOn = false; const gpPrevs = [{}, {}];
 /* steering wheels show up as gamepads, and every browser numbers their pedals and buttons its own way. Browsers call a layout they know 'standard' (Xbox, PS5); anything else is raw.
    PADREST remembers where every axis sits with nobody touching it: a wheel's pedals rest at +1 or -1, not 0. */
 const WHEEL_RE = /wheel|g29|g920|g923|driving force|thrustmaster|t300|t150|t248|t128|tmx|t-gt|fanatec|csl|clubsport|podium|moza|simucube|logitech|0?46d\b.{1,14}\bc2(4f|60|61|62|66|67|69|6d|6e|9[0-9a-c])/i;
@@ -6662,6 +6669,9 @@ if (store.get('padmaps', null) === null) for (const id in G.wheelMap || {}) {   
 }
 /* Logitech's gear stick plugs into the wheel and shows up as seven more of its buttons, 12 to 18 (the last is reverse). Setups saved before 2026-12-31 have no gears: they get these, unless one of those buttons already does something else */
 const GATES = {}; for (let k = 1; k < 8; k++) GATES['g' + k] = { b: 11 + k };
+/* gears saved wrong (user, 2027-01-01: 4th did nothing and reverse came up as 6th): once, every gear goes back to its own button and anything else sitting on those buttons goes back to where it was */
+if (!store.get('gatefix', 0)) { store.set('gatefix', 1); for (const id in PADMAPS) { if (!/g29|g923|g27|driving force|046d/i.test(id) || /g920|c26[1de]|c262|xbox/i.test(id)) continue; const m = PADMAPS[id], on = x => x && x.b >= 12 && x.b <= 18, HOME = { up: 4, down: 5, hand: 0, nitro: 2, start: 9, reset: 3 };
+    for (const k in m) if (/^g[1-7]$/.test(k)) delete m[k]; for (const k of Object.keys(m)) if (on(m[k])) { delete m[k]; if (k in HOME && !Object.values(m).some(x => x && x.b === HOME[k])) m[k] = { b: HOME[k] }; } } padSave(); }
 function padGears(g, m) {
   if (!m || !isWheel(g) || !rawPad(g) || g.buttons.length < 19 || /g920|c26[1de]|c262|xbox/i.test(g.id)) return m; const o = Object.assign({}, m), B = new Set(), A = new Set(); for (const k in m) if (m[k]) { if (m[k].b != null) B.add(m[k].b); else A.add(m[k].a); }
   for (const k in GATES) if (!o[k] && !B.has(GATES[k].b)) o[k] = GATES[k]; if (!o.clutch && !A.has(1)) o.clutch = { a: 1, rest: 1, act: -1, def: 1, d: 'clutch' }; return o;
@@ -6694,7 +6704,7 @@ function readGamepad(slot = 0) {
       const on = k => padVal(gp, map[k]) > .5;
       steer = clamp(padSteer(gp, map) / wheelLock(gp), -1, 1); gas = padVal(gp, map.gas); brake = padVal(gp, map.brake);
       hand = on('hand'); nitro = on('nitro'); up = on('up'); down = on('down'); start = on('start'); y = on('reset');
-      if (!slot) { for (let k = 1; k < 8; k++) if (on('g' + k)) hGear = k; hClutch = map.clutch ? padVal(gp, map.clutch) : -1; }
+      if (!slot) { for (let k = 1; k < 8; k++) if (on('g' + k)) hGear = k; if (hGear === 7 && map.g6 && map.g6.b != null && map.g6.b === map.g7.b) hGear = h67 || (h67 = player && Math.hypot(player.vx, player.vz) > 4 ? 6 : 7); else h67 = 0; hClutch = map.clutch ? padVal(gp, map.clutch) : -1; }
     } else {
       const ax = Math.abs(padAx(gp, 0)) > .15 ? padAx(gp, 0) : 0;
       steer = -ax; gas = b(7); brake = b(6); nitro = b(1) > .5 || b(2) > .5; start = b(9) > .5; y = b(3) > .5;
@@ -6704,36 +6714,39 @@ function readGamepad(slot = 0) {
     if (start && !gpPrev.start) togglePause();
     const me = slot ? player2 : player;
     if (y && !gpPrev.y && me && (state === 'race')) resetCar(me);
-    let sh = 0; if (up && !gpPrev.up) sh = 1; if (down && !gpPrev.down) sh = -1;
+    let sh = 0; if (up && !gpPrev.up) sh = 1; if (!slot && hGear) stickOn = true; if (down && !gpPrev.down) { if (!slot && map && stickOn && cfg.trans === 'manual') { if (state === 'race' || state === 'countdown') highBeam(!highB); } else sh = -1; }
     if (slot) shiftQ2 = sh || shiftQ2; else shiftQ = sh || shiftQ;
     gpPrevs[slot] = { start, y, up, down };
-    return { steer, gas, brake, hand, nitro, used: Math.abs(steer) > 0 || gas > .05 || brake > .05 };
+    return { steer, gas, brake, hand, nitro, wheel: isWheel(gp), used: Math.abs(steer) > 0 || gas > .05 || brake > .05 };
   }
   return null;
 }
 let touchOff = () => { };   // let go of every on-screen control (pause, menus)
 /* the gear stick (user, 2026-12-31): clutch down, then the gear goes in. Shift without it and you miss the gear: neutral, no power, the revs run away, until the clutch is down with the stick in a gear.
    A wheel with no clutch pedal set up shifts without one. Pulling the stick to the middle keeps the last gear. */
-function stick() {
-  const c = player, down = hClutch < 0 || hClutch > .45, moved = state === 'race' && hWas >= 0 && hGear !== hWas; pin.clutch = Math.max(0, hClutch); pin.hgear = 0; hWas = hGear;
+let hT = 0, hCl = -9, hMv = -9;   // the clutch: now, last pressed, last time the stick moved
+function stick(dt) {   // forgiving (user, 2027-01-01: "the clutch is too nit picky"): a light press counts, a little before or after the stick moves is fine, and a resting foot costs no power
+  hT += dt || 0; if (hClutch > .2) hCl = hT;
+  const c = player, down = hClutch < 0 || hT - hCl < .35, moved = state === 'race' && hWas >= 0 && hGear !== hWas; pin.clutch = clamp((hClutch - .2) / .7, 0, 1); pin.hgear = 0; hWas = hGear; let wait = false;
   if (pin.clutch > .6) hKick = 1; else if (pin.clutch < .3 && hKick) { hKick = 0; if (c && pin.throttle > .4) c.kick = .5; }   // dumped the clutch on the gas
   if (!c || state !== 'race' && state !== 'countdown') { hIn = 0; pin.neutral = hMiss = false; return; }
   if (hGear && moved && cfg.trans !== 'manual') { cfg.trans = 'manual'; saveCfg(); setSeg('optTrans', 'manual'); c.perf.manual = true; c.mg = Math.max(1, c.gear || 1); toast('Gear stick: manual shifting is on'); }
   if (cfg.trans !== 'manual') { pin.neutral = hMiss = false; return; }
   if (pin.shift) { hMiss = false; hIn = hGear; }   // the paddles still work, no clutch needed
+  if (moved) { hMv = hT; hMiss = false; }
   if (hGear && hGear !== hIn || hMiss && down && hGear) {
-    if (!down && state === 'race') { if (moved) showMsg('MISSED SHIFT. CLUTCH IN', .9); hMiss = true; hIn = 0; }
-    else if (hGear === 7 && Math.hypot(c.vx, c.vz) > 4) { if (moved) showMsg('STOP FIRST', .7); hMiss = true; }
+    if (!down && state === 'race') { if (hT - hMv < .35) wait = true; else { if (!hMiss) showMsg('MISSED SHIFT. CLUTCH IN', .9); hMiss = true; hIn = 0; } }
+    else if (hGear === 7 && Math.hypot(c.vx, c.vz) > 4) { if (!hMiss) showMsg('STOP FIRST', .7); hMiss = true; }
     else { hIn = hGear; hMiss = false; if (hIn < 7) pin.hgear = hIn; }
   }
-  pin.neutral = hMiss; if (hIn === 7 && !hMiss) { const t = pin.throttle; pin.throttle = 0; if (t > 0) pin.brake = Math.max(pin.brake, t); }
+  pin.neutral = hMiss || wait; if (hIn === 7 && !pin.neutral) { const t = pin.throttle; pin.throttle = 0; if (t > 0) pin.brake = Math.max(pin.brake, t); }
 }
 function readPlayer(dt) {
   const gp = readGamepad();
   const solo = !splitOn;
   const L = (solo && keys.ArrowLeft) || keys.KeyA || touch.left, R = (solo && keys.ArrowRight) || keys.KeyD || touch.right;
   let thr = ((solo && keys.ArrowUp) || keys.KeyW || touch.gas) ? 1 : 0, brk = ((solo && keys.ArrowDown) || keys.KeyS || touch.brake) ? 1 : 0;
-  let hand = !!(keys.Space || touch.hand), nitro = !!(keys.ShiftLeft || (solo && keys.ShiftRight) || touch.nitro);
+  let hand = !!(keys.Space || touch.hand), nitro = !!(keys.ShiftLeft || (solo && keys.ShiftRight) || touch.nitro); pin.wheel = !!(gp && gp.wheel && !L && !R && touch.steer == null);
   let target = (L ? 1 : 0) - (R ? 1 : 0);
   if (gp) { thr = Math.max(thr, gp.gas); brk = Math.max(brk, gp.brake); hand = hand || gp.hand; nitro = nitro || gp.nitro; if (gp.steer !== 0) { pin.steer = lerp(pin.steer, gp.steer, 1 - Math.exp(-18 * dt)); target = null; } }
   if (touch.steer != null) { pin.steer = lerp(pin.steer, -touch.steer * (.45 + .55 * Math.abs(touch.steer)), 1 - Math.exp(-14 * dt)); target = null; }   // finer near the middle
@@ -6742,7 +6755,7 @@ function readPlayer(dt) {
     pin.steer += clamp(target - pin.steer, -rate * dt, rate * dt);
   }
   pin.throttle = thr; pin.brake = brk; pin.hand = hand; pin.nitro = nitro;
-  pin.shift = shiftQ; shiftQ = 0; stick();
+  pin.shift = shiftQ; shiftQ = 0; stick(dt);
   return pin;
 }
 const pin2 = { throttle: 0, brake: 0, steer: 0, hand: false, nitro: false, shift: 0, hgear: 0 };
@@ -6862,33 +6875,44 @@ function driftTune() {   // 0 to 1 for each setting, and all of it together
 }
 const DQ1 = { camF: .6, toeF: .7, camR: 1, toeR: .8, all: .74, low: {} };
 const SLIDES = c => mode === 'drift' && c.drv === 'r' && c.perf.setup === 'drift';
+/* the slide itself, rebuilt 2027-01-01 (user: "it just doesnt feel realistic", "see how forza and ac does the drifting and copy that"). Nothing is scripted: front tires, rear tires, the speed the rear wheels really turn at, and the weight moving around.
+   Gas spins the rear wheels, and a tire that is spinning holds less sideways: more angle. Lift and they bite: less angle, or a snap if you were late. The hand brake locks them. Too much angle for the steering lock and it goes around.
+   A steering wheel gets it straight, like Assetto Corsa. Keys, touch and controllers get help with the countersteer, like Forza's normal steering. */
+const TSAT = (x, k = .14) => x < 1 ? Math.sin(x * Math.PI / 2) : 1 - k * clamp((x - 1) / 3, 0, 1);   // how much a tire holds: best at a small slip, a bit less past it
+const SLF = 1.22, SLR = 1.28, SLH = .5, SLK = 1.95;   // axles to the middle, height of the weight, how hard it is to turn
 function slide(c, inp, dt, acc, sp) {
-  const q0 = c.perf.dq || DQ1, q = { low: q0.low }, mu = WX.mu, v0 = Math.max(sp, .1), h0 = Math.atan2(c.vx, c.vz); let d = c.driftDir, b = wrapA(c.a - h0);
-  for (const k of ['all', 'camF', 'camR', 'toeF', 'toeR']) q[k] = .5 + .5 * q0[k];   // easier (user, 2026-12-31: "is it supposed to be this hard to drift"): a bad alignment costs half of what it did
-  let st = clamp(inp.steer * d, -1, 1);
-  // change direction: countersteer and pull the hand brake, or lift, or keep it over while the road bends that way
-  const bend = curv[WI(c.idx + Math.round(v0 * .35 / DS))] * -d;
-  c.swT = st < -.4 ? (c.swT || 0) + dt * (inp.hand ? 9 : inp.throttle <= .05 ? 3 : bend > .006 ? 1.5 : 0) : 0;
-  if (c.swT > .36 && c.driftTime > .3) { d = c.driftDir = -d; st = -st; c.swT = 0; c.driftTime = 0; c.flips = (c.flips || 0) + 1; c.swing = .8; }
-  if (c.swing > 0) c.swing -= dt;
-  let want = .4 + .22 * q.all + (st > 0 ? .34 * st * (.5 + .5 * q.camF) : .2 * st);
-  if (inp.hand) want += .2; else if (c.kick > 0) want += .24;   // a clutch kick: more angle, no speed lost to the brake
-  if (inp.throttle <= .05) want -= .1 + (q.low.toeR > 0 ? .25 * (1 - q.toeR) : 0);   // too much rear toe-in stands the car up when you lift
-  if (q.low.toeR < 0) { const l = 1 - q.toeR; want += l * (inp.throttle <= .05 ? .7 : .16 + .34 * Math.sin(raceT * 4.6)); }   // not enough, or toe-out: the back never settles
-  const rate = lerp(1.3, 3.7, q.toeF) * (inp.hand || c.kick > 0 ? 1.25 : 1) * (c.swing > 0 ? 1.15 : 1), db = clamp((want * d - b) * 4.4, -rate, rate); b += db * dt;
-  const A0 = 9.4 * mu * clamp(c.perf.grip, .85, 1.25) * (.76 + .24 * q.camF), ab = Math.abs(b), on = clamp(ab / .3, 0, 1) * (b * d > 0 ? 1 : -.4);
-  const A = d * A0 * on * (.6 + (st > 0 ? .52 * st * (.55 + .45 * q.camF) : .5 * st)); let wp = A / Math.max(v0, 7);
-  if (c.isPlayer) {   // the car follows the bend by itself for the most part, the wheel moves it in and out
-    const i = WI(c.idx + Math.round(v0 * .12 / DS)), off = wrapA(ang[i] - h0), room = c.lat / Math.max(3, HWA[c.idx] - 1.4); if (Math.abs(off) < 1) { const w = curv[i] * v0 + off * .9 - (Math.abs(room) > .5 ? Math.sign(room) * (Math.abs(room) - .5) * 2 : 0); wp += (w - wp) * (.62 + .3 * clamp((Math.abs(room) - .5) * 2, 0, 1)) * (1 - .4 * Math.abs(st)); }
+  const q = c.perf.dq || DQ1, mu = WX.mu, pf = c.perf, help = c.isPlayer && inp.wheel ? 0 : 1, lock = pf.lockA || .66, N = 4, h = dt / N;
+  const G0 = 10.2 * mu * clamp(pf.grip, .85, 1.25), muF = G0 / 9.81 * (.93 + .07 * q.camF), muR = G0 / 9.81 * (.93 + .05 * q.camR + (q.low.toeR < 0 ? -.05 * (1 - q.toeR) : 0));
+  const rest = acc - (c.engB || 0) + (inp.hand ? 5 : 0), lsd = pf.lsd ? 1 : .8, eng = Math.max(0, c.engA || 0) * lsd, top = 11 + 7 * clamp(eng / 9, 0, 1);
+  if (c.driftTime === 0 && !c.slOn) { c.slOn = 1; c.u = 0; }
+  if (c.kick > 0 && !c.kicked) { c.kicked = 1; c.u = Math.max(c.u, 7); } else if (!(c.kick > 0)) c.kicked = 0;
+  let vx = c.vx, vz = c.vz, a = c.a, w = c.w, u = c.u || 0, ax = c.longAcc || 0;
+  for (let n = 0; n < N; n++) {
+    const sa = Math.sin(a), ca = Math.cos(a), f = vx * sa + vz * ca, l = vx * ca - vz * sa, F = Math.max(2, Math.abs(f));   // forward, and to the left
+    const go = Math.atan2(l + SLF * w, F), st = clamp(inp.steer * lock * (help ? .62 : .95) + clamp(go, -lock, lock) * (help ? .86 : .28), -lock, lock);
+    const nF = Math.max(2, 9.81 * SLR / (SLF + SLR) - ax * SLH / (SLF + SLR)), nR = Math.max(2, 9.81 * SLF / (SLF + SLR) + ax * SLH / (SLF + SLR));
+    const aF = go - st, yF = -Math.sign(aF) * muF * nF * TSAT(Math.abs(aF) / .13), cR = muR * nR, sy = l - SLR * w;
+    if (inp.hand) u += (-F - u) * Math.min(1, h * 22);
+    const S = Math.hypot(u, sy), g = cR * TSAT(S / (F * .125 + .8), .2), xR = S > .01 ? g * u / S : 0, yR = S > .01 ? -g * sy / S * (1 - .1 * clamp(u / 7, 0, 1)) : 0;
+    if (!inp.hand) u = clamp(u + ((inp.throttle > .03 ? eng * clamp((top - u) / 3, 0, 1) : -1.1) - xR) * 7 * h, -F, top);
+    const X = xR - yF * Math.sin(st) + rest, Y = yR + yF * Math.cos(st); ax += (X - ax) * Math.min(1, h * 9);
+    vx += (sa * X + ca * Y) * h; vz += (ca * X - sa * Y) * h;
+    w += (SLF * yF * Math.cos(st) - SLR * yR) / SLK * h; const by = wrapA(a - Math.atan2(vx, vz)), far = by * w > 0 ? Math.max(0, Math.abs(by) - .62) * (help ? 5 : 2) : 0; w *= 1 - h * ((help ? 1.2 : .9) + Math.min(far, 3)); a += w * h;
   }
-  let slow = 0; if (c.isPlayer) {   // a fast car comes down to what the next bend can take (user, 2026-12-31: a maxed car only hit walls)
-    let k = 0; for (let i = 2, e = Math.max(6, Math.round(v0 * 1.1 / DS)); i <= e; i += 2) k = Math.max(k, Math.abs(curv[WI(c.idx + i)])); const vb = Math.sqrt(A0 * 1.02 / Math.max(k, .0035)); if (v0 > vb) slow = Math.min(16, (v0 - vb) * 2.6); }
-  const push = acc > 0 ? acc * (.72 + .28 * q.camR) : acc * (inp.hand ? .55 : 1), top = Math.sqrt(A0 * 118);
-  const v = Math.max(0, v0 + ((slow > 1 ? Math.min(push, 2) - slow : push) - 5 * mu * Math.sin(Math.min(ab, 1.4)) - Math.max(0, v0 - top) * .55) * dt), h = h0 + wp * dt;
-  c.vx = Math.sin(h) * v; c.vz = Math.cos(h) * v; c.a = h + b; c.w = db + wp; c.driftAngle = b * d; c.slip = -b;
-  c.driftTime += dt; if (c.driftAngle > .2 && v > 9) c.charge += dt; if (c.driftAngle > .12) c.chain += c.driftAngle * v * dt * 6;
-  if (ab > 1.5) { endDrift(c, false); c.spun = (c.spun || 0) + 1; c.noDriftT = 1; c.w *= .4; c.vx *= .5; c.vz *= .5; if (c.isPlayer) showMsg('SPUN OUT', 1); }
-  else if (!inp.hand && !(c.kick > 0) && c.driftAngle < .11 && c.driftTime > (inp.throttle > .3 ? 1.4 : .7) || v < 5) endDrift(c, true);
+  const v = Math.hypot(vx, vz), b = wrapA(a - Math.atan2(vx, vz)), ab = Math.abs(b);
+  c.vx = vx; c.vz = vz; c.a = a; c.w = w; c.u = u; c.slip = -b; c.wheelspin = Math.max(0, u / 5); c.driftTime += dt;
+  if (ab > .12 && Math.sign(b) !== c.driftDir) { c.driftDir = Math.sign(b); c.flips = (c.flips || 0) + 1; }
+  c.driftAngle = b * c.driftDir; if (c.driftAngle > .2 && v > 9) c.charge += dt; if (c.driftAngle > .12) c.chain += c.driftAngle * v * dt * 6;
+  c.calm = ab < .1 && Math.abs(w) < .5 && !inp.hand && u < 2.5 ? (c.calm || 0) + dt : 0;
+  if (ab > 1.65 || ab > 1.05 && v < 5) { endDrift(c, false); c.slOn = 0; c.spun = (c.spun || 0) + 1; c.noDriftT = 1; c.w *= .4; c.vx *= .5; c.vz *= .5; if (c.isPlayer) showMsg('SPUN OUT', 1); }
+  else if (c.calm > .3 || v < 4) { endDrift(c, true); c.slOn = 0; c.calm = 0; }
+}
+/* ways into a slide, besides the hand brake and a clutch kick: real power, lifting off hard in a bend, and a flick the other way first */
+function slideIn(c, inp, dt, vf) {
+  const s = inp.steer, t = inp.throttle, cR = 4.6 * WX.mu * c.perf.grip, big = Math.abs(s) > .5;
+  if (t > .6) c.onGas = .3; else c.onGas = Math.max(0, (c.onGas || 0) - dt); if (Math.abs(s) > .35) { if (c.sWas && Math.sign(s) !== c.sWas) c.flick = .7; c.sWas = Math.sign(s); } c.flick = Math.max(0, (c.flick || 0) - dt);
+  c.pushT = big && t > .7 && (c.engA || 0) * (c.perf.lsd ? 1 : .8) > cR * 1.05 ? (c.pushT || 0) + dt : 0; c.liftT = big && vf > 14 && t < .1 && (c.onGas > 0 || inp.brake > .3) ? (c.liftT || 0) + dt : 0;
+  return c.noDriftT <= 0 && (c.pushT > .22 || c.liftT > .2 && Math.abs(s) > .7 || c.flick > 0 && big && vf > 13 && (t < .2 || t > .8) && Math.abs(c.w) > .25 && Math.sign(c.w) === Math.sign(s));
 }
 /*<DRIFTP*/
 function physics(c, inp, dt) {
@@ -6914,8 +6938,8 @@ function physics(c, inp, dt) {
   c.nitroOn = nitroOn;
   let acc = 0;
   const drive = inp.neutral ? 0 : inp.throttle * (inp.clutch > .1 ? 1 - Math.min(1, inp.clutch * 1.3) : 1) * (c.shiftT > 0 ? .15 : 1) * (c.limiter ? 0 : 1) * (c.gearEff || 1);
-  if (inp.throttle > 0) { if (vf < -.5) acc += P.brake * inp.throttle; else { const v = Math.max(0, vf); acc += drive * pf.accK * c.skill * pf.wk * (1 + pf.wg * c.boost) / Math.max(v, 8.5) * clamp((pf.vg * c.skill - v) / 1.5 + .5, 0, 1); if (c.drift) acc = Math.max(acc, drive * 9 * Math.max(0, 1 - v / 34)); } }
-  { const cap = mu * (c.drift ? 14 : 6.3) * Math.pow(pf.grip * (pf.trac ? 1 + (pf.wet - 1) * clamp((1 - mu) / .42, 0, 1) : 1), 1.6) * (pf.trac ? pf.trac + (pf.trac0 - pf.trac) * clamp((1 - mu) / .42, 0, 1) : c.drv === 'a' ? 1.25 : c.drv === 'f' ? .93 : 1) * (1 + vf * vf * 2e-5); c.wheelspin = 0; if (acc > cap && vf > -.5) { c.wheelspin = (acc - cap) / cap; acc = c.drift ? cap : putDown(acc, cap, c.drv); } }   // tyres can only put down so much
+  if (inp.throttle > 0) { if (vf < -.5) acc += P.brake * inp.throttle; else { const v = Math.max(0, vf); acc += drive * pf.accK * c.skill * pf.wk * (1 + pf.wg * c.boost) / Math.max(v, 8.5) * clamp((pf.vg * c.skill - v) / 1.5 + .5, 0, 1); if (c.drift) acc = Math.max(acc, SLIDES(c) ? drive * (11 + 3 * clamp((pf.whp || 250) / 350, 0, 1)) * Math.max(0, 1 - v / 46) : drive * 9 * Math.max(0, 1 - v / 34)); } } c.engA = acc;
+  { const cap = mu * (c.drift ? 14 : 6.3) * Math.pow(pf.grip * (pf.trac ? 1 + (pf.wet - 1) * clamp((1 - mu) / .42, 0, 1) : 1), 1.6) * (pf.trac ? pf.trac + (pf.trac0 - pf.trac) * clamp((1 - mu) / .42, 0, 1) : c.drv === 'a' ? 1.25 : c.drv === 'f' ? .93 : 1) * (1 + vf * vf * 2e-5); c.wheelspin = 0; if (acc > cap && vf > -.5) { c.wheelspin = (acc - cap) / cap; acc = c.drift ? cap : putDown(acc, cap, c.drv); } } c.engB = acc;   // tires can only put down so much
   if (nitroOn) acc += 5.5 * Math.max(0, 1 - vf / (T + 14));
   if (c.boostT > 0) { c.boostT -= dt; acc += 7 * Math.max(0, 1 - vf / (T + 9)); }
   if (c.slingT > 0) acc += SLING.acc * Math.max(0, 1 - vf / (T + 16));
@@ -6933,8 +6957,8 @@ function physics(c, inp, dt) {
   const slip = sp > 1.5 ? Math.atan2(vl, Math.max(1, asp)) : 0;
   c.slip = slip;
   if (!c.drift && vf > 12 && c.drv === 'r') {   // only rear drive slides. Front and all-wheel drive use the hand brake to turn in
-    const EZ = c.isPlayer && SLIDES(c), bend_ = EZ ? curv[WI(c.idx + Math.round(sp * .4 / DS))] : 0; c.pushT = EZ && inp.throttle > .7 && Math.abs(inp.steer) > .6 && Math.abs(bend_) > .004 && bend_ * inp.steer > 0 ? (c.pushT || 0) + dt : 0;   // turning in hard on the gas breaks it loose without the hand brake
-    if ((inp.hand || c.kick > 0 && SLIDES(c)) && (Math.abs(inp.steer) > (EZ ? .05 : pf.setup === 'drift' ? .15 : .25) || EZ && Math.abs(bend_) > .004) || c.pushT > .3 && c.noDriftT <= 0) { c.pushT = 0; startDrift(c, Math.abs(inp.steer) > .05 ? Math.sign(inp.steer) : Math.sign(bend_)); c.w += c.driftDir * .5; }
+    const DS_ = SLIDES(c);
+    if ((inp.hand || c.kick > 0 && DS_) && Math.abs(inp.steer) > (pf.setup === 'drift' ? .12 : .25) || DS_ && slideIn(c, inp, dt, vf)) { const d = Math.sign(inp.steer); c.pushT = c.liftT = c.flick = 0; startDrift(c, d); if (!DS_) c.w += d * .5; }
     else if (Math.abs(slip) > .24 * pf.driftK * (pf.setup === 'drift' ? .7 : 1.15) && sp > 15 && c.noDriftT <= 0 && inp.steer * -Math.sign(slip) > .3) startDrift(c, -Math.sign(slip));
   }
   let targetW, resp, grip; const SL = c.drift && SLIDES(c);
@@ -6993,7 +7017,8 @@ function physics(c, inp, dt) {
   if (g > c.lastGear && inp.throttle > 0 && c.rpm > red * .78 && (g >= 4 || Math.random() < .75)) { c.backfire = .16; if (c.isPlayer && state === 'race') c.flames++; }   // 4th-6th always flame
   if (g > c.lastGear && !pf.manual && pf.turbo && c.isPlayer && gaugePsi(pf, c.boost) > 1) { Snd.vent(c, c.boost); c.boost *= .55; c.bovArm = false; }   // auto upshift lifts: pssh
   c.lastGear = g;
-  c.neut = !!inp.neutral; c.gear = vf < -.5 ? 0 : g;
+  c.neut = !!inp.neutral; c.gear = vf < -.5 || c === player && pf.manual && hIn === 7 && !hMiss ? 0 : g;   // the stick in reverse says R right away, not the last gear
+ 
   c.rpm = lerp(c.rpm, clamp(rpm, 800, red + 400), 1 - Math.exp(-12 * dt));
   if (c.isPlayer && asp > c.topSp && state === 'race') c.topSp = asp;
 }
@@ -7017,7 +7042,7 @@ function trackConstrain(c) {
       c.vx -= (hard ? 1.25 : 1.0) * vn * nx; c.vz -= (hard ? 1.25 : 1.0) * vn * nz;
       if (hard) { const keep = Math.max(.75, 1 - imp * .02); c.vx *= keep; c.vz *= keep; }
       const fwd = (Math.sin(c.a) * tx[i] + Math.cos(c.a) * tz[i]) >= 0 ? ang[i] : ang[i] + Math.PI;
-      c.a += wrapA(fwd - c.a) * Math.min(.5, imp * .03); c.w *= .6;
+      if (hard || !(c.drift && SLIDES(c))) { c.a += wrapA(fwd - c.a) * Math.min(.5, imp * .03); c.w *= .6; }   // a light scrape does not stop a slide
       if (!(c.isPlayer && SLIDES(c))) c.noDriftT = .6;
       if (imp > 2.5) {
         if (c.drift && !(imp < 11 && c.isPlayer && SLIDES(c))) { endDrift(c, false); }
@@ -7564,6 +7589,7 @@ function drawSpeedo(c, g = sctx) {
   g.font = 'italic 900 58px "Arial Black", Arial'; g.fillText(Math.round(sp), cx, cy + 14);
   g.font = '800 13px Arial'; g.fillStyle = '#8d93c4'; g.fillText(cfg.units === 'mph' ? 'MPH' : 'KM/H', cx, cy + 36);
   g.font = 'italic 900 22px "Arial Black", Arial'; g.fillStyle = (c.limiter || c.rpm > c.perf.rev * .9) ? '#ff3d8b' : '#2fd3ff'; g.fillText((c.neut ? 'N' : c.gear === 0 ? 'R' : String(c.gear)) + (c.perf.manual ? 'M' : ''), cx, cy + 70);
+  if (highB && c === player) { g.strokeStyle = '#3f8cff'; g.lineWidth = 2; g.beginPath(); g.arc(cx, cy - 58, 5.5, -Math.PI / 2, Math.PI / 2); g.closePath(); for (const y of [-4, 0, 4]) { g.moveTo(cx - 4, cy - 58 + y); g.lineTo(cx - 13, cy - 58 + y); } g.stroke(); }   // blue high beam light, like on a real dash
   g.font = '800 10px Arial'; g.fillStyle = '#8d93c4'; g.fillText('x1000 RPM', cx, cy - 40);
 }
 const bctx = $('boost').getContext('2d'); bctx.scale(2, 2);
@@ -7787,37 +7813,43 @@ bindSeg('optSound', v => { cfg.muted = v === 'off'; saveCfg(); Snd.setMuted(cfg.
 /*MUSIC>*/
 /* ================= music: the songs the user picked (2026-12-25), matched to the time of day, weather and Chinatown. Button on every screen, N key, Settings. Songs are game_models/music/NN.m4a ================= */
 const MUS = (() => {
-  const L = [["01", "Phonk ish", "HoliznaCC0", "t"], ["02", "Phonk Remix", "HoliznaCC0", "t"], ["03", "Night Drive (Trap Beat)", "AurosonMusic", "t"], ["04", "Urban Legends", "AurosonMusic", "t"], ["05", "Neon District", "AurosonMusic", "t"], ["06", "Propulsion", "Musca", "b"], ["09", "Gravity Breaks", "Soundwave Sphere", "b"], ["11", "Y am Jungle", "IrieMasDub", "b"], ["12", "Lion Skank (Raw Mix)", "IrieMasDub", "b"], ["13", "Galactic", "1000 Handz", "b"], ["14", "Midnight Circuit", "1000 Handz", "s"], ["15", "Night Drive", "1000 Handz", "s"], ["16", "Top Gun", "1000 Handz", "s"], ["17", "The Chase", "1000 Handz", "s"], ["18", "Clean Commit Highway", "Neon Husky", "s"], ["19", "Nightly Build Sprint", "Neon Husky", "s"], ["20", "Neon", "JMHBM", "s"], ["27", "Fat Caps", "Jason Shaw", "b"], ["28", "Electro Phoenix", "Play House", "b"], ["30", "Watch Your Dubstep", "Decktonic", "b"], ["45", "Trench Work", "Ketsa", "h"], ["46", "Dope Beatz", "Ketsa", "h"], ["47", "Funk You (Go Funk Yoself)", "Ketsa", "f"], ["48", "Dog Town Hustle", "Mr Smith", "f"], ["49", "Movement", "HoliznaCC0", "f"], ["51", "Pantheon", "HoliznaCC0", "t"], ["52", "Re Adusjtment", "HoliznaCC0", "t"], ["53", "ONLY HUMAN", "HoliznaCC0", "t"], ["54", "True Grit 1", "HoliznaCC0", "t"], ["55", "Trauma", "HoliznaCC0", "t"], ["56", "Dark Energy", "AurosonMusic", "t"], ["57", "Soul Trap", "Ketsa", "h"], ["58", "Overreach", "Ketsa", "t"], ["59", "Vision", "Ketsa", "t"], ["60", "Cheat Code", "1000 Handz", "t"], ["61", "Mood", "1000 Handz", "h"], ["62", "Labyrinth", "1000 Handz", "b"], ["63", "Renegade", "1000 Handz", "b"], ["64", "Dark Side", "1000 Handz", "b"], ["65", "36 Chambers", "1000 Handz", "b"], ["66", "Reps", "1000 Handz", "b"], ["67", "Incursion", "1000 Handz", "b"], ["68", "Recharge", "1000 Handz", "b"], ["69", "Starship (Horus Mix)", "IrieMasDub", "b"], ["74", "Dark Desires", "Soundwave Sphere", "b"], ["75", "Outrun", "JMHBM", "s"], ["76", "Cyberia", "JMHBM", "s"], ["77", "Velocity", "JMHBM", "s"], ["78", "Nightfall", "JMHBM", "s"], ["79", "Midnight", "JMHBM", "s"], ["80", "Rearview", "1000 Handz", "s"], ["81", "Future Nostalgia", "1000 Handz", "s"], ["82", "The Alchemist", "1000 Handz", "s"], ["83", "Upstream Drift", "Neon Husky", "s"], ["84", "Detached HEAD Pursuit", "Neon Husky", "s"], ["85", "Push to Origin", "Neon Husky", "s"], ["87", "Funk Trunk", "Ketsa", "f"], ["88", "West Coast", "Ketsa", "h"], ["89", "Who da Illest", "Ketsa", "h"], ["90", "On Dat Road", "Ketsa", "h"], ["91", "Rizz Biz", "Ketsa", "h"], ["92", "Doobie", "Ketsa", "h"], ["93", "Chi Town Funk", "Mr Smith", "f"], ["94", "Funkenstein", "Mr Smith", "f"], ["95", "Big Car Theft", "Jason Shaw", "f"], ["96", "Sk8board", "Jason Shaw", "f"], ["97", "Closed Off", "1000 Handz", "b"], ["98", "Statik", "1000 Handz", "b"], ["101", "Prestige", "Play House", "b"]], B = $('musBtn'); let A = null, C = L.map(() => 0), cur = -1, dir = 0, bad = 0, tried = 0, live = false, slot = 0, key = '', was = '', fade = 0;
+  const L = [["01", "Phonk ish", "HoliznaCC0", "t"], ["02", "Phonk Remix", "HoliznaCC0", "t"], ["03", "Night Drive (Trap Beat)", "AurosonMusic", "t"], ["04", "Urban Legends", "AurosonMusic", "t"], ["05", "Neon District", "AurosonMusic", "t"], ["06", "Propulsion", "Musca", "b"], ["09", "Gravity Breaks", "Soundwave Sphere", "b"], ["11", "Y am Jungle", "IrieMasDub", "b"], ["12", "Lion Skank (Raw Mix)", "IrieMasDub", "b"], ["13", "Galactic", "1000 Handz", "b"], ["14", "Midnight Circuit", "1000 Handz", "s"], ["15", "Night Drive", "1000 Handz", "s"], ["16", "Top Gun", "1000 Handz", "s"], ["17", "The Chase", "1000 Handz", "s"], ["18", "Clean Commit Highway", "Neon Husky", "s"], ["19", "Nightly Build Sprint", "Neon Husky", "s"], ["20", "Neon", "JMHBM", "s"], ["27", "Fat Caps", "Jason Shaw", "b"], ["28", "Electro Phoenix", "Play House", "b"], ["30", "Watch Your Dubstep", "Decktonic", "b"], ["45", "Trench Work", "Ketsa", "h"], ["46", "Dope Beatz", "Ketsa", "h"], ["47", "Funk You (Go Funk Yoself)", "Ketsa", "f"], ["48", "Dog Town Hustle", "Mr Smith", "f"], ["49", "Movement", "HoliznaCC0", "f"], ["51", "Pantheon", "HoliznaCC0", "t"], ["52", "Re Adusjtment", "HoliznaCC0", "t"], ["53", "ONLY HUMAN", "HoliznaCC0", "t"], ["54", "True Grit 1", "HoliznaCC0", "t"], ["55", "Trauma", "HoliznaCC0", "t"], ["56", "Dark Energy", "AurosonMusic", "t"], ["57", "Soul Trap", "Ketsa", "h"], ["58", "Overreach", "Ketsa", "t"], ["59", "Vision", "Ketsa", "t"], ["60", "Cheat Code", "1000 Handz", "t"], ["61", "Mood", "1000 Handz", "h"], ["62", "Labyrinth", "1000 Handz", "b"], ["63", "Renegade", "1000 Handz", "b"], ["64", "Dark Side", "1000 Handz", "b"], ["65", "36 Chambers", "1000 Handz", "b"], ["66", "Reps", "1000 Handz", "b"], ["67", "Incursion", "1000 Handz", "b"], ["68", "Recharge", "1000 Handz", "b"], ["69", "Starship (Horus Mix)", "IrieMasDub", "b"], ["74", "Dark Desires", "Soundwave Sphere", "b"], ["75", "Outrun", "JMHBM", "s"], ["76", "Cyberia", "JMHBM", "s"], ["77", "Velocity", "JMHBM", "s"], ["78", "Nightfall", "JMHBM", "s"], ["79", "Midnight", "JMHBM", "s"], ["80", "Rearview", "1000 Handz", "s"], ["81", "Future Nostalgia", "1000 Handz", "s"], ["82", "The Alchemist", "1000 Handz", "s"], ["83", "Upstream Drift", "Neon Husky", "s"], ["84", "Detached HEAD Pursuit", "Neon Husky", "s"], ["85", "Push to Origin", "Neon Husky", "s"], ["87", "Funk Trunk", "Ketsa", "f"], ["88", "West Coast", "Ketsa", "h"], ["89", "Who da Illest", "Ketsa", "h"], ["90", "On Dat Road", "Ketsa", "h"], ["91", "Rizz Biz", "Ketsa", "h"], ["92", "Doobie", "Ketsa", "h"], ["93", "Chi Town Funk", "Mr Smith", "f"], ["94", "Funkenstein", "Mr Smith", "f"], ["95", "Big Car Theft", "Jason Shaw", "f"], ["96", "Sk8board", "Jason Shaw", "f"], ["97", "Closed Off", "1000 Handz", "b"], ["98", "Statik", "1000 Handz", "b"], ["101", "Prestige", "Play House", "b"]], B = $('musBtn'); let A = null, C = L.map(() => 0), cur = -1, dir = 0, bad = 0, tried = 0, live = false, slot = 0, key = '', was = '', fade = 0, her = null, herT = 0, item = null, shut = false, hint = false; const HERS = L.findIndex(s => s[0] === '93');   // Rosie's own song (user, 2027-01-01: "a special kind of fun music thats playing while akiko is talking to you")
   const on = () => cfg.music !== false, load = () => { try { const o = JSON.parse(sessionStorage.pnwmus || 'null'); if (o && o.C && o.C.length === L.length) { C = o.C; slot = o.slot; key = o.key; return o; } } catch (e) {} return null; };
-  const save = () => { try { sessionStorage.pnwmus = JSON.stringify({ C, cur, slot, key, t: A ? A.currentTime : 0 }); } catch (e) {} };
+  const save = () => { try { sessionStorage.pnwmus = JSON.stringify({ C, cur: her ? her.cur : cur, slot, key, t: A ? A.currentTime : 0, go: !!(A && !A.paused) }); } catch (e) {} };
   const show = () => { for (const b of [B, $('musBtn2')]) { b.textContent = on() ? '\u266B ON' : '\u266B OFF'; b.classList.toggle('off', !on()); b.setAttribute('aria-label', on() ? 'Turn music off' : 'Turn music on'); } setSeg('optMusic', on() ? 'on' : 'off'); const n = $('musNow'); if (n) n.textContent = on() && cur >= 0 ? L[cur][1] + ' \u00b7 ' + L[cur][2] : ''; };
-  const vol = () => { if (A) A.volume = .34; };
-  const start = (say = true, at = 0) => { if (!A) return; clearInterval(fade); const s = L[cur]; A.src = MODEL_DIRS[dir] + 'music/' + s[0] + '.m4a'; vol(); if (at) A.addEventListener('loadedmetadata', () => { A.currentTime = Math.min(at, A.duration - 2); }, { once: true }); const p = A.play(); if (p) p.then(() => { bad = tried = 0; if (say) toast('\u266B ' + s[1] + ' \u00b7 ' + s[2]); }).catch(() => {}); show(); save(); };
+  const vol = () => { if (A) A.volume = her ? .26 : .34; };
+  const start = (say = true, at = 0) => { if (!A) return; clearInterval(fade); const s = L[cur]; A.src = MODEL_DIRS[dir] + 'music/' + s[0] + '.m4a'; vol(); if (at) A.addEventListener('loadedmetadata', () => { A.currentTime = Math.min(at, A.duration - 2); }, { once: true }); const p = A.play(); if (p) p.then(() => { bad = tried = 0; shut = false; if (say) toast('\u266B ' + s[1] + ' \u00b7 ' + s[2]); }).catch(e => { if (e && e.name === 'NotAllowedError') shut = true; }); show(); save(); };
   /* styles: f funk, h laid-back hip-hop, s synth, t trap and phonk, b breaks, dub and electro. The mood (user: "okay cool do that"): Chinatown = h; rain or snow = mostly t; day = f, night = s. Every fourth song comes from another style */
   const mood = () => { const d = todLamps > .5 ? 's' : 'f'; return state === 'walk' ? 'h' : WX.kind === 'rain' || WX.kind === 'snow' ? 't' + d : d; };
   const fits = (i, m) => m === 'f' ? L[i][3] === 'f' || L[i][3] === 'h' : m === 'h' ? L[i][3] === 'h' : m.includes(L[i][3]);
   const pick = () => {   // the least played songs of the wanted style first, so a style goes all the way round before a song repeats
-    const m = key = mood(), n = slot++ % 4, all = L.map((_, i) => i); let P = n === 3 ? all.filter(i => !fits(i, m)) : all.filter(i => fits(i, m.length > 1 ? (n === 1 ? m[1] : 't') : m)); if (P.length > 1) P = P.filter(i => i !== cur); const lo = Math.min(...P.map(i => C[i])); P = P.filter(i => C[i] === lo); cur = P[Math.floor(Math.random() * P.length)]; C[cur]++;
+    const m = key = mood(), n = slot++ % 4, all = L.map((_, i) => i).filter(i => i !== HERS); let P = n === 3 ? all.filter(i => !fits(i, m)) : all.filter(i => fits(i, m.length > 1 ? (n === 1 ? m[1] : 't') : m)); if (P.length > 1) P = P.filter(i => i !== cur); const lo = Math.min(...P.map(i => C[i])); P = P.filter(i => C[i] === lo); cur = P[Math.floor(Math.random() * P.length)]; C[cur]++;
   };
-  const next = () => { if (!A) return go(); pick(); start(); };
+  const next = () => { if (!A) return go(); if (her) return start(false); pick(); start(); };
+  /* her song comes in when she talks and the other one waits. It stops at a worried line, after a while without her, and when the scene is over */
+  const swap = on => { if (!A || A.paused || HERS < 0 || !!her === on) return; clearInterval(fade); let k = 1; fade = setInterval(() => { k -= .1; if (k > 0) { A.volume = .34 * k; return; } clearInterval(fade); if (A.paused) return vol(); if (on) { her = { cur, t: A.currentTime }; cur = HERS; start(false, herT); } else if (her) { herT = A.currentTime; const o = her; her = null; cur = o.cur; start(false, o.t); } }, 45); };
+  let away = 0; const scene = () => { const c = state === 'story' && ST ? ST.cur : null; if (state !== 'story') { if (her) swap(false); item = null; return; } if (!c || c === item) return; item = c; if (c.k === 'say' && c.who === 'Rosie') { away = 0; swap(c.mood !== 'worried'); } else if (her && (++away > 6 || c.k === 'bg')) swap(false); };
+  /* a wheel or a controller is a touch too. A race loads a fresh page, and after that the music used to wait for a click or a key that a wheel player never gives */
+  const pads = () => { let hit = false; try { for (const g of navigator.getGamepads ? navigator.getGamepads() : []) if (g && g.buttons.some(b => b.pressed)) hit = true; } catch (e) { } if (!hit || A && !A.paused) return; live = true; go(); if (shut && !hint && on() && !cfg.muted) { hint = true; toast('Click the screen once to start the music'); } };
+  setInterval(() => { scene(); pads(); }, 150);
   setInterval(() => {   // a race starts or you get to Chinatown and the song doesn't suit it: fade into one that does. The menu never cuts a song off
     const w = state === 'countdown' || state === 'race' ? 'race' : state; if (w === was || state === 'paused' || state === 'loading') return; if (w !== 'race' && w !== 'walk') { was = w; return; } if (!A || A.paused || !on() || cfg.muted) return; was = w; const m = mood(); if (m === key || fits(cur, m)) return; key = m; slot = 0; clearInterval(fade); let k = 1; fade = setInterval(() => { k -= .08; if (k > 0) A.volume = .34 * k; else { clearInterval(fade); if (!A.paused) next(); else vol(); } }, 90);
   }, 400);
   function go() {   // only after the player has touched something, and never when all sound is off
     if (!on() || cfg.muted || !live) return;
-    if (A) { if (A.paused && !document.hidden) A.play().catch(() => {}); return; }
+    if (A) { if (A.paused && !document.hidden) A.play().then(() => { shut = false; }).catch(e => { if (e && e.name === 'NotAllowedError') shut = true; }); return; }
     A = new Audio(); A.preload = 'auto'; A.onended = next; A.onerror = () => { if (++tried < MODEL_DIRS.length && !bad) { dir = (dir + 1) % MODEL_DIRS.length; return start(false); } if (++bad < 3) next(); };
     const o = load(); if (o && o.cur >= 0) { cur = o.cur; start(false, o.t); } else { pick(); start(); }
   }
   const sync = () => { show(); if (!on() || cfg.muted) { if (A) { save(); A.pause(); } } else go(); };
   const set = v => { cfg.music = v; saveCfg(); live = true; sync(); toast(v ? 'Music on' : 'Music off'); };
   const wake = e => { if (e.isTrusted === false && !window.__musTest) return; if (!live) { live = true; } go(); };
-  for (const t of ['pointerup', 'keydown']) addEventListener(t, wake);
+  for (const t of ['pointerup', 'keydown']) addEventListener(t, wake, true); { const o = load(); if (o && o.go) setTimeout(() => { live = true; go(); }, 300); }   // it was playing before this page loaded: carry on
   document.addEventListener('visibilitychange', () => { if (A) document.hidden ? (save(), A.pause()) : sync(); }); addEventListener('pagehide', save);
   $('musBtn2').onclick = B.onclick = e => { e.stopPropagation(); set(!on()); e.currentTarget.blur(); };
   addEventListener('keydown', e => { if (e.repeat || /INPUT|TEXTAREA/.test((document.activeElement || {}).tagName || '')) return; if (e.code === 'KeyN') set(!on()); });
   bindSeg('optMusic', v => set(v === 'on')); $('musNext').onclick = () => { live = true; if (!on()) return set(true); next(); };
-  show(); return { set, next, sync, on, get now() { return A && { src: A.src, paused: A.paused, t: A.currentTime, err: A.error && A.error.code, song: cur >= 0 && L[cur][1], style: cur >= 0 && L[cur][3], mood: mood() }; }, wake: () => { live = true; go(); } };
+  show(); return { set, next, sync, on, get now() { return A && { src: A.src, paused: A.paused, t: A.currentTime, err: A.error && A.error.code, song: cur >= 0 && L[cur][1], her: !!her, shut, style: cur >= 0 && L[cur][3], mood: mood() }; }, wake: () => { live = true; go(); } };
 })();
 window.__mus = MUS;
 /*<MUSIC*/
@@ -7848,7 +7880,7 @@ const FFB = (() => {
   const sm = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
   const tire = u => { const a = Math.abs(u); return Math.sign(u) * (a < .8 ? Math.sin(a / .8 * Math.PI / 2) : 1 - .45 * sm(.8, 1.7, a)); };   // u 1 = all the grip there is. Heaviest at .8, so the wheel tells you before the car does
   function aim(c) {   // where the front wheels want to point in a slide, as steering. This is also the steering that holds the slide in this game, so letting go catches it
-    if (c.drift) { const b = c.driftAngle || 0; return -(c.driftDir || 1) * (SLIDES(c) ? clamp((b - .25) * .75, 0, .34) : clamp(b * .9, 0, .5)); }
+    if (c.drift) { const b = c.driftAngle || 0; return -(c.driftDir || 1) * (SLIDES(c) ? clamp((Math.atan(Math.tan(Math.min(b, 1.3)) - (c.driftDir || 1) * 1.22 * (c.w || 0) / Math.max(4, Math.hypot(c.vx, c.vz) * Math.cos(Math.min(b, 1.3))))) * 1.08, -.5, 1) : clamp(b * .9, 0, .5)); }
     return clamp(wrapA(Math.atan2(c.vx, c.vz) - c.a) / .55, -.6, .6);
   }
   function mix(c, dt, st = +(c.inp && c.inp.steer) || 0) {
@@ -7894,16 +7926,19 @@ const FFB = (() => {
 /*PICK>*/
 /* ================= picking a track (user, 2026-12-31) =================
    Which roads each mode offers, the SELECTED TRACK card, and the three-card picker behind it. Moving clips: game_models/clips_N.js, still pictures: game_models/thumbs.js, outlines and tags: TINFO (made by menu/record.py). */
-const COURSE = t => /^Drift/.test(t.group), trackOK = (t, m) => t.id === 'midnight' ? m === 'quick' || m === 'split' : COURSE(t) ? m === 'drift' : t.group === 'Drag' || m === 'drag' ? t.group === 'Drag' && m === 'drag' : m !== 'drift' || t.group !== 'Highway' && t.group !== 'Oval';
+const COURSE = t => /^Drift/.test(t.group), FAST = t => t.group === 'High Speed Runs', trackOK = (t, m) => t.id === 'midnight' ? m === 'quick' || m === 'split' : COURSE(t) ? m === 'drift' : t.group === 'Drag' || m === 'drag' ? t.group === 'Drag' && m === 'drag' : m !== 'drift' || !FAST(t) && t.group !== 'Oval';
 if (cfg.track !== TRK.id) { cfg.track = TRK.id; saveCfg(); }
 const TS = (() => {
   const $c = $('trkCard'), P = $('tpick'), row = $('tpRow'), CLIPS = {}, THUMB = { d: null, s: null, n: null }, UP = { afternoon: 'd', morning: 'd', sunset: 's', midnight: 'n', sunrise: 's' }, TODS = [['random', 'RANDOM'], ['afternoon', 'DAY'], ['sunset', 'SUNSET'], ['midnight', 'NIGHT']];
-  const KIND = g => COURSE({ group: g }) ? 'DRIFT COURSE' : /^Touge/.test(g) ? 'MOUNTAIN PASS' : { Drag: 'DRAG STRIP', Circuit: 'CIRCUIT', Oval: 'SPEEDWAY', Highway: 'FREEWAY', 'City sprint': 'CITY STREETS', 'Expressway: Japan': 'EXPRESSWAY', Special: 'ISLAND ROAD' }[g] || 'ROAD';
+  const KIND = g => COURSE({ group: g }) ? 'DRIFT COURSE' : /^Touge/.test(g) ? 'MOUNTAIN PASS' : { Drag: 'DRAG STRIP', Circuit: 'CIRCUIT', Oval: 'SPEEDWAY', 'High Speed Runs': 'FREEWAY', 'City sprint': 'CITY STREETS', 'Expressway: Japan': 'EXPRESSWAY', Special: 'ISLAND ROAD' }[g] || 'ROAD';
   const TT = { quick: ['DOWNHILL', 'HAIRPINS'], drift: ['TWISTY TOP PART', 'HAIRPINS'] }, mi = t => (t.id === 'tantalus' && mode_() === 'drift' ? 1.6 : t.mi).toFixed(1), tg = t => t.id === 'tantalus' ? TT[mode_()] || TT.quick : inf(t.id).t || [KIND(t.group)];   // Tantalus: the whole way down in a race, the twisty top in Drift mode
   const inf = id => TINFO[id] || {}, svg = id => { const o = inf(id); return o.p ? `<svg viewBox="-6 -6 112 112"><path class="trkline" d="${o.p}"/></svg>` : ''; };
-  let L = [], at = 0, cards = new Map(), rnd = 'd', open = false, tok = 0, settle = 0;
+  let L = [], at = 0, fast = false, cards = new Map(), rnd = 'd', open = false, tok = 0, settle = 0;
   const mode_ = () => menuMode, todKey = () => UP[cfg.tod] || rnd;
   const list = m => { const A = TRACKS.filter(t => trackOK(t, m)); return m === 'drift' ? A.filter(COURSE).concat(A.filter(t => t.id === 'tantalus'), A.filter(t => !COURSE(t) && t.id !== 'tantalus')) : A; };
+  const split = A => A.some(FAST) && !A.every(FAST), part = A => split(A) ? A.filter(t => FAST(t) === fast) : A;   // the long freeway runs have a list of their own (user, 2027-01-01)
+  function cat(f) { if (!open || f === fast || !split(list(mode_()))) return; fast = f; L = part(list(mode_())); at = Math.max(0, L.findIndex(t => t.id === sel())); cards.forEach(e => e.remove()); cards.clear(); cats(); lay(); FFB.click(); }
+  function cats() { const on = split(list(mode_())); $('tpCat').classList.toggle('gone', !on); for (const b of $('tpCat').children) b.classList.toggle('on', (b.dataset.c === '1') === fast); }
   function sel(m = mode_()) {   // the road this mode will use
     if (m === 'drag') return cfg.dgAt || 'kentdrag';
     if (m === 'online' && NET.role) return TRK.id; const by = cfg.trkBy || {}, ok = id => { const t = TRACKS.find(x => x.id === id); return t && trackOK(t, m); };
@@ -7931,7 +7966,7 @@ const TS = (() => {
   const put = (e, d) => { const a = Math.abs(d); e.classList.toggle('mid', !d); e.style.transform = `translate(-50%,-50%) translateX(${Math.sign(d) * (a === 1 ? 92 : a === 2 ? 175 : a * 88)}%) scale(${d ? .76 : 1})`; e.style.filter = d ? 'brightness(.55) saturate(.8)' : 'none'; e.style.opacity = a > 1 ? 0 : 1; };
   function lay() {
     $('tpTod').style.visibility = L[at] && L[at].id === 'midnight' ? 'hidden' : '';   // that one is always at midnight
-    const want = new Map(); for (let d = -2; d <= 2; d++) if (L.length > 4 || Math.abs(d) < 2) want.set((at + d + L.length * 2) % L.length, d);
+    const want = new Map(); for (let d = -2; d <= 2; d++) if (L.length > 4 || Math.abs(d) < 2) want.set((at + d + L.length * 2) % L.length, d); want.set(at, 0);
     for (const [i, e] of cards) if (!want.has(i)) { e.remove(); cards.delete(i); }
     for (const [i, d] of want) { let e = cards.get(i); if (!e) { e = make(i); put(e, d); row.appendChild(e); cards.set(i, e); } put(e, d); }
     $('tpMode').textContent = { quick: 'RACE', drift: 'DRIFT', split: 'SPLIT-SCREEN', online: 'ONLINE' }[mode_()] || ''; clearTimeout(settle); for (const v of row.querySelectorAll('video')) if (!v.closest('.mid')) v.remove(); settle = setTimeout(play, 240);
@@ -7943,7 +7978,7 @@ const TS = (() => {
   }
   function move(d) { if (!open || !L.length) return; at = (at + d + L.length) % L.length; lay(); FFB.click(); }
   function show() {
-    if (NET.role && NET.role !== 'host') { toast('The host picks the track'); return; } L = list(mode_()); at = Math.max(0, L.findIndex(t => t.id === sel())); open = true; cards.forEach(e => e.remove()); cards.clear(); P.classList.remove('hidden'); $('menu').classList.add('picking'); pills($('tpTod')); W.arm = false; W.t = performance.now() + 250; lay(); padFocus(null);
+    if (NET.role && NET.role !== 'host') { toast('The host picks the track'); return; } L = list(mode_()); fast = split(L) && FAST(TRACKS.find(t => t.id === sel())); L = part(L); at = Math.max(0, L.findIndex(t => t.id === sel())); open = true; cats(); cards.forEach(e => e.remove()); cards.clear(); P.classList.remove('hidden'); $('menu').classList.add('picking'); pills($('tpTod')); W.arm = false; W.t = performance.now() + 250; lay(); padFocus(null);
   }
   function close() { if (!open) return; open = false; tok++; clearTimeout(settle); cards.forEach(e => e.remove()); cards.clear(); P.classList.add('hidden'); $('menu').classList.remove('picking'); draw(); }
   function load(id, go) {   // another road means loading the page again
@@ -7960,15 +7995,16 @@ const TS = (() => {
   function wheel(gp, map) { if (!open || !gp || !map || !map.left || map.left.a == null) return; const v = (gp.axes[map.left.a] || 0) * (map.left.act || -1), a = Math.abs(v), t = performance.now(); if (a < TURN * .6) { W.arm = true; return; } if (a < TURN || !W.arm || t < W.t) return; W.t = t + 300; move(v > 0 ? -1 : 1); }
   let rep = 0; function pad(now, hit) {
     const t = performance.now(), l = now.l || now.lb, r = now.r || now.rb, f = hit('l') || hit('lb') || hit('r') || hit('rb'); if (f || (l || r) && t > rep) { rep = t + (f ? 450 : 200); move(l ? -1 : 1); }
-    if (hit('u') || hit('d')) { const k = Math.max(0, TODS.findIndex(x => x[0] === cfg.tod)); setTod(TODS[(k + (now.u ? 3 : 1)) % 4][0]); } if (hit('a')) confirm_(); else if (hit('b')) close(); else if (hit('st')) confirm_(true);
+    if (hit('u') || hit('d')) { const k = Math.max(0, TODS.findIndex(x => x[0] === cfg.tod)); setTod(TODS[(k + (now.u ? 3 : 1)) % 4][0]); } if (hit('y')) cat(!fast); if (hit('a')) confirm_(); else if (hit('b')) close(); else if (hit('st')) confirm_(true);
   }
   $c.addEventListener('click', show); for (const x of ['trkTod', 'tpTod']) $(x).addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) { setTod(b.dataset.t); b.blur(); } });
   row.addEventListener('click', e => { const c = e.target.closest('.tc'); if (!c) return; const d = +c.dataset.i - at; if (!d) confirm_(); else move(Math.abs(d) > 2 ? -Math.sign(d) : Math.sign(d)); });
   { let x0 = null; P.addEventListener('pointerdown', e => e.stopPropagation()); row.addEventListener('pointerdown', e => { x0 = e.clientX; }); row.addEventListener('pointerup', e => { const d = e.clientX - x0; if (x0 != null && Math.abs(d) > 45) { move(d > 0 ? -1 : 1); const eat = q => { q.stopPropagation(); }; row.addEventListener('click', eat, { capture: true, once: true }); setTimeout(() => row.removeEventListener('click', eat, true), 60); } x0 = null; }); }
-  if (isPhone) { $('tpNav').querySelector('span').textContent = 'SWIPE'; $('tpOK').textContent = 'CONFIRM TRACK'; }
+  if (isPhone) { $('tpCat').querySelector('i').remove(); $('tpNav').querySelector('span').textContent = 'SWIPE'; $('tpOK').textContent = 'CONFIRM TRACK'; }
+  $('tpCat').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b) { cat(b.dataset.c === '1'); b.blur(); } });
   $('tpL').addEventListener('click', () => move(-1)); $('tpR').addEventListener('click', () => move(1)); $('tpOK').addEventListener('click', () => confirm_()); $('tpBack').addEventListener('click', close);
-  addEventListener('keydown', e => { if (!open || !$('settings').classList.contains('hidden') || !$('garage').classList.contains('hidden')) return; const k = e.code, L_ = k === 'ArrowLeft' || k === 'KeyA', R = k === 'ArrowRight' || k === 'KeyD'; if (!L_ && !R && !['Enter', 'Escape', 'Space', 'ArrowUp', 'ArrowDown'].includes(k)) return; e.preventDefault(); e.stopImmediatePropagation(); if (L_ || R) move(L_ ? -1 : 1); else if (k === 'Escape') close(); else if (/Arrow/.test(k)) { const i = Math.max(0, TODS.findIndex(x => x[0] === cfg.tod)); setTod(TODS[(i + (k === 'ArrowUp' ? 3 : 1)) % 4][0]); } else if (!e.repeat) confirm_(); }, true);
-  return { sel, list, draw, show, close, move, load, need, boot, wheel, pad, confirm: confirm_, get open() { return open; }, get at() { return L[at] && L[at].id; } };
+  addEventListener('keydown', e => { if (!open || !$('settings').classList.contains('hidden') || !$('garage').classList.contains('hidden')) return; const k = e.code, L_ = k === 'ArrowLeft' || k === 'KeyA', R = k === 'ArrowRight' || k === 'KeyD'; if (!L_ && !R && !['Enter', 'Escape', 'Space', 'ArrowUp', 'ArrowDown', 'Tab'].includes(k)) return; e.preventDefault(); e.stopImmediatePropagation(); if (L_ || R) move(L_ ? -1 : 1); else if (k === 'Tab') cat(!fast); else if (k === 'Escape') close(); else if (/Arrow/.test(k)) { const i = Math.max(0, TODS.findIndex(x => x[0] === cfg.tod)); setTod(TODS[(i + (k === 'ArrowUp' ? 3 : 1)) % 4][0]); } else if (!e.repeat) confirm_(); }, true);
+  return { sel, list, cat, draw, show, close, move, load, need, boot, wheel, pad, confirm: confirm_, get open() { return open; }, get at() { return L[at] && L[at].id; } };
 })();
 /* ================= drift cars stay in Drift mode (user, 2026-12-31: "ok block it on the normal roads") =================
    Everywhere else a drift-tuned car has to be swapped or set back to Grip first. In Drift mode the drift car is suggested, but any car may stay. */
@@ -8006,6 +8042,7 @@ let menuMode = MODES.includes(cfg.menuMode) ? cfg.menuMode : 'quick';
 if (isTouch && menuMode === 'split') menuMode = 'quick';
 if (isTouch) $('modeSplit').classList.add('hidden');
 function setMenuMode(m) {
+  if (m !== menuMode) mapBig = false;
   menuMode = m; cfg.menuMode = m; saveCfg(); { const k = m === 'career' ? 'garage_career' : 'garage'; if (k !== GK) { saveG(); loadGarage(k); } }
   document.querySelectorAll('#mModes .mode').forEach(b => b.classList.toggle('on', b.dataset.m === m));
   const [t, d] = MODE_INFO[m], soon = false, car = m === 'career', lotM = m === 'meet';
@@ -8171,7 +8208,7 @@ function renderGarage() {
     h += drf ? '<div class="pd">Front camber: how far it steers into a slide. Front toe: how fast it starts and changes direction. Rear camber: drive. Rear toe: how calm the back is. Lower = more grip.</div>' : '<div class="pd">More negative camber = more corner grip, a bit less braking (best around -3). Front toe-out = sharper turn-in. Rear toe-out = easier to start drifts, toe-in = more stable. Lower = more grip.</div>';
   } else if (gTab === 'Controls') {
     h += `<div class="row"><label>Transmission</label><div class="seg" id="gTrans"><button data-v="auto" class="${cfg.trans === 'auto' ? 'on' : ''}">Automatic</button><button data-v="manual" class="${cfg.trans === 'manual' ? 'on' : ''}">Manual</button></div></div>`;
-    h += '<div class="pd">Manual: E / Q shift up / down, or LB / RB on a controller, or your wheel\'s paddles or H-shifter.</div>';
+    h += '<div class="pd">Manual: E / Q shift up / down, or LB / RB on a controller, or your wheel\'s paddles or H-shifter. With a gear stick the left paddle turns the high beams on and off.</div>';
     h += `<button class="btn" id="wizBtn">Controller / wheel setup</button>`;
     h += accountBox();
     if (!G.ownerOK) h += `<div class="row" style="margin-top:12px"><label>Owner mode</label><div class="seg"><input id="ownCode" type="password" placeholder="owner code" autocomplete="off" style="font:700 13px Arial;padding:7px;width:160px;background:#161a39;color:#fff;border:2px solid #2a3166"><button data-owncode="1">Unlock</button></div></div>`;
@@ -8284,7 +8321,7 @@ setInterval(() => {
   if (changed) { saveG(); if (state === 'menu') rebuildPlayerModel(); if (!$('garage').classList.contains('hidden')) renderGarage(); }
 }, 1000);
 /* ---- controller / wheel setup (user, 2026-12-30): press Bind, then move or press the thing. Every axis and button is listened to at once ---- */
-const WIZ = [['left', 'Steer left'], ['right', 'Steer right'], ['gas', 'Gas'], ['brake', 'Brake'], ['clutch', 'Clutch (for the gear stick)'], ['up', 'Shift up (right paddle)'], ['down', 'Shift down (left paddle)'], ['hand', 'Handbrake'], ['start', 'Pause / menu'], ['nitro', 'Nitro'], ['reset', 'Put car back on the road']], WIZG = [1, 2, 3, 4, 5, 6].map(n => ['g' + n, 'Gear ' + n]).concat([['g7', 'Reverse']]);
+const WIZ = [['left', 'Steer left'], ['right', 'Steer right'], ['gas', 'Gas'], ['brake', 'Brake'], ['clutch', 'Clutch (for the gear stick)'], ['up', 'Shift up (right paddle)'], ['down', 'Left paddle (shift down, or high beams with a gear stick)'], ['hand', 'Handbrake'], ['start', 'Pause / menu'], ['nitro', 'Nitro'], ['reset', 'Put car back on the road']], WIZG = [1, 2, 3, 4, 5, 6].map(n => ['g' + n, 'Gear ' + n]).concat([['g7', 'Reverse']]);
 const esc = t => String(t).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
 let wiz = null;   // { pad: which one, back: where to go after, on: the action being set }
 const wizPads = () => navigator.getGamepads ? [...navigator.getGamepads()].filter(Boolean) : [];
@@ -8300,23 +8337,34 @@ function wizShow(msg) {
   $('wizMsg').textContent = msg || (!g ? 'Plug in your wheel or controller, then press any button on it.' : own ? 'Your own setup is on. Only what is listed here does anything while you drive.' : 'Default setup. Press Bind next to anything that is wrong, with your feet off the pedals.');
   const row = ([k, n]) => { const x = m[k], on = wiz.on && wiz.on.k === k; return `<div class="wr${on ? ' on' : ''}" data-k="${k}"><span>${n}</span><i>${on ? 'Move or press it now' : !x ? 'Not set' : x.b != null ? 'Button ' + x.b : `Axis ${x.a}, ${sgn(x.rest)} to ${sgn(x.act)}`}</i><u><em></em></u><button class="pbtn${on ? ' alt' : ''}" data-bind="${k}" ${g ? '' : 'disabled'}>${on ? 'Cancel' : 'Bind'}</button></div>`; };
   const op = !!$('wizTab').querySelector('details[open]') || !!wiz.on && /^g\d/.test(wiz.on.k);
-  $('wizTab').innerHTML = WIZ.map(row).join('') + `<details ${op ? 'open' : ''}><summary>H-shifter gears</summary>${WIZG.map(row).join('')}</details>`;
+  const wh = g && isWheel(g), all = wiz.on && wiz.on.all;
+  $('wizTab').innerHTML = (wh ? `<div class="wgear"><b>GEAR STICK</b><button class="pbtn${all ? ' alt' : ''}" id="wizAll">${all ? 'Stop' : 'Set all gears'}</button><span id="wizSee"></span></div>${WIZG.map(row).join('')}<div class="wgear"><b>WHEEL AND PEDALS</b></div>` : '') + WIZ.map(row).join('') + (wh ? '' : `<details ${op ? 'open' : ''}><summary>H-shifter gears</summary>${WIZG.map(row).join('')}</details>`);
   $('wizReset').disabled = !own; $('wizLockBox').classList.toggle('hidden', !g || !rawPad(g)); if (g) { const v = wheelLock(g); $('wizLock').value = v; $('wizLockV').textContent = Math.round(v * 100) + '%'; }
 }
 function wizBind(k) {
   const g = wizPad(); if (!g) return; if (wiz.on && wiz.on.k === k) { wiz.on = null; wizShow(); return; }
   padSee(g); wiz.on = { k, from: g.axes.slice(), held: g.buttons.map(b => b.pressed || b.value > .5), end: performance.now() + 12000 }; wizShow();
 }
+/* every gear, one after the other. Says which ones the game never hears from */
+const GNAME = ['', '1st', '2nd', '3rd', '4th', '5th', '6th', 'reverse'];
+function wizAll(n = 1, miss = []) {
+  const g = wizPad(); if (!g) return; if (n > 7) { wiz.on = null; const m = wizNow(g), two = m.g6 && m.g7 && m.g6.b != null && m.g6.b === m.g7.b; wizShow((miss.length ? 'Nothing came from the stick for: ' + miss.map(k => GNAME[k]).join(', ') + '. Check its cable, then try again.' : 'All gears are set.') + (two ? ' Your stick sends the same button for 6th and reverse, so it goes into reverse when you are almost stopped and into 6th when you are moving.' : '')); return; }
+  padSee(g); wiz.on = { k: 'g' + n, all: n, miss, from: g.axes.slice(), held: g.buttons.map(b => b.pressed || b.value > .5), end: performance.now() + 9000 }; wizShow(n === 7 ? 'Push the whole stick DOWN, then into 6th\'s spot, for REVERSE.' : 'Put the stick in ' + GNAME[n] + '.');
+}
 function wizSet(g, x) {
   const k = wiz.on.k, id = g.id; if (!PADMAPS[id]) PADMAPS[id] = isWheel(g) || !rawPad(g) ? JSON.parse(JSON.stringify(wizNow(g))) : {};
   const m = PADMAPS[id], same = (a, b) => a && b && (a.b != null ? a.b === b.b : a.a === b.a && (a.act === b.act || /left|right/.test(k)));
-  for (const o in m) if (o !== k && same(m[o], x)) delete m[o];   // one thing does one job
+  const gone = []; for (const o in m) if (o !== k && same(m[o], x) && !(/^g[67]$/.test(k) && /^g[67]$/.test(o) && wiz.on.two)) { delete m[o]; gone.push(([...WIZ, ...WIZG].find(w => w[0] === o) || [0, o])[1]); }   // one thing does one job
   m[k] = x; const two = k === 'left' ? 'right' : k === 'right' ? 'left' : ''; if (two && x.a != null) m[two] = { a: x.a, rest: 0, act: -x.act };
-  if (!padSave()) toast('This browser would not save it'); wiz.on = null; const name = [...WIZ, ...WIZG].find(w => w[0] === k)[1]; wizShow(name + ' is set.');
+  if (!padSave()) toast('This browser would not save it'); const { all, miss, two: twin } = wiz.on; if (all) { wizAll(all + 1, miss); return; } wiz.on = null; const name = [...WIZ, ...WIZG].find(w => w[0] === k)[1]; wizShow(name + ' is set.' + (twin ? ' Your stick sends the same button for 6th and reverse: almost stopped is reverse, moving is 6th.' : gone.length ? ' It was on ' + gone.join(', ') + ' before, so set that again.' : ''));
 }
 function wizListen(g) {
   const L = wiz.on, at = padSee(g), st = /left|right/.test(L.k);
-  for (let i = 0; i < g.buttons.length; i++) { const b = g.buttons[i], on = b.pressed || b.value > .5; if (on && !L.held[i]) { wizSet(g, { b: i }); return; } if (!on) L.held[i] = false; }
+  for (let i = 0; i < g.buttons.length; i++) { const b = g.buttons[i], on = b.pressed || b.value > .5; if (!on) L.held[i] = false; if (!on || L.held[i]) continue;
+    if (/^g\d/.test(L.k)) { const m = wizNow(g), o = WIZG.find(w => w[0] !== L.k && m[w[0]] && m[w[0]].b === i && (L.all ? +w[0][1] < L.all : /^g[67]$/.test(L.k) && /^g[67]$/.test(w[0])));   // a button that is already another gear
+      if (o) { if (L.k === 'g7' && o[0] === 'g6') { if (!L.wait) L.wait = performance.now() + 700; if (performance.now() < L.wait) continue; L.two = true; wizSet(g, { b: i }); return; } L.held[i] = true; $('wizMsg').textContent = 'That came in as ' + GNAME[o[0][1]] + '. Put the stick in ' + GNAME[L.k[1]] + '.'; L.end = performance.now() + 9000; continue; } }
+    wizSet(g, { b: i }); return; }
+  if (/^g\d/.test(L.k) && isWheel(g)) { if (performance.now() > L.end) { if (L.all) { wizAll(L.all + 1, [...L.miss, L.all]); return; } wiz.on = null; wizShow('Nothing came from the stick. Check its cable and try again.'); } return; }   // gears are buttons: a foot on a pedal must not count
   let best = -1, far = .35;
   g.axes.forEach((v, i) => {
     if (Math.abs(v) > 1.05 || Math.abs(L.from[i]) > 1.05) return;   // the d-pad dial
@@ -8331,10 +8379,11 @@ function wizPoll() {
   if (!wiz) return; requestAnimationFrame(wizPoll);
   const L = wizPads(); if (L.map(padKey).join() !== wiz.sig) { if (!wizPad()) { const g = L.find(isWheel) || L[0]; wiz.pad = g ? padKey(g) : ''; wiz.on = null; } wizShow(); }
   const g = wizPad(); if (!g) return; if (wiz.on) wizListen(g); if (!wiz) return;
-  const m = wizNow(g); for (const r of $('wizTab').querySelectorAll('.wr')) { const v = Math.round(padVal(g, m[r.dataset.k]) * 100) + '%', e = r.querySelector('em'); if (e.style.width !== v) e.style.width = v; }
+  const m = wizNow(g), see = $('wizSee'); if (see) { const P = []; g.buttons.forEach((b, i) => { if (b.pressed || b.value > .5) P.push(i); }); const k = [7, 6, 5, 4, 3, 2, 1].find(n => padVal(g, m['g' + n]) > .5), two = k === 7 && m.g6 && m.g6.b != null && m.g6.b === m.g7.b, t = 'The game sees: ' + (k ? two ? '6th / reverse' : GNAME[k] : 'no gear') + (P.length ? ' (button ' + P.join(', ') + ')' : ''); if (see.textContent !== t) see.textContent = t; }
+  for (const r of $('wizTab').querySelectorAll('.wr')) { const v = Math.round(padVal(g, m[r.dataset.k]) * 100) + '%', e = r.querySelector('em'); if (e.style.width !== v) e.style.width = v; }
 }
 function wizClose() { const b = wiz.back; wiz = null; $('wiz').classList.add('hidden'); $(b).classList.remove('hidden'); if (b === 'garage') renderGarage(); }
-$('wizTab').addEventListener('click', e => { const b = e.target.closest('[data-bind]'); if (b) { wizBind(b.dataset.bind); b.blur(); } });
+$('wizTab').addEventListener('click', e => { if (e.target.id === 'wizAll') { e.target.blur(); if (wiz.on && wiz.on.all) { wiz.on = null; wizShow(); } else wizAll(); return; } const b = e.target.closest('[data-bind]'); if (b) { wizBind(b.dataset.bind); b.blur(); } });
 $('wizPads').addEventListener('change', e => { wiz.pad = e.target.value; wiz.on = null; wizShow(); });
 $('wizReset').addEventListener('click', () => { const g = wizPad(); if (!g) return; delete PADMAPS[g.id]; padSave(); wiz.on = null; wizShow('Back to the default setup.'); });
 $('wizLock').addEventListener('input', e => { store.set('wheellock', +e.target.value); $('wizLockV').textContent = Math.round(+e.target.value * 100) + '%'; });
@@ -8370,7 +8419,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) touch
 /*CAREER>*/
 /* ================= CAREER (2026-12-20): 10 crews, 5 races + a boss each, told as a story. Text lives in career/story_*.txt ================= */
 const CAST = {   // everybody: [body, wheel, paint, rim colour, extra]. Extra: x = 5-lug swap done, wave = the painting on the hood, nu = Project Nu brakes. Roster by the user, 2026-12-24.
-  Akiko: ['e30', 'stock', '#9aa3ad', '#cfd3da'], Voomer: ['fit', 'stock', '#ff7a1a', '#cfd3da'],
+  Rosie: ['e30', 'stock', '#9aa3ad', '#cfd3da'], Voomer: ['fit', 'stock', '#ff7a1a', '#cfd3da'],
   
   Chris: ['eg', 'vega', '#0b6467', '#f4f4f0', 'x'], Ming: ['dc5', 'prf1', '#1f4fc8', '#c3c8cf'], Jackson: ['e36', 'ml', '#121318', '#c3c8cf'],
   Braniff: ['fk8', 'te37', '#f4f4f0', '#1d2f66'], Kevin: ['dc5', 'te37', '#f4f4f0', '#dfe4ee'], Janice: ['grb', 'te37', '#f4f4f0', '#cfd3da'], Megan: ['e30', 'souper', '#d8232f', '#c3c8cf'],
@@ -8410,7 +8459,7 @@ const BORROW = { Walt: ['fit', 'stock', '#c3c8cf', '#cfd3da'], Randy: ['dc2_us',
 const hardRun = () => !!CR && !!CR.replay;
 const castOf = n => CR && !CR.fin && CR.ch < 11 && BORROW[n] || CAST[n];
 const ENDS = ['crates', 'four', 'alone'];
-const WHO_COL = { Me: '#2fd3ff', Dom: '#e8e2d4', Letty: '#ff8f8f', Jesse: '#bfe3ff', Brian: '#ffb36b', Leon: '#ffe066', Edwin: '#ff9f8a', Hector: '#a9c6e2', Suki: '#ff9ad0', Rome: '#d8a0ff', Han: '#d9c9a0', Sean: '#ff8a7a', Neela: '#7fd0ff', DK: '#9fb0e8', Tran: '#c9ccd4', Akiko: '#ff9ac4', Dad: '#ffd98a', Roman: '#b9c2cf', Joe: '#c9b58a', Chris: '#4fd0c0', Megan: '#ff8a8a', Vance: '#9fd0ff', Huy: '#ff8f7a', Voomer: '#ffab5c', Toto: '#ff9aa8', Terry: '#d9c27a', Ken: '#9fe0c0', 'Al-Michael': '#ffe066', Walt: '#8fd0a0', Minh: '#ffc7e0', BJ: '#9fd8a8', Marvin: '#9fb8ff', Mike: '#eef2f8', Kenji: '#f0e6c8', Randy: '#7fb0ff', John: '#a9d8f5', Johnny: '#f0e6c8', Tom: '#dfe4ee', Tony: '#8fb0ff', Pat: '#c2c8d2', Dima: '#e8ecff', Steve: '#7fe6cc', 'Jake Silver': '#dfe4ee', Sherman: '#ff7f88', Binh: '#8fe388', Doc: '#c3b8a0', Gabe: '#ff9d6a', Bill: '#9fc4ff', Mel: '#b8d08a', Ming: '#6f9bff', Janice: '#ffe066', Josiah: '#ffd21f', Kaila: '#c9a8ff', Yev: '#c2c8d2', Kwan: '#ff8a8a', Dex: '#ff6a5f', Cole: '#ff6a5f', Troy: '#ff6a5f', Marcus: '#ff6a5f', Nico: '#ff6a5f', Trent: '#ff6a5f', Ross: '#ffd21f', Ry: '#ff8a8a', Shaines: '#b9d4ff', Steven: '#ffab5c', Unknown: '#b9c2cf' };
+const WHO_COL = { Me: '#2fd3ff', Dom: '#e8e2d4', Letty: '#ff8f8f', Jesse: '#bfe3ff', Brian: '#ffb36b', Leon: '#ffe066', Edwin: '#ff9f8a', Hector: '#a9c6e2', Suki: '#ff9ad0', Rome: '#d8a0ff', Han: '#d9c9a0', Sean: '#ff8a7a', Neela: '#7fd0ff', DK: '#9fb0e8', Tran: '#c9ccd4', Rosie: '#ff9ac4', Dad: '#ffd98a', Roman: '#b9c2cf', Joe: '#c9b58a', Chris: '#4fd0c0', Megan: '#ff8a8a', Vance: '#9fd0ff', Huy: '#ff8f7a', Voomer: '#ffab5c', Toto: '#ff9aa8', Terry: '#d9c27a', Ken: '#9fe0c0', 'Al-Michael': '#ffe066', Walt: '#8fd0a0', Minh: '#ffc7e0', BJ: '#9fd8a8', Marvin: '#9fb8ff', Mike: '#eef2f8', Kenji: '#f0e6c8', Randy: '#7fb0ff', John: '#a9d8f5', Johnny: '#f0e6c8', Tom: '#dfe4ee', Tony: '#8fb0ff', Pat: '#c2c8d2', Dima: '#e8ecff', Steve: '#7fe6cc', 'Jake Silver': '#dfe4ee', Sherman: '#ff7f88', Binh: '#8fe388', Doc: '#c3b8a0', Gabe: '#ff9d6a', Bill: '#9fc4ff', Mel: '#b8d08a', Ming: '#6f9bff', Janice: '#ffe066', Josiah: '#ffd21f', Kaila: '#c9a8ff', Yev: '#c2c8d2', Kwan: '#ff8a8a', Dex: '#ff6a5f', Cole: '#ff6a5f', Troy: '#ff6a5f', Marcus: '#ff6a5f', Nico: '#ff6a5f', Trent: '#ff6a5f', Ross: '#ffd21f', Ry: '#ff8a8a', Shaines: '#b9d4ff', Steven: '#ffab5c', Unknown: '#b9c2cf' };
 const team = (...n) => n.map(k => [k, ...CAST[k]]);
 const CREWS = [
   { name: 'Squishii Motors', tag: 'Your crew.', boss: 'Jake Silver', m: team('Steve', 'Sherman', 'Pat', 'Dima', 'Gabe', 'Doc', 'Binh', 'Aiden', 'Jay') },
@@ -8638,7 +8687,7 @@ const SCENES = (() => {
 /* somebody in the story has the player's name: say so once per story, where that person is introduced (user, 2026-12-26: "his name is also Mike"). Runs before $NAME is filled in, so only the other person's name is found */
 function sameName(S) {
   const up = RACER.toUpperCase(), who = up && Object.keys(CAST).find(n => n.toUpperCase() === up); if (!who) return;
-  const her = ['Akiko', 'Megan', 'Janice', 'Kaila', 'Sara'].includes(who), line = `${her ? 'Her' : 'His'} name is also ${youName('$NAME')}.`, rx = new RegExp('(^|[^\\w$-])' + who + '(?![\\w-])', 'i');
+  const her = ['Rosie', 'Megan', 'Janice', 'Kaila', 'Sara'].includes(who), line = `${her ? 'Her' : 'His'} name is also ${youName('$NAME')}.`, rx = new RegExp('(^|[^\\w$-])' + who + '(?![\\w-])', 'i');
   const each = (I, f) => I.some((it, n) => f(I, it, n) || (it.opts || []).some(o => each(o.items, f))), put = (I, it, n, t = line) => { I.splice(n + 1, 0, { k: 'n', t, if: it.if }); return true; }, shown = it => it.k === 'say' || it.k === 'txt' || it.k === 'n', named = (I, it, n) => shown(it) && rx.test(it.t) && put(I, it, n), speaks = it => (it.k === 'say' || it.k === 'txt') && it.who === who;
   const K = Object.keys(S), first = K.find(k => each(S[k].items, (I, it) => speaks(it) || S[k].stage.includes(who) && shown(it) && rx.test(it.t)));
   if (first) each(S[first].items, named) || each(S[first].items, (I, it, n) => speaks(it) && !/\bname/i.test(it.t) && put(I, it, n, youName('$NAME') + '. ' + line)) || each(S[first].items, (I, it, n) => speaks(it) && put(I, it, n, youName('$NAME') + '. ' + line)); else K.some(k => each(S[k].items, named));
@@ -8679,8 +8728,10 @@ function picOn(id, who) {
 function picCam(dt) {   // the picture and the cars share one camera, so they stay locked together at any window shape
   const P = PIC, D = PICS[ST.bg], PH = 2 * Math.tan(D.f * Math.PI / 360), PW = PH * 16 / 9, far = 60; ST.bgT += dt;
   P.cam.position.set(0, D.H, 0); P.back.scale.set(PW * far, PH * far, 1); P.back.position.set(0, D.H + (D.h - .5) * PH * far, -far);
-  const up = .09, A = innerWidth / innerHeight, z = 1 / (1.03 + .03 * Math.sin(ST.bgT * .13)); let vh = z, uw = z * A / (16 / 9); if (uw > z) { vh *= z / uw; uw = z; }   // crop to fill the window, drifting in and out a little
-  const lead = cars.find(c => c.picA && c.picA[0] === D.at[0][0]), uc = lead ? .5 + D.at[0][0] / (D.at[0][1] * PW) : .5, u0 = clamp(lerp(.5, uc, A < 1 ? 1 : .15) - uw / 2 + .004 * Math.sin(ST.bgT * .1), 0, 1 - uw), v0 = (1 - vh) * (A > 16 / 9 ? .1 : .5) + up, nr = .1;
+  const up = .09, A = innerWidth / innerHeight, z = 1 / (1.03 + .03 * Math.sin(ST.bgT * .13)); let vh = z, uw = z * A / (16 / 9); if (uw > z) { vh *= z / uw; uw = z; } if (D.at.length && uw < .4) { vh *= .4 / uw; uw = .4; }   // crop to fill the window, drifting in and out a little
+  const lead = cars.find(c => c.picA && c.picA[0] === D.at[0][0]), uc = lead ? .5 + D.at[0][0] / (D.at[0][1] * PW) : .5, u0 = clamp(lerp(.5, uc, A < 1 ? 1 : .15) - uw / 2 + .004 * Math.sin(ST.bgT * .1), 0, 1 - uw), nr = .1;
+  /* the cars stay above the words (user, 2027-01-01: "its like zoomed or something and i cant see the eg that much"): the picture slides up until the nearest wheel clears the text box */
+  let v0 = (1 - vh) * (A > 16 / 9 ? .1 : .5) + up; { const near = cars.filter(c => c.picA).map(c => -c.picA[1]); if (near.length) { const foot = D.h + D.H / (Math.max(4, Math.min(...near) - 1.5) * PH), box = $('stBox').getBoundingClientRect(), top = box.height ? clamp(box.top / innerHeight - .015, .45, .9) : .8, want = Math.max(v0, foot - top * vh); P.lift = ST.bgT < .3 || P.lift == null ? want : lerp(P.lift, want, 1 - Math.exp(-4 * dt)); v0 = P.lift; } }
   P.cam.projectionMatrix.makePerspective((u0 - .5) * PW * nr, (u0 + uw - .5) * PW * nr, (D.h - v0) * PH * nr, (D.h - v0 - vh) * PH * nr, nr, 200); P.cam.projectionMatrixInverse.copy(P.cam.projectionMatrix).invert();
   for (const c of cars) if (c.picA) { c.model.root.position.set(c.picA[0], 0, c.picA[1]); c.model.root.rotation.set(0, c.picA[2], 0); c.model.root.visible = true; if (c.model.setLod) c.model.setLod(true); }
   if (D.rain) { const a = P.rain.geometry.attributes.position; P.rain.userData.d.forEach((r, i) => { r[1] -= dt * 11; if (r[1] < 0) r[1] += 7; a.setXYZ(i * 2, r[0], r[1], r[2]); a.setXYZ(i * 2 + 1, r[0] - .03, r[1] + .3, r[2]); }); a.needsUpdate = true; }
@@ -8689,10 +8740,10 @@ function picCam(dt) {   // the picture and the cars share one camera, so they st
 let ST = null;
 const sceneWho = L => L.flatMap(i => i.k === 'bg' ? i.who : i.k === 'choice' ? i.opts.flatMap(o => sceneWho(o.items)) : []);
 const sceneArt = L => L.flatMap(i => i.k === 'bg' && PICS[i.t] ? [loadArt(i.t)] : i.k === 'choice' ? i.opts.flatMap(o => sceneArt(o.items)) : []);
-/* Akiko stands on the right while she talks: nine pictures by the user (art/rosie), one per mood. Akiko(laugh): text */
-const moods = L => [...new Set(L.flatMap(i => i.k === 'say' && i.who === 'Akiko' ? [i.mood || 'normal'] : i.k === 'choice' ? i.opts.flatMap(o => moods(o.items)) : []))];
-const face = document.createElement('img'); face.id = 'stFace'; face.alt = 'Akiko'; face.className = 'hidden'; $('story').prepend(face);
-function faceFor(it) { if (it && it.k === 'say' && it.who === 'Akiko') { const im = ART['rosie_' + (it.mood || 'normal')]; if (im instanceof Image) { if (face.src !== im.src) face.src = im.src; face.classList.remove('hidden', 'dim'); } else face.classList.add('hidden'); } else if (it && (it.k === 'say' && it.who === 'Me' || it.k === 'choice')) face.classList.add('dim'); else face.classList.add('hidden'); }
+/* Rosie stands on the right while she talks: nine pictures by the user (art/rosie), one per mood. Rosie(laugh): text */
+const moods = L => [...new Set(L.flatMap(i => i.k === 'say' && i.who === 'Rosie' ? [i.mood || 'normal'] : i.k === 'choice' ? i.opts.flatMap(o => moods(o.items)) : []))];
+const face = document.createElement('img'); face.id = 'stFace'; face.alt = 'Rosie'; face.className = 'hidden'; $('story').prepend(face);
+function faceFor(it) { if (it && it.k === 'say' && it.who === 'Rosie') { const im = ART['rosie_' + (it.mood || 'normal')]; if (im instanceof Image) { if (face.src !== im.src) face.src = im.src; face.classList.remove('hidden', 'dim'); } else face.classList.add('hidden'); } else if (it && (it.k === 'say' && it.who === 'Me' || it.k === 'choice')) face.classList.add('dim'); else face.classList.add('hidden'); }
 const stFocus = who => { const i = ST.names.indexOf(who === 'Me' ? 'me' : who); return i < 0 ? -1 : i; };
 function lotStage() {   // the story arrives at the real parking lot
   const at = [[5492, -7594, .35], [5486.4, -7597.6, -.5], [5497.8, -7598.4, .7], [5489, -7604.6, 2.6], [5496.4, -7605.6, -2.7], [5503, -7590, 1.6]];
@@ -8878,6 +8929,7 @@ function mapHands(b) {
   b.addEventListener('wheel', e => { e.preventDefault(); const d = e.deltaY * (e.deltaMode === 1 ? 18 : e.deltaMode === 2 ? 300 : 1); zoomMap(Math.exp(clamp(d, -160, 160) * (e.ctrlKey ? .011 : .0022)), e.clientX, e.clientY); }, { passive: false });   // a laptop's touchpad pinch comes in as a wheel with ctrl
   b.addEventListener('gesturestart', e => { e.preventDefault(); gw = e.scale || 1; }); b.addEventListener('gesturechange', e => { e.preventDefault(); if (P.size < 2 && e.scale) { zoomMap(gw / e.scale, e.clientX, e.clientY); gw = e.scale; } });   // the same pinch in Safari
 }
+let mapBig = false;   // small each time you come to Career mode, a tap opens it (user, 2027-01-01)
 function careerBox() {   // the career menu IS the map (user, 2026-12-20): crews' home roads, a dot per race, then on to the next part of Washington. No story explanation.
   const b = $('careerMap'); if (!b) return; const fe = famOn() && famEv(), e = mainEv(), top = CR && CR.hi ? 11 : 10, ct = !!CR && !!CR.done, ch = CR ? (ct ? 12 : CR.ch) : 1, at = (P, f) => { const x = clamp(f, 0, 1) * (P.length - 1), i = Math.min(P.length - 2, Math.floor(x)), q = x - i; return [P[i][0] + (P[i + 1][0] - P[i][0]) * q, P[i][1] + (P[i + 1][1] - P[i][1]) * q]; };
   let g = ''; const far = CR && CR.fin ? top : ch;
@@ -8895,12 +8947,12 @@ function careerBox() {   // the career menu IS the map (user, 2026-12-20): crews
   if (ct) g += cityDots();
   const cap = fe ? `<b>THE FAMILY</b><em>${evName(fe)}</em><span>${fe.pinks && fe.pay === 0 ? 'For the car' : '$' + fe.pay.toLocaleString()}</span><button class="mBtn" id="fmBack">BACK TO MY STORY</button>` : ct ? cityList() + `<span>City wins ${CR.city.n} &middot; Endings ${(CR.ends || []).length}/${ENDS.length} &middot; tap a crew's road to replay the story</span>` : CR ? (e ? `<b>${CREWS[e.ch - 1].name.toUpperCase()}</b><em>${evName(e)}</em><span>$${evPrize(e).toLocaleString()}</span>` : '<b>STORY FINISHED</b>') + (CR.fin ? `<span>Endings ${(CR.ends || []).length}/${ENDS.length} &middot; pick a crew to replay</span>` + (CR.replay ? '<button class="mBtn" id="cyBack">BACK TO CITY EVENTS</button>' : '') : '') : '';
   b.innerHTML = `<svg id="cmSvg" preserveAspectRatio="xMidYMid slice">${CMAP.base}${g}</svg>${cap ? `<div id="cmCap"${ct && !fe ? ' class="cty"' : ''}>${cap}</div>` : ''}<button id="cmMini"><b>${e ? CREWS[e.ch - 1].name : ''}</b><em>${e ? evName(e) : ''}</em><span>TAP TO OPEN THE MAP</span></button><div id="cmTabs"><button id="cmDrift" class="mBtn${drOpen() ? '' : ' shut'}">${drOpen() ? '' : '&#128274; '}DRIFT CAREER</button><button id="cmFam" class="mBtn${famOpen() ? '' : ' shut'}">${famOpen() ? '' : '&#128274; '}${CR && CR.fam && CR.fam.n > 1 ? 'RACE WARS' : 'THE FAMILY'}</button><button id="cmShrink" class="mBtn">SHRINK MAP</button><button class="mBtn" data-h="0">WASHINGTON</button><button class="mBtn" data-h="1">HAWAII</button></div><div id="cmBtns"><button id="cmIn" class="mBtn" aria-label="Zoom in">+</button><button id="cmOut" class="mBtn" aria-label="Zoom out">&minus;</button><button id="cmZoom" class="mBtn">WHOLE MAP</button></div>${ADMIN && CR && !ct ? `<div id="cmEvs">${EV[ch - 1].map(v => `<button class="mBtn${e && e.ev === v.ev ? ' cyan' : ''}" data-ev="${v.ev}">RACE ${v.ev}</button>`).join('')}</div>` : ''}`; b.querySelectorAll('#cmEvs button').forEach(x => x.addEventListener('click', ev => { ev.stopPropagation(); Object.assign(CR, { ch, ev: +x.dataset.ev, step: 'pre', loss: 0 }); delete CR.done; CR.replay = true; saveCR(); updateMenu(); })); /* above: admin, jump to any race */ b.classList.toggle('end', ch > 9); b.classList.toggle('ct', ct); mapHands(b);
-  b.classList.toggle('mini', !!cfg.mapMini); const size = v => { cfg.mapMini = v; saveCfg(); mapFree = 0; mapHi = null; mapV = null; careerBox(); }; $('cmDrift').addEventListener('click', ev => { ev.stopPropagation(); if (drOpen()) drPanel(); else toast('Buy a rear-wheel-drive car and the drift career opens'); }); $('cmFam').addEventListener('click', ev => { ev.stopPropagation(); famTap(); }); if ($('fmBack')) $('fmBack').addEventListener('click', ev => { ev.stopPropagation(); famOff(); updateMenu(); }); $('cmShrink').addEventListener('click', ev => { ev.stopPropagation(); size(true); }); $('cmMini').addEventListener('click', ev => { ev.stopPropagation(); size(false); });   // small, so you can look at your car (user, 2026-12-27)
+  b.classList.toggle('mini', !mapBig); const size = v => { mapBig = !v; mapFree = 0; mapHi = null; mapV = null; careerBox(); }; $('cmDrift').addEventListener('click', ev => { ev.stopPropagation(); if (drOpen()) drPanel(); else toast('Buy a rear-wheel-drive car and the drift career opens'); }); $('cmFam').addEventListener('click', ev => { ev.stopPropagation(); famTap(); }); if ($('fmBack')) $('fmBack').addEventListener('click', ev => { ev.stopPropagation(); famOff(); updateMenu(); }); $('cmShrink').addEventListener('click', ev => { ev.stopPropagation(); size(true); }); $('cmMini').addEventListener('click', ev => { ev.stopPropagation(); size(false); });   // small, so you can look at your car (user, 2026-12-27)
   const was = CR && CR.seen; if (CR && CR.seen !== ch) { CR.seen = ch; saveCR(); } if (mapCh !== ch) { mapCh = ch; mapHi = null; mapFree = 0; } const face = () => { const h = hiOn(); b.classList.toggle('hi', h); b.querySelectorAll('#cmTabs [data-h]').forEach(x => x.classList.toggle('cyan', !!+x.dataset.h === h)); }; face();
   const home = () => hiOn() === (ch === 11) ? mapView(ch) : mapView(0), to = home();
   if (mapV && mapFree && mapFree === (CR ? CR.ch : 1)) { cancelAnimationFrame(mapAnim); setMapView(mapV); }   // stay where the player left it
   else if (was && was !== ch && was < 11 && ch < 11) { mapV = mapView(was); setMapView(mapV); const a = mapV, w = Math.max(130, Math.hypot(a[0] - to[0], a[1] - to[1]) * 1.9); flyMap([[(a[0] + to[0]) / 2, (a[1] + to[1]) / 2, w], to], 1300); }
-  else if (cfg.mapMini) { mapV = ct ? cityView() : mapView(ch); setMapView(mapV); }
+  else if (!mapBig) { mapV = ct ? cityView() : mapView(ch); setMapView(mapV); }
   else if (!mapV) { mapV = mapView(0); setMapView(mapV); flyMap([mapView(0), to], 900); } else { cancelAnimationFrame(mapAnim); setMapView(to); }
   $('cmZoom').addEventListener('click', ev => { const out = ev.currentTarget.textContent === 'WHOLE MAP'; mapFree = out ? CR ? CR.ch : 1 : 0; if (!out && hiOn() !== (ch === 11)) { mapHi = null; face(); mapV = mapView(0); setMapView(mapV); } flyMap([out ? mapView(0) : mapView(ch)], 800); });
   $('cmIn').addEventListener('click', () => zoomMap(.55, undefined, undefined, 220)); $('cmOut').addEventListener('click', () => zoomMap(1.8, undefined, undefined, 220));
@@ -8989,7 +9041,7 @@ function cityScene(e, after) {
   const trk = TRACKS.find(t => t.id === e.trk).name, cold = CR.last === 'alone', L = [], C = CR.city, who = CITY_ASK[e.ch][0] || e.host, lap = Math.floor(e.line / 3) + e.ch, small = who !== 'Kenji' && who !== 'Huy' && who !== 'BJ' && who !== 'Tom' && who !== 'Dom', say = t => youName(small ? t.toLowerCase() : t);
   if (after) {
     if (cold) L.push({ k: 'say', who: e.host, t: cityLine(["You won. Okay. See you around.", "Good race. I'm still mad at you, though.", "Take the money. You're good at that."], e.line) }); else L.push({ k: 'say', who: e.host, t: cityLine(CITY_AFTER[e.ch], lap) });
-    if (e.boss && !cold) { const [mood, t] = cityLine(CITY_ROSIE_WIN, Math.floor(C.n / 5)); L.push({ k: 'say', who: 'Akiko', mood, t }); }
+    if (e.boss && !cold) { const [mood, t] = cityLine(CITY_ROSIE_WIN, Math.floor(C.n / 5)); L.push({ k: 'say', who: 'Rosie', mood, t }); }
     return { stage: ['me', e.host], items: L };
   }
   L.push({ k: 'card', t: trk.toUpperCase() + ', ' + TOD_PRESETS[e.tod][0].toUpperCase() });
@@ -8997,14 +9049,14 @@ function cityScene(e, after) {
   const $$ = '$' + e.pay.toLocaleString();
   L.push({ k: 'txt', who, t: say(e.t === 'clock' ? `${trk}. Nobody else out there, just you and the clock. ${$$} if you beat it.` : e.boss ? `${trk}. You and me. ${$$}.` : e.t === 'duel' ? `${trk}. ${e.vs === who ? 'You and me' : 'You and ' + e.vs}. ${$$}.` : `${trk}. ${e.n} cars. ${$$} for first.`) });
   if (e.drag) L.push({ k: 'txt', who, t: say(cold ? 'Gas station on 180th at midnight. Park at the end.' : cityLine(['Gas station on 180th at midnight, then we all roll over to 72nd. Let your tires warm up. It wont help, but do it.', 'Meet at the gas station on 180th. Roads still wet, so bring tires. And bring somebody to hold your hand.', 'Trucks are gone by midnight, then the whole street is ours. People are already on the curb. Dont lose in front of them.'], e.line)) });
-  L.push({ k: 'txt', who: 'Me', t: cityLine(CITY_YES, e.line) }); if (!cold && e.line % 2) L.push({ k: 'txt', who: 'Akiko', t: cityLine(CITY_ROSIE, Math.floor(e.line / 2)) });
+  L.push({ k: 'txt', who: 'Me', t: cityLine(CITY_YES, e.line) }); if (!cold && e.line % 2) L.push({ k: 'txt', who: 'Rosie', t: cityLine(CITY_ROSIE, Math.floor(e.line / 2)) });
   return { stage: ['me', e.t === 'duel' ? e.vs : e.host], items: L };
 }
 /* ---------- the map ---------- */
 const cityDots = () => CR.city.L.map((e, i) => { const P = CMAP.routes[e.trk], [x, y] = P[Math.floor(P.length / 2)], on = i === CR.city.on, low = CR.city.L.some((o, j) => { if (j === i) return false; const R = CMAP.routes[o.trk], q = R[Math.floor(R.length / 2)]; return Math.abs(q[0] - x) < 75 && y - q[1] < 26 && (y > q[1] || y === q[1] && i > j); }); return `<g class="rt cty ${on ? 'now' : ''}" data-v="${i}"><polyline class="hit" points="${P.map(p => p.join()).join(' ')}"/><polyline class="ln" points="${P.map(p => p.join()).join(' ')}"/><circle class="dot n${e.boss ? ' b' : ''}" cx="${x}" cy="${y}"/>${on ? `<circle class="ring" cx="${x}" cy="${y}"/>` : ''}<text class="nm${low ? ' low' : ''}" x="${x}" y="${y}">${CREWS[e.ch - 1].name.toUpperCase()}</text></g>`; }).join('');
 const cityList = () => CR.city.L.map((e, i) => `<button class="mBtn cyb${i === CR.city.on ? ' cyan' : ''}" data-v="${i}"><b>${CREWS[e.ch - 1].name}</b><em>${evName(e)}</em><span>${TRACKS.find(t => t.id === e.trk).name} &middot; $${e.pay.toLocaleString()}</span></button>`).join('');
 const cityView = () => {   // all three, above the list
-  const P = CR.city.L.flatMap(e => CMAP.routes[e.trk]), xs = P.map(p => p[0]), ys = P.map(p => p[1]), a = Math.min(...xs), b = Math.max(...xs), c = Math.min(...ys), d = Math.max(...ys), M = $('careerMap'), H = M.clientHeight || 400, r = H / Math.max(1, M.clientWidth || 700), q = Math.min(.6, (($(cfg.mapMini ? 'cmMini' : 'cmCap') || {}).offsetHeight || 0) / H);
+  const P = CR.city.L.flatMap(e => CMAP.routes[e.trk]), xs = P.map(p => p[0]), ys = P.map(p => p[1]), a = Math.min(...xs), b = Math.max(...xs), c = Math.min(...ys), d = Math.max(...ys), M = $('careerMap'), H = M.clientHeight || 400, r = H / Math.max(1, M.clientWidth || 700), q = Math.min(.6, (($(!mapBig ? 'cmMini' : 'cmCap') || {}).offsetHeight || 0) / H);
   const w = Math.max(70, (b - a) * 1.6, (d - c) * 1.5 / (r * (1 - q))); return [(a + b) / 2, (c + d) / 2 + w * r * q / 2, w];
 };
 function cityBack() { CR.done = true; if (CR.ef) CR.flags = Object.assign({}, CR.ef); delete CR.replay; CR.step = 'pre'; CR.loss = 0; saveCR(); updateMenu(); }
@@ -9098,11 +9150,13 @@ function glide(c, dt) {
 }
 /* the test driver: steers by the same line, only when the page is opened for testing */
 function drBot(c) {
-  const i = c.idx, v = Math.hypot(c.vx, c.vz), j = WI(i + Math.round((4 + v * .3) / DS)), dd = DDIR[WI(i + Math.round(v * .25 / DS))], h = Math.atan2(c.vx, c.vz), o = { throttle: 1, brake: 0, steer: 0, hand: false, nitro: false }, go = Math.atan2(px[j] + lx[j] * DLAT[j] - c.x, pz[j] + lz[j] * DLAT[j] - c.z);
-  if (!c.drift) { const n = aiInput(c); o.steer = clamp(wrapA(go - c.a) * 2.6 - c.w * .2, -1, 1); if (dd && v > 13) { o.steer = dd; o.hand = true; } o.brake = v > 31 ? .4 : 0; o.throttle = o.brake ? 0 : 1; return o; }
-  const need = clamp(wrapA(go - h) * 2.2, -1.2, 1.2) * v / 9 * c.driftDir, st = need > .6 ? (need - .6) / .5 : (need - .6) / .74; o.steer = clamp(st, -1, 1) * c.driftDir;
-  let vt = 40; for (let k = 0; k < 30 / DS; k += 2) vt = Math.min(vt, Math.sqrt(clamp(7.8 * WX.mu / (Math.abs(curv[WI(i + k)]) + 1e-4), 90, 1500) + 2 * 4 * k * DS)); if (v > vt + 1) o.throttle = .3; if (v > vt + 4) o.brake = .5; if (DR.phase === 'chase' && DR.rival && (DR.rival.progress - i) * DS < 8) { o.throttle = 0; if ((DR.rival.progress - i) * DS < 6) o.brake = .4; }
-  if (dd && dd !== c.driftDir) { o.steer = dd; o.hand = true; } return o;
+  const i = c.idx, v = Math.hypot(c.vx, c.vz), at = m => WI(i + Math.round(m / DS)), Lk = 5 + v * .5, j = at(Lk), h = Math.atan2(c.vx, c.vz), go = Math.atan2(px[j] + lx[j] * DLAT[j] - c.x, pz[j] + lz[j] * DLAT[j] - c.z), o = { throttle: 1, brake: 0, steer: 0, hand: false, nitro: false };
+  const dd = DDIR[at(v * .2)], bends = dd && curv[at(v * .45)] * dd > .005;
+  if (!c.drift) { o.steer = clamp(wrapA(go - c.a) * 2.6 - c.w * .2, -1, 1); c.hw = 0; if (bends && v > 11 && c.noDriftT <= 0) { o.steer = dd; o.hand = true; o.throttle = 0; c.hw = .7; } else { o.brake = v > 30 ? .4 : 0; o.throttle = o.brake ? 0 : 1; } return o; }
+  const acc = 2 * v * v * Math.sin(clamp(wrapA(go - h), -1.2, 1.2)) / Lk, now = c.driftAngle * c.driftDir, sd = dd || c.driftDir, a = acc * sd, want = a < -3 ? .08 : clamp(.24 + .05 * a, .26, .85); c.hw = Math.max(0, (c.hw || 0) - 1 / 60);
+  o.steer = clamp((want * sd - now) * 1.8, -1, 1); if (now * sd < -.15) { o.steer = sd; o.throttle = .2; } else if (c.hw > 0 && now * sd < .3) { o.hand = true; o.throttle = 0; o.steer = sd; }
+  let vt = 40; for (let k = 0; k < 30 / DS; k += 2) vt = Math.min(vt, Math.sqrt(clamp(6.2 * WX.mu / (Math.abs(curv[WI(i + k)]) + 1e-4), 90, 1500) + 2 * 4 * k * DS)); if (v > vt + .5) o.throttle *= .5; if (v > vt + 2) { o.throttle = 0; o.brake = .3; } if (DR.phase === 'chase' && DR.rival && (DR.rival.progress - i) * DS < 8) { o.throttle = 0; if ((DR.rival.progress - i) * DS < 6) o.brake = .4; }
+  return o;
 }
 /* ---- scoring ---- */
 function drReset() { const [a, b] = drRange(); DR.T = { a, b, d: 0, ang: 0, sl: 0, v: 0, prox: 0, z: DZONES.map(() => 0), said: 0, breaks: 0, off: 0, hits: 0, bump: 0, pass: 0, spun: 0, flips: 0, nd: 0, go: false, t: 0, len: 0 }; for (let i = a; i < b; i++) if (DDIR[i]) DR.T.len += DS; DR.res = null; player.spun = 0; player.flips = 0; }
@@ -9976,7 +10030,7 @@ uniform float uTm; attribute vec3 aL; attribute vec4 iA;`).replace('#include <be
    How they look: people/named.json (baked by people/bake.py). Names not in there yet borrow somebody from the crowd until the user has described them. */
 const RIVALS = CRZ && (() => {
   const TALL = { Voomer: 73, Jesse: 69, Tran: 68, Mike: 71, Johnny: 68, Micah: 66, Toto: 66,
-    Kenji: 68, 'Al-Michael': 68, 'Jake Silver': 69, Gabe: 68, Doc: 65, Binh: 68, Aiden: 73, Jay: 72, Huy: 68, Tony: 69, BJ: 69, Tom: 68, Braniff: 69, Kevin: 69, Josiah: 69, JP: 66, John: 68, Randy: 68, Walt: 70, Steve: 69, Sherman: 69, Bill: 68, Mel: 70, Minh: 68, Marvin: 70, Terry: 69, Dan: 68, Ken: 68, Peter: 69, Andrei: 70, Jose: 67, Sukhbir: 69, Carter: 72, Desmond: 63, Concord: 67, Biggs: 71, Yoshi: 69, 'Mad Dog': 69, Dima: 67, Pat: 70, David: 71, Vance: 68, Huff: 70, Greg: 73, Emmett: 74, Kaila: 65, Chris: 69, Jackson: 68, Ming: 68, Megan: 68, Joe: 69, Yev: 70, Josh: 70, Dennis: 69, Alex: 69, Sara: 65, Tai: 69, Kwan: 68, Ross: 71, Ry: 70, Steven: 69, Janice: 64, Roman: 72, Dex: 69, Cole: 71, Troy: 75, Marcus: 70, Nico: 68, Trent: 71, Rytek: 68, Thuyen: 67, Ninyo: 68, Xander: 68, Shaines: 72, Dom: 72, Brian: 73, Letty: 65, Leon: 71, Edwin: 66, Hector: 69, Suki: 67, Rome: 72, Han: 70, Sean: 72, Neela: 66, DK: 71 }, HER = ['Akiko', 'Megan', 'Janice', 'Kaila', 'Sara', 'Thuyen', 'Letty', 'Suki', 'Neela'];   // inches
+    Kenji: 68, 'Al-Michael': 68, 'Jake Silver': 69, Gabe: 68, Doc: 65, Binh: 68, Aiden: 73, Jay: 72, Huy: 68, Tony: 69, BJ: 69, Tom: 68, Braniff: 69, Kevin: 69, Josiah: 69, JP: 66, John: 68, Randy: 68, Walt: 70, Steve: 69, Sherman: 69, Bill: 68, Mel: 70, Minh: 68, Marvin: 70, Terry: 69, Dan: 68, Ken: 68, Peter: 69, Andrei: 70, Jose: 67, Sukhbir: 69, Carter: 72, Desmond: 63, Concord: 67, Biggs: 71, Yoshi: 69, 'Mad Dog': 69, Dima: 67, Pat: 70, David: 71, Vance: 68, Huff: 70, Greg: 73, Emmett: 74, Kaila: 65, Chris: 69, Jackson: 68, Ming: 68, Megan: 68, Joe: 69, Yev: 70, Josh: 70, Dennis: 69, Alex: 69, Sara: 65, Tai: 69, Kwan: 68, Ross: 71, Ry: 70, Steven: 69, Janice: 64, Roman: 72, Dex: 69, Cole: 71, Troy: 75, Marcus: 70, Nico: 68, Trent: 71, Rytek: 68, Thuyen: 67, Ninyo: 68, Xander: 68, Shaines: 72, Dom: 72, Brian: 73, Letty: 65, Leon: 71, Edwin: 66, Hector: 69, Suki: 67, Rome: 72, Han: 70, Sean: 72, Neela: 66, DK: 71 }, HER = ['Rosie', 'Megan', 'Janice', 'Kaila', 'Sara', 'Thuyen', 'Letty', 'Suki', 'Neela'];   // inches
   const CHAIR = new Set(['Binh']), list = [], out = [], cars_ = new Map(); let lastD = null, mode_ = '', loading = 0, tokn = 0, was = null;
   const key = n => Object.keys(CAST).find(k => k.toUpperCase() === String(n).toUpperCase()), h = s => { let q = 7; for (const c of s) q = q * 31 + c.charCodeAt(0) >>> 0; return q; };
   const who = n => { const P = PPL.D ? PPL.D.people : [], i = P.findIndex(p => p.name === n); return i >= 0 ? i : (h(n) % 16) * 2 + (HER.includes(n) ? 1 : 0); };
@@ -10220,7 +10274,7 @@ const TALK = (() => {
     Voomer: [["You found it! It's the orange one!", ">It's hard to miss.", "That's the whole idea. My mom can see it from her house."], ["Everybody's got room for a wing. I've got room for a couch."]],
     Megan: [["Hey! Did you see the weather for Friday?", ">Rain?", "SO much rain. It's going to be perfect."], ["I'll race anybody, any night. As long as it's gross out."]],
     Chris: [["You again. Don't touch the paint.", ">I was just looking.", "Look from over there."], ["It looks slow, right? That's the point. That's the ENTIRE point."]],
-    Akiko: [["You're on break for ten minutes. I'm timing it.", ">You're always timing it.", "I like the clicky button!"], ["Did you check your oil?", ">Yes.", "Did you check it TODAY?"]],
+    Rosie: [["You're on break for ten minutes. I'm timing it.", ">You're always timing it.", "I like the clicky button!"], ["Did you check your oil?", ">Yes.", "Did you check it TODAY?"]],
     Huy: [["Coffee's hot.", ">Can I have some?", "No."], ["You brake better now. Not good. Better."]],
     Toto: [["Best noodles are two doors down. I'm not telling you which way.", ">There's only two ways.", "Then you've got a pretty good chance."], ["Can you spot me five bucks? I left my wallet at home.", ">Again?", "It lives there."]],
     Ken: [["I timed you walking over here. Do you want to know?", ">No.", "It wasn't great."], ["Tip one: brake in a straight line. Tip two: read tip one."]],
@@ -10673,21 +10727,70 @@ function frame(now) {
     renderer.setViewport(0, 0, W, Hh); renderer.setScissor(0, 0, W, Hh); renderer.render(scene, camera2);
     renderer.setScissorTest(false); renderer.setViewport(0, 0, W, innerHeight);
   } else if (state === 'story' && ST && ST.bg) origRender(PIC.s, PIC.cam);   // a drawn place instead of the road
-  else renderer.render(scene, camera);
+  else if (PIT.on()) PIT.draw();   // inside the garage
+  else { PIT.out(); renderer.render(scene, camera); }
   if (CAMS && state === 'race') CAMS.render(); MIRROR.render(dt); TAGS.draw();
 }
 // headlight for the player car
-const headL = new THREE.SpotLight(0xfff0cc, 260, 95, .5, .5, 1.4), headL2 = new THREE.SpotLight(0xfff0cc, 0, 95, .5, .5, 1.4);
-scene.add(headL, headL.target, headL2, headL2.target);
+/*PIT>*/
+/* ================= the garage behind the car in Garage & Shop (user, 2027-01-01: "when we go to the garage to do stuff to the car, the background should be in a garage no?") =================
+   A work bay of its own in its own little scene, built the first time it opens. The car you are working on moves in while the screen is open and goes back to the road after. */
+const PIT = (() => {
+  let s = null, room = null, was = null; const on = () => state === 'menu' && !!player && !$('garage').classList.contains('hidden');
+  function build() {
+    s = new THREE.Scene(); s.background = new THREE.Color(0x15171d); room = new THREE.Group(); s.add(room); const R = 9.2, H = 5.4, lam = (c, o) => toon(c, o), flat = c => new THREE.MeshBasicMaterial({ color: c, toneMapped: false }), rnd = (() => { let q = 7; return () => (q = q * 16807 % 2147483647) / 2147483647; })();
+    const box = (w, h, d, x, y, z, m, ry = 0) => { const q = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), typeof m === 'number' ? lam(m) : m); q.position.set(x, y, z); q.rotation.y = ry; q.castShadow = h < 4 && y < 3; q.receiveShadow = true; room.add(q); return q; };
+    const cyl = (r, h, x, y, z, m, rx = 0, rz = 0, r2 = r, n = 16) => { const q = new THREE.Mesh(new THREE.CylinderGeometry(r, r2, h, n), typeof m === 'number' ? lam(m) : m); q.position.set(x, y, z); q.rotation.set(rx, 0, rz); q.castShadow = true; room.add(q); return q; };
+    const pic = (w, h, x, y, z, ry, cw, ch, fn, lit) => { const q = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new (lit ? THREE.MeshBasicMaterial : THREE.MeshToonMaterial)(Object.assign({ map: canvasTex(cw, ch, fn), transparent: true }, lit ? { toneMapped: false } : { gradientMap: grad }))); q.position.set(x, y, z); q.rotation.y = ry; room.add(q); return q; };
+    // floor: sealed concrete, joints, oil spots, a painted bay and a drain
+    const fl = new THREE.Mesh(new THREE.PlaneGeometry(R * 2, R * 2).rotateX(-Math.PI / 2), lam(0xffffff, { map: canvasTex(1024, 1024, (g, w) => { const k = w / (R * 2); g.fillStyle = '#7d8087'; g.fillRect(0, 0, w, w); for (let i = 0; i < 9000; i++) { const v = 100 + rnd() * 50 | 0; g.fillStyle = `rgba(${v},${v},${v + 5},.3)`; g.fillRect(rnd() * w, rnd() * w, 3, 3); }
+      for (let i = 0; i < 16; i++) { const x = rnd() * w, y = rnd() * w, r = 14 + rnd() * 46, q = g.createRadialGradient(x, y, 1, x, y, r); q.addColorStop(0, 'rgba(38,38,44,.34)'); q.addColorStop(1, 'rgba(38,38,44,0)'); g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2); } g.strokeStyle = 'rgba(52,54,62,.7)'; g.lineWidth = 3; for (const a of [-4.6, 0, 4.6]) { g.beginPath(); g.moveTo(0, (a + R) * k); g.lineTo(w, (a + R) * k); g.moveTo((a + R) * k, 0); g.lineTo((a + R) * k, w); g.stroke(); }
+      g.strokeStyle = '#e8c22e'; g.lineWidth = .11 * k; g.strokeRect((R - 1.9) * k, (R - 3.1) * k, 3.8 * k, 6.2 * k); }) })); fl.receiveShadow = true; room.add(fl);
+    const wall = 0xa9adb6, low = 0x2f4a78; for (const [x, z, ry] of [[0, -R, 0], [0, R, 0], [-R, 0, 1], [R, 0, 1]]) { box(ry ? .2 : R * 2, H, ry ? R * 2 : .2, x, H / 2, z, wall); box(ry ? .24 : R * 2, 1.15, ry ? R * 2 : .24, x, .575, z, low); box(ry ? .26 : R * 2, .07, ry ? R * 2 : .26, x, 1.18, z, 0xe8c22e); }
+    const roof = new THREE.Mesh(new THREE.PlaneGeometry(R * 2, R * 2).rotateX(Math.PI / 2), lam(0x4b4e57)); roof.position.y = H; room.add(roof); for (const z of [-6, -2, 2, 6]) box(R * 2, .28, .22, 0, H - .16, z, 0x5b5f69); for (const x of [-4.4, 0, 4.4]) for (const z of [-4, 0, 4]) { box(.34, .1, 2.3, x, H - .4, z, 0x3a3d45); box(.22, .05, 2.1, x, H - .47, z, flat(0xf6faff)); }
+    // front of the car looks at the roll-up door, with the dusk outside in its windows
+    { const z = R - .14; box(5.6, 3.9, .1, 0, 1.95, z, 0xc9cdd4); for (let i = 1; i < 9; i++) box(5.6, .035, .13, 0, i * .43, z, 0x8d929c); for (let i = 0; i < 4; i++) box(1.05, .34, .14, -2.05 + i * 1.37, 2.36, z, flat(0x8fb3d9)); for (const q of [-1, 1]) box(.16, 4.1, .2, q * 2.9, 2.05, z, 0x4b4e57); cyl(.24, 5.9, 0, 4.15, z - .1, 0x70747e, 0, Math.PI / 2); }
+    // behind the car: bench, pegboard with tools, two red chests, the shop's sign
+    { const z = -R; box(6.2, .12, .95, -1.2, 1.0, z + .62, 0x9a6b3c); for (const x of [-4.1, -1.2, 1.7]) box(.12, .95, .8, x, .48, z + .62, 0x4b4e57); box(6, .05, .8, -1.2, .35, z + .62, 0x70747e); for (let i = 0; i < 7; i++) box(.3 + rnd() * .3, .22 + rnd() * .2, .34, -3.9 + i * .88, .5, z + .6, [0xc4422f, 0x2f6fb0, 0x3b3e46, 0xd8b23a][i % 4]);
+      pic(6.2, 1.7, -1.2, 2.25, z + .13, 0, 1024, 280, (g, w, h) => { g.fillStyle = '#8a6a45'; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(40,26,12,.5)'; for (let x = 10; x < w; x += 18) for (let y = 10; y < h; y += 18) g.fillRect(x, y, 3, 3); g.lineCap = 'round';
+        for (let i = 0; i < 11; i++) { const x = 46 + i * 42, L = 70 + i * 9; g.strokeStyle = '#d5dae2'; g.lineWidth = 9; g.beginPath(); g.moveTo(x, 36); g.lineTo(x, 36 + L); g.stroke(); g.lineWidth = 7; for (const y of [30, 42 + L]) { g.beginPath(); g.arc(x, y, 9, 0, 6.3); g.stroke(); } }
+        for (let i = 0; i < 7; i++) { const x = 560 + i * 34; g.fillStyle = i % 2 ? '#c4422f' : '#e0b52e'; g.fillRect(x - 7, 34, 14, 56); g.fillStyle = '#cfd4dc'; g.fillRect(x - 3, 90, 6, 62); } g.fillStyle = '#2b2d34'; g.fillRect(826, 40, 26, 130); g.fillStyle = '#a8adb6'; g.fillRect(800, 30, 78, 34); g.strokeStyle = '#c4422f'; g.lineWidth = 12; g.beginPath(); g.arc(944, 120, 46, 0, 6.3); g.stroke(); });
+      box(.5, .34, .34, -3.6, 1.24, z + .7, 0x3f6f9f); box(.9, .5, .5, .6, 1.3, z + .6, 0x2b2d34); pic(.7, .36, .6, 1.33, z + .87, 0, 64, 32, (g, w, h) => { g.fillStyle = '#0c1a26'; g.fillRect(0, 0, w, h); g.strokeStyle = '#47e08a'; g.lineWidth = 2; g.beginPath(); for (let x = 0; x < w; x += 2) g.lineTo(x, 26 - 20 * Math.sin(x / w * 2.4)); g.stroke(); }, true);
+      for (const [x, c] of [[3.1, 0xc22a22], [4.5, 0x23262e]]) { box(1.25, 1.35, .7, x, .8, z + .55, c); for (let i = 0; i < 6; i++) { box(1.15, .015, .02, x, .32 + i * .2, z + .91, 0x15171d); box(.5, .03, .05, x, .42 + i * .2, z + .92, 0xd5dae2); } for (const q of [-.5, .5]) cyl(.07, .12, x + q, .07, z + .6, 0x15171d, 0, Math.PI / 2); }
+      pic(7.2, 1.0, -1.2, 3.95, z + .14, 0, 1024, 142, (g, w, h) => { g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = 'italic 900 92px "Arial Black",Arial'; g.shadowColor = '#ff3d8b'; g.shadowBlur = 26; g.strokeStyle = '#ff9cc4'; g.lineWidth = 5; g.strokeText('SQUISHII MOTORS', w / 2, h / 2 + 4); g.strokeText('SQUISHII MOTORS', w / 2, h / 2 + 4); }, true); }
+    // left: tires and wheels on a rack, a fire extinguisher
+    { const x = -R; for (const y of [.25, 1.45, 2.65]) for (const d of [.3, .85]) box(.06, .06, 5.6, x + d, y, -1, 0xd8762a); for (const z of [-3.8, -1, 1.8]) for (const d of [.3, .85]) box(.08, 3.4, .08, x + d, 1.7, z, 0x2f4a78); for (let r = 0; r < 3; r++) for (let i = 0; i < 14; i++) { const z = -3.6 + i * .385; if (i === 7) continue; cyl(.34, .24, x + .58, .62 + r * 1.2, z, 0x202228, Math.PI / 2, 0, .34, 20); if (r === 1) cyl(.21, .25, x + .58, .62 + r * 1.2, z, [0xd5dae2, 0xc9a24a, 0xe9e9ec][i / 5 | 0], Math.PI / 2, 0, .21, 12); }
+      cyl(.11, .55, x + .3, 1.5, 3.1, 0xd42a22); cyl(.04, .12, x + .3, 1.84, 3.1, 0x202228); box(.9, 2.2, 1.1, x + .6, 1.1, 5.2, 0x8d929c); box(.05, .5, .7, x + 1.07, 1.6, 5.2, 0x3a3d45); cyl(.3, .95, x + .7, .48, 6.9, 0x2f6fb0); cyl(.3, .95, x + 1.35, .48, 7.3, 0xc4422f); }
+    // right: a two-post lift, an engine on a stand, jack stands, a hose reel
+    { const x = R; for (const z of [-4.4, -1.2]) { box(.42, 4, .34, x - 1.5, 2, z, 0x2f6fb0); box(.7, .06, .7, x - 1.5, .03, z, 0x3a3d45); box(.5, .5, .42, x - 1.5, 1.25, z, 0xe8c22e); } box(.3, .22, 3.5, x - 1.5, 4.05, -2.8, 0x2f6fb0); for (const [z, q] of [[-4, .4], [-1.6, -.4]]) box(1.5, .1, .16, x - 2.2, 1.1, z, 0xe8c22e, q);
+      box(.1, .1, 1.1, x - 1.5, .1, 2.2, 0xc4422f); box(1, .1, .1, x - 1.5, .1, 2.2, 0xc4422f); box(.1, 1, .1, x - 1.5, .6, 2.7, 0xc4422f); box(.62, .5, .66, x - 1.5, 1, 2.2, 0x9aa0aa); box(.5, .2, .6, x - 1.5, 1.34, 2.2, 0xb3262e); box(.36, .16, .5, x - 1.5, .7, 2.2, 0x3a3d45); for (let i = 0; i < 4; i++) cyl(.04, .3, x - 1.86, 1.1, 1.98 + i * .15, 0xc98a4b, 0, 1.1);
+      for (const z of [3.9, 4.5]) { cyl(.05, .5, x - .8, .28, z, 0xc4422f, 0, 0, .2, 4); } cyl(.34, .2, x - .25, 3.1, 4.2, 0xd42a22, 0, Math.PI / 2); pic(1.5, 1.05, x - .12, 2.5, 6.2, -Math.PI / 2, 300, 210, (g, w, h) => { g.fillStyle = '#f2efe4'; g.fillRect(0, 0, w, h); g.fillStyle = '#1b1d25'; g.font = '900 30px Arial'; g.textAlign = 'center'; g.fillText('TODAY', w / 2, 40); g.font = 'italic 22px Georgia'; ['brakes, white hatch', 'oil, grey wagon', 'sweep (rookie)'].forEach((t, i) => g.fillText(t, w / 2, 86 + i * 38)); }); }
+    const hemi_ = new THREE.HemisphereLight(0xf3f6ff, 0x6b6660, 1.75), sun = new THREE.DirectionalLight(0xfff6e8, 1.7), rim = new THREE.DirectionalLight(0xbfd4ff, .6); sun.position.set(3.2, 9, 4.5); rim.position.set(-6, 5, -6); sun.castShadow = true; sun.shadow.mapSize.set(isPhone ? 1024 : 2048, isPhone ? 1024 : 2048); Object.assign(sun.shadow.camera, { left: -10, right: 10, top: 10, bottom: -10, near: .5, far: 22 }); sun.shadow.bias = -.0009; sun.shadow.normalBias = .03; room.add(hemi_, sun, sun.target, rim);
+    const b = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 5).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, opacity: .75, depthWrite: false })); b.position.y = .012; room.add(b);
+  }
+  function out() { if (was) { if (was.parent === s) scene.add(was); was = null; } }
+  function draw() {
+    if (!s) build(); const r = player.model.root; if (was && was !== r) out(); if (r.parent !== s) s.add(r); was = r;
+    room.position.set(vis.x, vis.y, vis.z); room.rotation.y = vis.a; r.position.set(vis.x, vis.y, vis.z); r.rotation.set(0, vis.a, 0); r.visible = true; if (player.model.setLod) player.model.setLod(true); for (const h of player.model.heads || []) h.visible = false;
+    if (camera.position.y > vis.y + 4.7) { camera.position.y = vis.y + 4.7; camera.lookAt(vis.x, vis.y + .8, vis.z); } origRender(s, camera);
+  }
+  return { on, draw, out, get s() { return s; } };
+})();
+/*<PIT*/
+/* two lamps on every car you drive, low beams, high beams on demand (user, 2027-01-01: "it looks like a spotlight coming from the driver side.. make two headlights that point at low beam, and if the driver has a manual shifter, make the left paddle a high beam").
+   headL is only the brightness knob that the time of day and the garages turn. */
+const headL = { intensity: 260 }, LAMPS = [0, 1, 2, 3].map(() => { const l = new THREE.SpotLight(0xfff0cc, 0, 70, .36, .8, 1); scene.add(l, l.target); return l; }); LAMPS[2].visible = LAMPS[3].visible = false; let highB = false;
+function highBeam(on) { highB = on; for (const l of LAMPS) { l.distance = on ? 190 : 70; l.angle = on ? .5 : .36; l.penumbra = on ? .9 : .8; l.decay = on ? 1.05 : 1; } }
+function aimLamps(k, v) {
+  const sn = Math.sin(v.a), cs = Math.cos(v.a), far = highB ? 46 : 9.5, up = highB ? .68 : 1.9;
+  for (let q = 0; q < 2; q++) { const l = LAMPS[k + q], o = q ? -.62 : .62, t = o * (highB ? 1.5 : 2.7) - (highB ? 0 : .2); l.position.set(v.x + sn * 1.9 + cs * o, v.y + up, v.z + cs * 1.9 - sn * o); l.target.position.set(v.x + sn * far + cs * t, v.y + (highB ? .33 : 0), v.z + cs * far - sn * t); l.intensity = headL.intensity * (highB ? .8 : 1.15); }
+}
 const _hl = new THREE.Vector3();
 const origRender = renderer.render.bind(renderer);
 renderer.render = (s, c) => {
-  if (player) {
-    headL.position.set(vis.x + Math.sin(vis.a) * 2.2, vis.y + .8, vis.z + Math.cos(vis.a) * 2.2);
-    headL.target.position.set(vis.x + Math.sin(vis.a) * 22, vis.y - .5, vis.z + Math.cos(vis.a) * 22);
-  }
-  headL2.intensity = player2 ? headL.intensity : 0;
-  if (player2) { headL2.position.set(vis2.x + Math.sin(vis2.a) * 2.2, vis2.y + .8, vis2.z + Math.cos(vis2.a) * 2.2); headL2.target.position.set(vis2.x + Math.sin(vis2.a) * 22, vis2.y - .5, vis2.z + Math.cos(vis2.a) * 22); }
+  if (player && player.model && player.model.heads) { const q = (c.position.x - vis.x) * Math.sin(vis.a) + (c.position.z - vis.z) * Math.cos(vis.a) > 2.2; for (const h of player.model.heads) h.visible = q; }   // the glow on your own lamps is only for who looks at them from the front. From the driver's seat it was a bright ball over the left side of the hood
+  if (player) aimLamps(0, vis); else LAMPS[0].intensity = LAMPS[1].intensity = 0;
+  if (LAMPS[2].visible !== !!player2) LAMPS[2].visible = LAMPS[3].visible = !!player2; if (player2) aimLamps(2, vis2);
   if (s === scene) cellCull(c);
   origRender(s, c);
 };
@@ -11054,7 +11157,7 @@ if (!QG && ACC.online) ACC.load().catch(() => { });   // after everything exists
 if (!QG) { drBoot(); dgBoot(); TS.boot(); }
 if (AUTO.has('auto')) { if (AUTO.get('body')) cfg.body = AUTO.get('body'); cfg.mode = AUTO.get('auto') || 'race'; startRace(); }
 keepSeen();
-window.__hr = { MID, MIDN, famPanel, famGo, famState, famWin, famEv, RW, goRace, PPL, tx, tz, lx, lz, ang, SI, camera, renderer, scene, TRK, PARTS, pickHour, px, py, pz, applyTOD, LOOPS: LOOP, TS, TINFO, trackOK, driftGate, FFB, adminAll, OVL, ang, stick, readPlayer, padKey, padMap, get hIn() { return hIn; }, GUT, CAST, PADMAPS, readGamepad, get wiz() { return wiz; }, DR, DG, DCRS, dgStart, dgET, drOpen, drScene, drTrk, VEN, get DC() { return DC; }, set DC(v) { DC = v; }, drPanel, drEnter, drFinish, drGo, drQuick, driftTune, driftSpots, drTech, LAD, TANT, DLAT, DDIR, BNK, DZONES, PARK, get RIV() { return RIVALS; }, get STREET() { return STREET; }, loadModel, MIRROR, AUTO, curEv, cityScene, cityWon, TAGS, WX, REAL, REAL2, sprint, quarter, slipstream, asGarage, P_: P, AUTO, NET, RIVALS, MEET, PPL, get SPOTS() { return SPOTS; },  get wView() { return wView; }, GRAB, get camT() { return cam.t; }, setView(v) { camView = v; }, get camera() { return camera; }, winsDone, carWins, SHOP, TRAF, CAMS, ROADSIGN, CRZ, HWA, scene, physics, playerPerf, statNow, showCar, SPEC, ENGINES, carOpen, raceLook, get LOAN() { return LOAN; }, CELLS, cellCull, get nearR() { return nearR; }, get pixR() { return pixR; }, padTick, get padEl() { return padEl; }, EV, SCENES, CREWS, GOALS, tierPerf, evRoster, playScene, PICS, storyNext, storyPick, careerGo, get CR() { return CR; }, set CR(v) { CR = v; }, get CE() { return CE; }, set CE(v) { CE = v; }, get ST() { return ST; }, ENG_URL, Snd, engCfg, Ray: THREE.Raycaster, groundAt, G: () => G, MODELS, CELLS, cellCull, BODIES, RIMS, CARS, AI_DEF, loadLook, makeCar, scene, renderer, get cops() { return cops; }, get copZone() { return copZone; }, switchCar, rebuildPlayerModel, saveG, place, step, aiLook, aiInput, fitment, lowest, camera1, get raceT() { return raceT; }, frame, openGarage, setTab: t => { gTab = t; renderGarage(); }, setMaker: m => { gMaker = m; renderGarage(); }, applyTOD, FI, SI, DS, HW, curv, cam, get state() { return state; }, get cars() { return cars; }, get player() { return player; }, get player2() { return player2; }, keys, cfg, startRace, toMenu, N, TLEN };
+window.__hr = { PIT, highBeam, get highB() { return highB; }, LAMPS, MID, MIDN, famPanel, famGo, famState, famWin, famEv, RW, goRace, PPL, tx, tz, lx, lz, ang, SI, camera, renderer, scene, TRK, PARTS, pickHour, px, py, pz, applyTOD, LOOPS: LOOP, TS, TINFO, trackOK, driftGate, FFB, adminAll, OVL, ang, stick, readPlayer, padKey, padMap, get hIn() { return hIn; }, GUT, CAST, PADMAPS, readGamepad, get wiz() { return wiz; }, DR, DG, DCRS, dgStart, dgET, drOpen, drScene, drTrk, VEN, get DC() { return DC; }, set DC(v) { DC = v; }, drPanel, drEnter, drFinish, drGo, drQuick, driftTune, driftSpots, drTech, LAD, TANT, DLAT, DDIR, BNK, DZONES, PARK, get RIV() { return RIVALS; }, get STREET() { return STREET; }, loadModel, MIRROR, AUTO, curEv, cityScene, cityWon, TAGS, WX, REAL, REAL2, sprint, quarter, slipstream, asGarage, P_: P, AUTO, NET, RIVALS, MEET, PPL, get SPOTS() { return SPOTS; },  get wView() { return wView; }, GRAB, get camT() { return cam.t; }, setView(v) { camView = v; }, get camera() { return camera; }, winsDone, carWins, SHOP, TRAF, CAMS, ROADSIGN, CRZ, HWA, scene, physics, playerPerf, statNow, showCar, SPEC, ENGINES, carOpen, raceLook, get LOAN() { return LOAN; }, CELLS, cellCull, get nearR() { return nearR; }, get pixR() { return pixR; }, padTick, get padEl() { return padEl; }, EV, SCENES, CREWS, GOALS, tierPerf, evRoster, playScene, PICS, storyNext, storyPick, careerGo, get CR() { return CR; }, set CR(v) { CR = v; }, get CE() { return CE; }, set CE(v) { CE = v; }, get ST() { return ST; }, ENG_URL, Snd, engCfg, Ray: THREE.Raycaster, groundAt, G: () => G, MODELS, CELLS, cellCull, BODIES, RIMS, CARS, AI_DEF, loadLook, makeCar, scene, renderer, get cops() { return cops; }, get copZone() { return copZone; }, switchCar, rebuildPlayerModel, saveG, place, step, aiLook, aiInput, fitment, lowest, camera1, get raceT() { return raceT; }, frame, openGarage, setTab: t => { gTab = t; renderGarage(); }, setMaker: m => { gMaker = m; renderGarage(); }, applyTOD, FI, SI, DS, HW, curv, cam, get state() { return state; }, get cars() { return cars; }, get player() { return player; }, get player2() { return player2; }, keys, cfg, startRace, toMenu, N, TLEN };
 </script>
 </body>
 </html>
