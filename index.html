@@ -918,7 +918,7 @@ body[data-screen="pzsetup"] .mapscr{background:linear-gradient(rgba(4,14,22,.25)
 <script>(function () {
 /* js/app-config.js */
 // Name and save prefix of the game. The single-file build can set window.APP_CONFIG before this runs.
-const APP = Object.assign({ id: 'husky', name: 'PNW ARCADE', title: 'PNW Arcade', prefix: 'husky', version: '3.8.0' }, window.APP_CONFIG || {}); // version: shown small on the title screen; bump it with every build
+const APP = Object.assign({ id: 'husky', name: 'PNW ARCADE', title: 'PNW Arcade', prefix: 'husky', version: '3.8.1' }, window.APP_CONFIG || {}); // version: shown small on the title screen; bump it with every build
 
 ;
 /* js/brand.js */
@@ -4461,7 +4461,7 @@ const Classical = (() => {
     ctx = audioCtx; out = ctx.createGain(); out.gain.value = 0.6; out.connect(dest);
     let len = Math.max(...tr.parts.map(p => p.len)); if (o.steady) len = Math.ceil(len - 1e-6);
     const evs = []; tr.parts.forEach(p => p.ev.forEach(e => evs.push({ t: e.t, d: e.d, m: e.m, inst: p.inst, vol: p.vol }))); evs.sort((a, b) => a.t - b.t);
-    cur = { tr, evs, len, steady: !!o.steady, i: 0, loop: 0, bpm: tr.bpm, t0: o.t0 || ctx.currentTime + 0.1, onEnd, loops: o.loops || tr.loops || Math.max(2, Math.ceil(75 / (len * 60 / tr.bpm))) };
+    cur = { tr, evs, len, steady: !!o.steady, i: 0, loop: 0, bpm: tr.bpm, t0: o.t0 || ctx.currentTime + 0.1, onEnd, loops: o.loops || tr.loops || Math.max(1, Math.ceil(50 / (len * 60 / tr.bpm))) };
     if (o.from > 0) { cur.t0 = ctx.currentTime + 0.1 - o.from; const b = o.from * tr.bpm / 60; cur.i = evs.findIndex(e => e.t >= b); if (cur.i < 0) cur.i = evs.length; } // start part way in (music.html seek bar)
     timer = setInterval(tick, 40); tick();
   }
@@ -4557,41 +4557,6 @@ const FootballMusic = (() => {
     out = keep; setTimeout(() => { try { o.disconnect(); } catch (e) { } }, (len + 1) * 1000); return len;
   }
   return { TRACKS, JINGLES, start, stop, jingle };
-})();
-
-;
-/* js/pzmusic.js */
-// PUZZLE GAME MUSIC (3.5.0): four original loops made from scratch in the browser: funk (Boxed In), phonk (Wheel Deal), dub (Cure Lab), trap (TKD Puzzle Battle).
-// They run on the football song player: a track with play() draws its own sound for every sixteenth note.
-(() => {
-  if (typeof FootballMusic === 'undefined') return;
-  const hz = m => 440 * Math.pow(2, (m - 69) / 12), P = s => s.replace(/[\s|]/g, '');
-  let A, O, nz;
-  const env = (t, d, v, a) => { const g = A.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + (a || 0.005)); g.gain.exponentialRampToValueAtTime(0.0008, t + d); g.connect(O); return g; };
-  const osc = (type, f0, t, d, v, o) => { o = o || {}; const s = A.createOscillator(); s.type = type; s.frequency.setValueAtTime(f0, t); if (o.to) s.frequency.exponentialRampToValueAtTime(o.to, t + (o.at || d)); if (o.det) s.detune.value = o.det; const g = env(t, d, v, o.a); if (o.lp) { const f = A.createBiquadFilter(); f.type = 'lowpass'; f.frequency.setValueAtTime(o.lp, t); if (o.lp2) f.frequency.exponentialRampToValueAtTime(o.lp2, t + d); f.Q.value = o.q || 1; s.connect(f); f.connect(g); } else s.connect(g); s.start(t); s.stop(t + d + 0.03); };
-  const nse = (t, d, v, type, f, q) => { const s = A.createBufferSource(), b = A.createBiquadFilter(); s.buffer = nz(); b.type = type; b.frequency.value = f; b.Q.value = q || 0.8; s.connect(b); b.connect(env(t, d, v, 0.002)); s.start(t); s.stop(t + d + 0.02); };
-  const kick = (t, v) => { osc('sine', 150, t, 0.26, v || 0.6, { to: 42, at: 0.1 }); nse(t, 0.02, 0.12, 'highpass', 3000); }, clap = (t, v) => { for (const q of [0, 0.012, 0.024]) nse(t + q, 0.09, (v || 0.24), 'bandpass', 1700, 1.2); }, snare = (t, v) => { nse(t, 0.15, v || 0.26, 'bandpass', 1900, 0.7); osc('triangle', 200, t, 0.1, 0.18, { to: 120 }); }, hat = (t, v, d) => nse(t, d || 0.035, v || 0.07, 'highpass', 8200);
-  const sub = (m, t, d, v, to) => osc('sine', hz(m), t, d, v || 0.42, { to: to && hz(to), at: d * 0.8, a: 0.008 }), bell = (m, t, v) => { osc('square', hz(m), t, 0.16, v * 0.6, { lp: 3400 }); osc('square', hz(m) * 1.48, t, 0.11, v * 0.4, { lp: 4200 }); };
-  const mk = (id, name, bpm, bars, fn) => FootballMusic.TRACKS.push({ id, name, bpm, bars, play(a, out, s, t, noise) { A = a; O = out; nz = noise; const spb = 60 / bpm / 4, n = s % (bars * 16); fn(Math.floor(n / 16), n % 16, t, spb, s); } });
-  const on = (p, i) => p[i % p.length] === 'x';
-  // FUNK
-  const FB = [38, null, null, 38, null, 50, 48, null, 45, null, null, 41, 43, null, 45, 48], FC = [[62, 65, 69, 72], [62, 65, 69, 72], [55, 59, 62, 65], [57, 60, 64, 67]];
-  mk('pz_box', 'Packing Line Funk', 106, 8, (b, i, t, q) => { const c = FC[(b >> 1) % 4], tr = [0, 0, 5, 7][(b >> 1) % 4]; if (on('x..x..x...x..x..', i)) kick(t); if (on('....x..x.x..x..x', i)) snare(t, i === 4 || i === 12 ? 0.26 : 0.06); hat(t, i % 4 === 2 ? 0.09 : 0.045, i % 4 === 2 ? 0.08 : 0.03);
-    const n = FB[i]; if (n) osc('sawtooth', hz(n + tr), t, q * 1.7, 0.2, { lp: 1300, lp2: 260, q: 5 }); if (on('..x..x....x..x..', i)) c.forEach(m => osc('square', hz(m), t, 0.09, 0.028, { lp: 2600 }));
-    if (b % 4 === 3 && i % 2 === 0) osc('triangle', hz([74, 72, 69, 67, 69, 65, 62, 60][i / 2] + (b > 3 ? 12 : 0)), t, q * 1.8, 0.1); });
-  // PHONK: cowbell lead over a sliding low bass
-  const CB = ['x..x..x.x..x..x.', 'x..x..x.x.x.x...'], CM = [[69, 69, 72, 69, 67, 69, 64], [69, 69, 72, 76, 74, 72, 67], [65, 65, 69, 65, 64, 65, 60], [64, 64, 68, 71, 68, 64, 62]];
-  mk('pz_wheel', 'Lug Nut Phonk', 138, 8, (b, i, t, q) => { const r = [33, 33, 29, 28][(b >> 1) % 4], p = CB[b % 2]; if (on('x.....x...x.....', i)) kick(t, 0.7); if (i === 8) { clap(t); snare(t, 0.16); } if (i % 2 === 0) hat(t, 0.06); if (b % 4 === 3 && i > 11) hat(t + q / 2, 0.05);
-    if (on('x.....x...x.....', i)) sub(r, t, q * 5, 0.4, i === 10 ? r + 3 : r); if (p[i] === 'x') { const k = p.slice(0, i + 1).replace(/\./g, '').length - 1; bell(CM[(b >> 1) % 4][k % 7], t, 0.11); } if (i === 0 && b % 2 === 0) [r + 24, r + 27, r + 31].forEach(m => osc('sawtooth', hz(m), t, q * 26, 0.022, { lp: 700, a: 0.2 })); });
-  // DUB: off-beat chords that echo, deep slow bass
-  const DB = [[33, 0], [33, 3], [40, 6], [36, 10], [38, 12]], DC = [[57, 60, 64], [57, 60, 64], [53, 57, 60], [55, 59, 62]];
-  mk('pz_cure', 'Petri Dish Dub', 136, 8, (b, i, t, q) => { const c = DC[(b >> 1) % 4], tr = [0, 0, -4, -2][(b >> 1) % 4]; if (i === 0 && b % 2 === 0 || i === 8 && b % 2) kick(t, 0.6); if (i === 8 && b % 2 === 0) { snare(t, 0.2); for (let e = 1; e < 4; e++) snare(t + q * 3 * e, 0.2 * Math.pow(0.42, e)); } if (i % 4 === 2) hat(t, 0.06, 0.06);
-    if (i === 4 || i === 12) for (let e = 0; e < 4; e++) c.forEach(m => osc('square', hz(m), t + e * q * 3, 0.1, 0.034 * Math.pow(0.5, e), { lp: 1900 - e * 380 })); for (const [m, s] of DB) if (s === i && (b % 2 === 0 || s > 5)) sub(m + tr, t, q * 3.2, 0.42);
-    if (b === 5 && i % 3 === 0) for (let e = 0; e < 3; e++) osc('sine', hz([76, 79, 81, 84, 81, 79][i / 3]), t + e * q * 3, 0.3, 0.06 * Math.pow(0.5, e)); });
-  // TRAP
-  const TL = ['x..x...x..x.....', 'x..x..x...x.x...'], TM = [[74, 73, 69, 65], [74, 77, 76, 73, 69], [70, 69, 65, 62], [73, 76, 79, 76, 73]];
-  mk('pz_tkd', 'Belt Knot Trap', 146, 8, (b, i, t, q) => { const r = [26, 26, 34, 33][(b >> 1) % 4], p = TL[b % 2]; if (on(b % 2 ? 'x.....x...x..x..' : 'x.........x.....', i)) { kick(t, 0.6); sub(r + (r < 30 ? 12 : 0), t, q * 6, 0.42, b % 4 === 3 && i > 8 ? r + 15 : 0); } if (i === 8) clap(t, 0.26); hat(t, i % 4 ? 0.04 : 0.07); if (on(b % 2 ? '......x.......xx' : '..........x.....', i)) { hat(t + q / 3, 0.05); hat(t + q * 2 / 3, 0.045); }
-    if (p[i] === 'x') { const k = p.slice(0, i + 1).replace(/\./g, '').length - 1, m = TM[(b >> 1) % 4]; osc('triangle', hz(m[k % m.length]), t, 0.5, 0.12); osc('sine', hz(m[k % m.length] + 12), t, 0.3, 0.05); osc('sine', hz(m[k % m.length]), t + q * 3, 0.3, 0.035); } if (i === 0 && b % 2 === 0) [r + 24, r + 31, r + 36].forEach(m => osc('sawtooth', hz(m), t, q * 28, 0.016, { lp: 900, a: 0.4 })); });
 })();
 
 ;
@@ -4752,10 +4717,8 @@ const Sound = (() => {
   const AREAS = {
     lobby: null, /* null = all kept classical */
     study: CALM,
-    fast: ['Rainier Run', 'Cascade Sprint', 'Sakura Sprint', 'Dubs Up', 'Purple Reign', 'Stadium Lights', 'Red Square Rally', 'Victory Lap'],
-    groove: ['Montlake Cut', 'Boardwalk Boogie', 'Gold Medal Groove', 'The Ave', 'Ferry Line Funk', 'Puget Pulse', 'Fountain Splash', 'Fremont Troll Stomp', 'Cascade Dawn', 'Stadium Lights'],
-    chill: ['Library Steps', 'Sunset Set', 'Cherry Blossoms', 'Pacific Swell', 'Northern Lights', 'Cascade Dawn', 'Fountain Splash'],
-    battle: ['mountainking', 'moon3', 'summer3', 'fantaisie', 'turkish', 'Rainier Run', 'Cascade Sprint', 'Sakura Sprint', 'Dubs Up', 'Purple Reign', 'Fremont Troll Stomp']
+    /* 3.8.1 (user: "it should be mostly classical songs playing"): every area plays classical now. Only Street Football, Jet Party and the dance songs are their own music. */
+    fast: PUNCH, groove: null, chill: null, battle: PUNCH
   };
   let area = 'lobby';
   const hasC = () => typeof Classical !== 'undefined';
@@ -4763,13 +4726,15 @@ const Sound = (() => {
   function listFor(a) {
     const keys = AREAS[a] || (hasC() ? Classical.KEPT : []);
     let L = keys.map(k => clsEntry(k) || TRACKS.find(t => t.name === k)).filter(Boolean);
-    if (Settings.get('classicalOnly')) { L = L.filter(e => e.classical); if (!L.length) L = (a === 'chill' ? CALM : PUNCH).map(clsEntry).filter(Boolean); } // Settings: classical music only
+    if (Settings.get('classicalOnly')) { L = L.filter(e => e.classical); if (!L.length) L = PUNCH.map(clsEntry).filter(Boolean); } // Settings: classical music only
     return L.length ? L : (hasC() ? Classical.KEPT.map(clsEntry).filter(Boolean) : TRACKS);
   }
   function playlist() { return listFor(area); }
   let curName = null; /* the song playing now (classical or original), so switching areas can keep it if it fits */
   const playingNow = () => !!cur || !!(hasC() && Classical.playing);
-  const randIn = n => Math.floor(Math.random() * Math.max(1, n));
+  /* 3.8.1 no repeats: a song that played lately (about two thirds of the list back) is passed over, whatever the reason a new song starts */
+  const recent = [], lately = (L, e) => recent.slice(-Math.max(1, Math.floor(L.length * 0.67))).includes(e.name);
+  const randIn = () => { const L = playlist(), ok = L.map((e, i) => i).filter(i => !lately(L, L[i])), P = ok.length ? ok : L.map((e, i) => i); return P[Math.floor(Math.random() * P.length)] || 0; };
   // a new area: keep the song if it belongs there, otherwise start a random song from the new list
   function setArea(a) {
     if (a == null || a === area || !AREAS.hasOwnProperty(a)) return; area = a; hist.length = 0;
@@ -4785,7 +4750,7 @@ const Sound = (() => {
     intro = false;
     const list = playlist();
     trackIdx = ((i % list.length) + list.length) % list.length;
-    const entry = list[trackIdx]; curName = entry.name;
+    const entry = list[trackIdx]; curName = entry.name; { const k = recent.indexOf(entry.name); if (k >= 0) recent.splice(k, 1); recent.push(entry.name); }
     if (entry.classical) { cur = null; Classical.start(entry.classical, ctx, musicGain, ended); }
     else { if (typeof Classical !== 'undefined') Classical.stop(); cur = build(entry); step = 0; nextTime = ctx.currentTime + 0.15; }
     if (!timer) timer = setInterval(tick, 30);
@@ -4795,7 +4760,7 @@ const Sound = (() => {
   function info() { const fbT = fbOn && FootballMusic.TRACKS.find(x => x.id === fbOn); if (fbT) return { idx: 0, total: 1, name: fbT.name, solo: true, muted, mode: playMode(), playing: true }; const list = playlist(); const op = intro && typeof Classical !== 'undefined' && Classical.TRACKS.find(x => x.id === Classical.OPENER); const e = op ? { name: op.name } : list[trackIdx] || list[0]; return { idx: trackIdx, total: list.length, name: e.name, muted, mode: playMode(), loop: !!Settings.get('loop'), shuffle: !!Settings.get('shuffle'), playing: !!cur || !!(typeof Classical !== 'undefined' && Classical.playing) }; }
   // shuffle: a random other song next (and back goes to the song before)
   const hist = [];
-  const nextIdx = () => { const n = playlist().length; if (!Settings.get('shuffle') || n < 2) return trackIdx + 1; let i; do i = Math.floor(Math.random() * n); while (i === trackIdx); return i; };
+  const nextIdx = () => { if (Settings.get('shuffle')) return randIn(); const L = playlist(), n = L.length; for (let k = 1; k < n; k++) if (!lately(L, L[(trackIdx + k) % n])) return trackIdx + k; return trackIdx + 1; };
   function ended() { if (Settings.get('loop')) startTrack(trackIdx); else { hist.push(trackIdx); startTrack(nextIdx()); } } // a song finished by itself
   /* 1.9.86: one repeat / shuffle button. all = the list in order, round and round; shuffle = random next song; one = this song again and again */
   function playMode() { return Settings.get('loop') ? 'one' : Settings.get('shuffle') ? 'shuffle' : 'all'; }
@@ -4805,9 +4770,9 @@ const Sound = (() => {
   let fbOn = null, fbHold = 0, fbGain = null;
   const fbGo = () => { if (!ctx || typeof FootballMusic === 'undefined') return false; if (!fbGain) { fbGain = ctx.createGain(); fbGain.connect(master); applyVolume(); } return true; };
   function football(id) {
-    if (!id) { if (fbOn || fbHold) { FootballMusic.stop(); fbOn = null; fbHold = 0; listeners.forEach(fn => fn(info())); } return; }
+    if (!id) { if (fbOn || fbHold) { FootballMusic.stop(); fbOn = null; fbHold = 0; applyVolume(); listeners.forEach(fn => fn(info())); } return; }
     if (!fbGo()) return; if (fbHold) { if (ctx.currentTime < fbHold) return; fbHold = 0; }
-    if (fbOn !== id) { FootballMusic.start(id, ctx, fbGain, { loop: true }); fbOn = id; listeners.forEach(fn => fn(info())); }
+    if (fbOn !== id) { FootballMusic.start(id, ctx, fbGain, { loop: true }); fbOn = id; applyVolume(); listeners.forEach(fn => fn(info())); }
   }
   function fbJingle(k) { if (hushed || !fbGo()) return; FootballMusic.stop(); fbOn = null; fbHold = ctx.currentTime + FootballMusic.jingle(k, ctx, fbGain) + 0.12; }
   function toggleShuffle() { Settings.set('shuffle', !Settings.get('shuffle')); listeners.forEach(fn => fn(info())); }
@@ -4821,12 +4786,13 @@ const Sound = (() => {
   function prev() { if (stale()) beatStop(); startTrack(Settings.get('shuffle') && hist.length ? hist.pop() : trackIdx - 1); }
   let hushed = false, metro = 0;
   let ducked = false; function duck(on) { on = !!on; if (on === ducked) return; ducked = on; applyVolume(); } // 1.9.69: games with their own music (Jet Party) silence the arcade music while they run
-  function applyVolume() { if (musicGain) musicGain.gain.value = muted || metro || ducked ? 0 : 0.2 * Settings.get('music'); if (sfxGain) sfxGain.gain.value = muted ? 0 : 0.55 * Settings.get('sfx'); if (fbGain) fbGain.gain.value = muted || metro ? 0 : 0.2 * Settings.get('music'); }
+  function applyVolume() { if (musicGain) musicGain.gain.value = muted || metro || ducked || fbOn || fbHold ? 0 : 0.2 * Settings.get('music'); if (sfxGain) sfxGain.gain.value = muted ? 0 : 0.55 * Settings.get('sfx'); if (fbGain) fbGain.gain.value = muted || metro ? 0 : 0.2 * Settings.get('music'); }
   function hush(on) { hushed = on; }
   // clicks for setting the beat timing; returns the time of the first click
   function metronome(n, gap) { if (!ensure()) return null; if (ctx.state === 'suspended') ctx.resume(); metro = 1; applyVolume(); const t0 = ctx.currentTime + 1; for (let i = 0; i < n; i++) tone({ freq: i % 4 ? 1000 : 1400, type: 'square', t: t0 + i * gap, dur: 0.04, vol: 0.35, dest: sfxGain, attack: 0.001, decay: 0.02, sustain: 0.4, release: 0.02 }); setTimeout(() => { metro = 0; applyVolume(); }, (n * gap + 1.2) * 1000); return t0; }
   function toggleMute() { muted = !muted; applyVolume(); listeners.forEach(fn => fn(info())); }
   function unlock() {
+    try { const k = APP.prefix + '_loop381'; if (!localStorage.getItem(k)) { localStorage.setItem(k, '1'); if (Settings.get('loop')) { Settings.set('loop', false); listeners.forEach(fn => fn(info())); } } } catch (e) { } /* once: turns off a left-on 'repeat this song' */
     if (!ensure()) return;
     if (stale()) beatStop(); if (ctx.state === 'suspended' && !beatHeld) ctx.resume();
     if (!cur && !beat && !(typeof Classical !== 'undefined' && Classical.playing)) { if (!introDone) { introDone = true; const cls = playlist().map((x, i) => x.classical ? i : -1).filter(i => i >= 0); const gi = area === 'lobby' ? playlist().findIndex(x => x.classical === 'gymno') : -1; startTrack(gi >= 0 ? gi : randIn(playlist().length)); } else startTrack(trackIdx); } // 1.9.84 (user: "make the first loading song play gymnopedie"): Gymnopédie No. 1 opens each visit, then the playlist goes on from there
@@ -10990,7 +10956,6 @@ const PZ_COL = ['#e23a34', '#2f74ff', '#ffc62a', '#2fae5a', '#9a55e0', '#ff8a1f'
 class PuzzleGame {
   constructor(av, done, o) { this.av = av; this.onDone = done; this.o = Object.assign({ two: false, lv: 0, n: 0, av2: null }, o); this.two = !!this.o.two; this.W = 960; this.H = 560; this.ended = false; this.noRestart = true; this.hd = true; this.isPuzzle = true; }
   get avs() { return [this.av, this.o.av2 || this.av]; }
-  get fbSong() { return this.ended || Settings.get('classicalOnly') ? null : this.song; }
   start() { this.t = 0; this.pt = 0; this.ended = false; this.win = null; this.phase = 'ready'; this.msgs = new MsgStack(480, 250, { max: 2, size: 22 }); this.held = [{}, {}]; this.setup(); }
   restart() { this.start(); }
   pauseBack() { this.ended = true; this.onDone(null); }
@@ -11032,7 +10997,7 @@ class PuzzleGame {
 }
 // ==================== WHEEL DEAL ====================
 class WheelDeal extends PuzzleGame {
-  get title() { return 'WHEEL DEAL'; } get accent() { return '#2f9e58'; } get song() { return 'pz_wheel'; }
+  get title() { return 'WHEEL DEAL'; } get accent() { return '#2f9e58'; }
   get how() { return this.two ? 'Same board for both. Most points when time runs out wins.' : 'Swap wheels, line up 3 of a kind and fill the order'; }
   get keys() { return Touch.mob ? 'Swipe a wheel. 4 in a row rolls the whole line away.' : this.two ? 'P1: arrows, SPACE + arrow swaps  ·  P2: W A S D, F + direction' : 'Drag a wheel, or arrows then SPACE + arrow. 4 in a row clears the line.'; }
   setup() { const L = this.L = this.two ? { k: 6, mv: 0, want: [] } : (([k, mv, want]) => ({ k, mv, want }))(WHEEL_LEVELS[this.o.n % WHEEL_LEVELS.length]), seed = U.randInt(1, 1e9); this.clock = 90; this.P = (this.two ? [0, 1] : [0]).map(p => { const F = { p, r: U.seeded(seed), score: 0, mv: L.mv, want: L.want.map(w => w.slice()), st: 'idle', tm: 0, casc: 0, cx: 3, cy: 3, grab: false, roll: [], fx: [], say: null }; this.fill(F); return F; }); }
@@ -11113,7 +11078,7 @@ const BoxArt = (() => {
 })();
 class BoxedIn extends PuzzleGame {
   static count(s) { return BOX_SETS[s].length; }
-  get title() { return 'BOXED IN'; } get accent() { return '#e2473c'; } get song() { return 'pz_box'; }
+  get title() { return 'BOXED IN'; } get accent() { return '#e2473c'; }
   get how() { return 'Dig out the boxes that match the cars on the loop'; }
   get keys() { return Touch.mob ? 'Tap a box to send it. It only drives straight.' : this.two ? 'P1: arrows + SPACE  ·  P2: W A S D + F  ·  or click a box' : 'Click a box, or arrows + SPACE. Boxes only drive straight.'; }
   get news() { const n = this.o.n + 1; return this.two ? '' : n === 1 ? 'A full box leaves. If every spot is stuck, you lose.' : n === 3 ? 'The color you need can be buried. Move the boxes in front, but watch your spots.' : n === 5 ? 'Two boxes of one color: the left one always fills first' : n === 30 ? 'NEW: cargo containers let out 4 boxes, one by one' : n === 40 ? 'NEW: a mystery box shows its color when the one in front moves' : n === 51 ? 'You have 5 loading spots now' : ''; }
@@ -11265,7 +11230,7 @@ const GermArt = (() => {
   return { draw };
 })();
 class CureLab extends PuzzleGame {
-  get title() { return 'CURE LAB'; } get accent() { return '#22b8a0'; } get song() { return 'pz_cure'; }
+  get title() { return 'CURE LAB'; } get accent() { return '#22b8a0'; }
   get goal() { return [7, 9, 10][this.o.lv]; }
   get how() { return this.two ? 'Two of a kind merge. Most points in 2 minutes wins. Do not overflow!' : `Two of a kind merge into something bigger. Make ${this.goal === 10 ? '' : this.goal === 7 ? 'an ' : 'the '}${GERMS[this.goal][0]}.`; }
   get keys() { return Touch.mob ? 'Slide your finger over the jar, let go to drop' : this.two ? 'P1: arrows + SPACE  ·  P2: A D + F' : 'Move the mouse and click, or arrows + SPACE'; }
@@ -11385,7 +11350,7 @@ const KnotArt = (() => {
   return { draw, big };
 })();
 class TkdPuzzle extends PuzzleGame {
-  get title() { return 'TKD PUZZLE BATTLE'; } get accent() { return '#e63a34'; } get song() { return 'pz_tkd'; }
+  get title() { return 'TKD PUZZLE BATTLE'; } get accent() { return '#e63a34'; }
   get how() { return 'A TARGET pops every knot of its color it touches. Fill a square with one color for a BIG KNOT.'; }
   get keys() { return Touch.mob ? 'Slide to move, tap to turn, swipe down to drop' : this.two ? 'P1: arrows, SPACE turns  ·  P2: A D S, F turns, W drops' : 'Arrows move, SPACE turns, UP drops it all the way'; }
   static roster(av) { return [{ id: 'you', name: String(av.name || 'YOU').toUpperCase(), role: 'YOU', col: '#ffc62a', belt: 'rgba(0,0,0,0)', av, look: { h: 1, bulk: 1 }, sp: sfChar('mike').sp, su: sfChar('mike').su }].concat(SF_ROSTER); }
