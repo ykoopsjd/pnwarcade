@@ -918,7 +918,7 @@ body[data-screen="pzsetup"] .mapscr{background:linear-gradient(rgba(4,14,22,.25)
 <script>(function () {
 /* js/app-config.js */
 // Name and save prefix of the game. The single-file build can set window.APP_CONFIG before this runs.
-const APP = Object.assign({ id: 'husky', name: 'PNW ARCADE', title: 'PNW Arcade', prefix: 'husky', version: '3.8.2' }, window.APP_CONFIG || {}); // version: shown small on the title screen; bump it with every build
+const APP = Object.assign({ id: 'husky', name: 'PNW ARCADE', title: 'PNW Arcade', prefix: 'husky', version: '3.8.3' }, window.APP_CONFIG || {}); // version: shown small on the title screen; bump it with every build
 
 ;
 /* js/brand.js */
@@ -962,7 +962,7 @@ const Vault = (() => {
     try { const s = mix(b64d(v.slice(TAG.length))), g = s.slice(0, 32), body = s.slice(32); return sig(body) === g ? body : null; } catch (e) { return null; }
   }
   const raw = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
-  const put = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { } };
+  const put = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } };
   const done = () => open(raw(FLAG)) === 'ok';
   function get(k) {
     const v = raw(k); if (v == null) return null; if (!LOCKED.test(k)) return v;
@@ -974,7 +974,10 @@ const Vault = (() => {
   function set(k, s) {
     if (!LOCKED.test(k)) return put(k, s);
     const old = raw(k); if (old != null && typeof open(old) === 'string') put(k + '~', old);
-    put(k, pack(String(s)));
+    const p = pack(String(s)); if (put(k, p)) return true;
+    /* 3.8.3: the browser's storage is full. The save matters more than its spare copy; if it still doesn't fit, say so instead of losing it quietly */
+    try { localStorage.removeItem(k + '~'); } catch (e) { } if (put(k, p)) return true;
+    if (!set.told) { set.told = 1; setTimeout(() => { if (typeof UI !== 'undefined' && UI.toast) UI.toast('This browser could not save your progress. Free up some space or sign in.'); }, 50); } return false;
   }
   function remove(k) { try { localStorage.removeItem(k); localStorage.removeItem(k + '~'); } catch (e) { } }
   /* once per browser: lock the saves made by older versions */
@@ -2374,8 +2377,23 @@ const Store = (() => {
   const fresh = () => ({ players: {}, lastPlayer: null, boards: {}, archery2: true });
   let data = fresh();
 
+  /* 3.8.3 TWO TABS (user lost levels on a refresh): every open arcade tab has its own copy of the save, and an old tab used to write its old copy over new progress.
+     Now the tab used last is the one that writes. Any other tab, and a page that comes back from the browser's memory, first reads what was saved since. */
+  const TAB = Math.random().toString(36).slice(2), WHO = APP.prefix + '_tab'; let seen = null;
+  const rawNow = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } }, changed = () => { const r = rawNow(); return r != null && r !== seen; };
+  const lastUsed = () => { try { const w = localStorage.getItem(WHO); return !w || w === TAB; } catch (e) { return true; } };
+  function take() {
+    if (!changed()) return; const before = data; load(); if (!Object.keys(data.players || {}).length && Object.keys(before.players).length) { data = before; return; }
+    try { const av = App.avatar, p = av && data.players[av.name]; if (p) { Object.assign(av, Avatar.normalize(p.avatar)); UI.setPlayerChip(av); } } catch (e) { }
+  }
+  function used() { if (!lastUsed()) take(); try { if (localStorage.getItem(WHO) !== TAB) localStorage.setItem(WHO, TAB); } catch (e) { } }
+  if (typeof window !== 'undefined') {
+    ['pointerdown', 'keydown', 'touchstart', 'focus'].forEach(n => window.addEventListener(n, used, { capture: true, passive: true }));
+    window.addEventListener('storage', e => { if (e.key === KEY && !lastUsed()) take(); }); window.addEventListener('pageshow', e => { if (e.persisted) take(); });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) take(); });
+  }
   function load() {
-    try { const raw = Vault.get(KEY); if (raw) { const d = JSON.parse(raw); data = Object.assign(fresh(), d); data.boards = data.boards || {}; if (!d.archery2) { dropOldArchery(); save(); } if (!d.twenty) { convertBillion(d.fifty ? 'fifty' : 'billion'); data.fifty = 1; data.twenty = 1; } if (!d.wins) { for (const ev of ['billion', 'billion_game']) (data.boards[ev] || []).forEach(r => { r.value = r.value >= 20000 ? 1 : 0; }); data.wins = 1; } Object.values(data.players || {}).forEach(toWins); save(); } } catch (e) { data = fresh(); }
+    try { const raw = Vault.get(KEY); seen = rawNow(); if (raw) { const d = JSON.parse(raw); data = Object.assign(fresh(), d); data.boards = data.boards || {}; if (!d.archery2) { dropOldArchery(); save(); } if (!d.twenty) { convertBillion(d.fifty ? 'fifty' : 'billion'); data.fifty = 1; data.twenty = 1; } if (!d.wins) { for (const ev of ['billion', 'billion_game']) (data.boards[ev] || []).forEach(r => { r.value = r.value >= 20000 ? 1 : 0; }); data.wins = 1; } Object.values(data.players || {}).forEach(toWins); save(); } } catch (e) { data = fresh(); }
   }
   // Archery became a set match in 1.5: old records were points out of 100, so they no longer compare. Drop them once.
   function dropOldArchery() {
@@ -2398,7 +2416,7 @@ const Store = (() => {
   }
   // 3.8.0 (user): the TWENTY GRAND board counts wins, not money. An old best of the full $20,000 = 1 win, anything less = 0. p.tw marks a player that is converted
   function toWins(p) { if (!p || p.tw) return p; p.tw = 1; for (const ev of ['billion', 'billion_game']) { const b = p.best && p.best[ev]; if (b) b.value = b.value >= 20000 ? 1 : 0; } return p; }
-  function save() { for (const n in data.players) data.players[n].tw = 1; try { Vault.set(KEY, JSON.stringify(data)); } catch (e) { /* storage blocked: records just won't persist */ } }
+  function save() { if (seen != null && !lastUsed() && changed()) { take(); return; } for (const n in data.players) data.players[n].tw = 1; try { Vault.set(KEY, JSON.stringify(data)); seen = rawNow(); } catch (e) { /* storage blocked: records just won't persist */ } }
 
   // 1.9.79: the Billion Dollar Question became a real-cash show: first FIFTY GRAND (top $50,000), then TWENTY GRAND (top $20,000, user).
   // Old scores move rung for rung to the twenty ladder. from = 'billion' (show-money ladder) or 'fifty' (the first 1.9.79 build).
@@ -10956,7 +10974,7 @@ const PZ_COL = ['#e23a34', '#2f74ff', '#ffc62a', '#2fae5a', '#9a55e0', '#ff8a1f'
 class PuzzleGame {
   constructor(av, done, o) { this.av = av; this.onDone = done; this.o = Object.assign({ two: false, lv: 0, n: 0, av2: null }, o); this.two = !!this.o.two; this.W = 960; this.H = 560; this.ended = false; this.noRestart = true; this.hd = true; this.isPuzzle = true; }
   get avs() { return [this.av, this.o.av2 || this.av]; }
-  start() { this.t = 0; this.pt = 0; this.ended = false; this.win = null; this.phase = 'ready'; this.msgs = new MsgStack(480, 250, { max: 2, size: 22 }); this.held = [{}, {}]; this.setup(); }
+  start() { this.banked = false; this.t = 0; this.pt = 0; this.ended = false; this.win = null; this.phase = 'ready'; this.msgs = new MsgStack(480, 250, { max: 2, size: 22 }); this.held = [{}, {}]; this.setup(); }
   restart() { this.start(); }
   pauseBack() { this.ended = true; this.onDone(null); }
   get pauseBackLabel() { return 'PICK A LEVEL'; }
@@ -10964,7 +10982,7 @@ class PuzzleGame {
   go() { if (this.phase !== 'ready') return; this.set2('play'); Sound.sfx('go'); }
   // w = the winner (0, 1, -1 = nobody / lost). lines = what the result box says
   over(w, title, lines) { if (this.phase === 'done') return; this.win = w; this.res = { w, title, lines: lines || [], pick: this.pick, pts: this.pts }; this.set2('done'); Sound.sfx(w === 0 || w === 1 ? 'fanfare' : 'sad'); if (w >= 0 && Sound.cheer) Sound.cheer(2); }
-  update(dt) { this.t += dt; this.pt += dt; this.msgs.update(dt); if (this.ended) return; if (this.phase === 'ready') return; this.step(dt); if (this.phase === 'done' && this.pt > 2.6) { this.ended = true; this.onDone(this.res); } }
+  update(dt) { this.t += dt; this.pt += dt; this.msgs.update(dt); if (this.ended) return; if (this.phase === 'ready') return; this.step(dt); if (this.phase === 'done' && this.res && !this.banked && this.o.bank) { this.banked = true; this.o.bank(this.res); } /* 3.8.3: a win is saved the moment it happens */ if (this.phase === 'done' && this.pt > 2.6) { this.ended = true; this.onDone(this.res); } }
   // ---------- input: k = l r u d a (main) b (second) ----------
   static get K1() { return { ArrowLeft: 'l', ArrowRight: 'r', ArrowUp: 'u', ArrowDown: 'd', ' ': 'a', Enter: 'a', x: 'b', z: 'b' }; }
   static get K2() { return { a: 'l', d: 'r', w: 'u', s: 'd', f: 'a', g: 'b' }; }
@@ -20779,7 +20797,7 @@ const PzMenu = (() => {
   function demoStep(g) { if (g.ended) return; if (!(g instanceof TkdPuzzle)) g.bot(0, 1 / 30); g.update(1 / 30); }
   function clips(root) { const runs = [...root.querySelectorAll('[data-g] canvas')].map(cv => ({ cv, c: cv.getContext('2d'), k: cv.closest('[data-g]').dataset.g, t: 0, g: null })), quiet = fn => { FX.quiet = true; Sound.hush(true); try { fn(); } catch (e) { } Sound.hush(false); FX.quiet = false; }; let was = 0, acc = 0, turn = 0;
     const loop = now => { if (!root.isConnected) return; requestAnimationFrame(loop); acc += Math.min(0.1, (now - was) / 1000 || 0); was = now; if (acc < 1 / 30) return; acc = 0; const mk = runs.find(r => !r.g || r.t > 40 || r.g.ended || r.g.phase === 'done'); quiet(() => { if (mk) { mk.g = demo(me(), mk.k); mk.t = 0; } for (const r of runs) if (r.g) { r.t += 1 / 30; demoStep(r.g); } const r = runs; for (let i = 0; i < r.length; i++) if (r[i].g && (i + turn) % 2 === 0) { r[i].c.save(); r[i].c.scale(r[i].cv.width / 960, r[i].cv.height / 560); r[i].g.draw(r[i].c); r[i].c.restore(); } turn++; }); }; requestAnimationFrame(loop); }
-  function home() { sendHigh(); UI.show(`<h2>PUZZLE GAMES</h2><div class="tiles pics hubcards pzcards">${Object.keys(G).map(k => `<button class="btn tile pic hubcard" data-action="pz-game" data-g="${k}" ${k === S.g ? 'autofocus' : ''}><canvas width="480" height="280"></canvas><span class="hc-t">${G[k].t}</span><span class="hc-tag">${G[k].d}</span></button>`).join('')}</div><div class="row"><button class="btn ghost small" data-action="go-games" data-back>Back</button></div>`, 'top hubscr', 'puzzle'); const r = document.querySelector('.pzcards'); if (r) clips(r); }
+  function home() { mend(); sendHigh(); UI.show(`<h2>PUZZLE GAMES</h2><div class="tiles pics hubcards pzcards">${Object.keys(G).map(k => `<button class="btn tile pic hubcard" data-action="pz-game" data-g="${k}" ${k === S.g ? 'autofocus' : ''}><canvas width="480" height="280"></canvas><span class="hc-t">${G[k].t}</span><span class="hc-tag">${G[k].d}</span></button>`).join('')}</div><div class="row"><button class="btn ghost small" data-action="go-games" data-back>Back</button></div>`, 'top hubscr', 'puzzle'); const r = document.querySelector('.pzcards'); if (r) clips(r); }
   // rules version of each game with saved levels. Raise it ONLY when an update changes how the game plays (never for more levels or a new look): then RESET LEVELS glows for everybody with levels
   const RULES = { box: 2, whl: 1 };
   /* saved with the player (shop data), k = 'box' or 'whl':  k = levels beaten now · kV = rules version they were beaten under · kW = first-win pay given up to this level · kR = reset cash given up to this level (both in this version) · kH = highest ever */
@@ -20801,12 +20819,18 @@ const PzMenu = (() => {
     return (old ? `<p class="maphint new">${G[S.g].t} HAS CHANGED: start over and get ${Shop.money(c)}</p>` : one && b >= n ? '<p class="maphint">Every level beaten! More are coming.</p>' : '') + PzMap.html({ g: S.g, n, open, beat: one ? b : 0, sel: S.n, page: setup.pg, chest: one && S.g === 'box', got: b >= 50, side: btn }); }
   // the leaderboard shows the highest level ever beaten, so a reset never lowers it
   const sendHigh = () => Boards.sync(me());
-  function start(pick) { save(); App.startPuzzle(G[S.g].C(), { two: S.two, lv: S.lv, n: S.n, five: beat('box') >= 50, av2: S.two ? other() : null, pick }, r => r ? result(r) : setup()); }
+  function start(pick) { save(); App.startPuzzle(G[S.g].C(), { two: S.two, lv: S.lv, n: S.n, five: beat('box') >= 50, av2: S.two ? other() : null, pick, bank }, r => r ? result(r) : setup()); }
   const nextOf = () => S.n + 1 < G[S.g].n(S.lv) ? { lv: S.lv, n: S.n + 1 } : G[S.g].list ? null : S.lv < 2 ? { lv: S.lv + 1, n: 0 } : null;
+  // everything a finished game changes: levels, cash, XP, boards. Runs once per game, as soon as it is won or lost
+  function bank(r) {
+    if (r.bank) return r.bank; if (!S.two) { const d = Shop.data(me().name); if (d && S.g === 'tkd' && r.w === 0) d.tkdW = (d.tkdW || 0) + 1; if (d && S.g === 'cure') d.cureP = Math.max(d.cureP || 0, r.pts || 0); Store.saveAll(); sendHigh(); }
+    const won = r.w === 0, bx = G[S.g].list && !S.two, isNew = bx && won && S.n >= beat(), D = Shop.data(me().name) || {}, k = G[S.g].key, first = isNew && S.n + 1 > (D[k + 'W'] || 0); if (isNew) { if (!D[k]) D[k + 'V'] = RULES[k]; D[k] = S.n + 1; D[k + 'W'] = Math.max(D[k + 'W'] || 0, S.n + 1); D[k + 'H'] = Math.max(D[k + 'H'] || 0, S.n + 1); Store.saveAll(); sendHigh(); if (typeof Cloud !== 'undefined' && Cloud.mark) Cloud.mark(); if (S.g === 'box' && S.n === 49) r.lines.push(['REWARD', 'a 5th loading spot, for good']); }
+    const pay = S.two ? 100 : bx ? first ? [200, 350, 500][Math.min(2, Math.floor(S.n / 34))] : won ? 100 : 50 : won ? [200, 350, 500][S.lv] : 50; return r.bank = { won, bx, c: Shop.give(me().name, pay) };
+  }
+  // the board's own note of the best level is higher than the save: the save was lost to an old tab. Give the levels back (after a reset the save still knows its highest, so that never counts)
+  function mend() { const a = me(), d = a && Shop.data(a.name); if (!d) return; for (const [k, b] of [['box', 'box_level'], ['whl', 'whl_level']]) { let v = 0; try { v = Math.floor(+localStorage.getItem(`${APP.prefix}_ob_${b}|${a.name}`) || 0); } catch (e) { } if (v <= 100 && v > Math.max(d[k] || 0, d[k + 'H'] || 0)) { if (!d[k]) d[k + 'V'] = RULES[k]; d[k] = d[k + 'H'] = v; d[k + 'W'] = Math.max(d[k + 'W'] || 0, v); Store.saveAll(); } } }
   function result(r) {
-    if (!S.two) { const d = Shop.data(me().name); if (d && S.g === 'tkd' && r.w === 0) d.tkdW = (d.tkdW || 0) + 1; if (d && S.g === 'cure') d.cureP = Math.max(d.cureP || 0, r.pts || 0); Store.saveAll(); sendHigh(); }
-    last = r; const won = r.w === 0, bx = G[S.g].list && !S.two, isNew = bx && won && S.n >= beat(), D = Shop.data(me().name) || {}, k = G[S.g].key, first = isNew && S.n + 1 > (D[k + 'W'] || 0); if (isNew) { if (!D[k]) D[k + 'V'] = RULES[k]; D[k] = S.n + 1; D[k + 'W'] = Math.max(D[k + 'W'] || 0, S.n + 1); D[k + 'H'] = Math.max(D[k + 'H'] || 0, S.n + 1); sendHigh(); if (typeof Cloud !== 'undefined' && Cloud.mark) Cloud.mark(); if (S.g === 'box' && S.n === 49) r.lines.push(['REWARD', 'a 5th loading spot, for good']); }
-    const pay = S.two ? 100 : bx ? first ? [200, 350, 500][Math.min(2, Math.floor(S.n / 34))] : won ? 100 : 50 : won ? [200, 350, 500][S.lv] : 50, c = Shop.give(me().name, pay); Shop.note(c); const nx = !S.two && won ? nextOf() : null, L = Shop.level(me().name);
+    const { won, bx, c } = bank(r); last = r; Shop.note(c); const nx = !S.two && won ? nextOf() : null, L = Shop.level(me().name);
     UI.show(`<h2>${E(r.title)}</h2><div class="results-box">${r.lines.concat([['Cash earned', '+' + Shop.money(c.cash || 0)], ['XP', `+${(c.xp || 0).toLocaleString()} XP · Level ${L.L}`]]).map(q => `<p>${E(q[0])}: <b>${E(q[1])}</b></p>`).join('')}</div>
       <div class="row">${nx ? `<button class="btn primary" data-action="pz-next" autofocus>NEXT: ${bx ? 'LEVEL ' + (nx.n + 1) : LV[nx.lv] + (G[S.g].n(nx.lv) > 1 ? ' ' + (nx.n + 1) : '')}</button>` : ''}<button class="btn ${nx ? '' : 'primary'}" data-action="pz-again" ${nx ? '' : 'autofocus'}>${won || S.two ? 'PLAY AGAIN' : 'TRY AGAIN'}</button>${S.g === 'tkd' ? '<button class="btn" data-action="pz-start">CHANGE FIGHTER</button>' : ''}</div><div class="row"><button class="btn ghost small" data-action="pz-setup" data-back>Back</button></div>`, 'top', 'pzresult'); }
   Object.assign(A, { 'puzzle': home, 'pz-game': b => { if (S.g !== b.dataset.g) S.n = 0; S.g = b.dataset.g; save(); setup(); }, 'pz-setup': setup, 'pz-two': b => { S.two = !!b.dataset.v; Sound.sfx('tick'); setup(); }, 'pz-lv': b => { S.lv = +b.dataset.v; S.n = 0; Sound.sfx('tick'); setup(); }, 'pz-n': b => { if (G[S.g].list && S.n === +b.dataset.v && b.dataset.sel != null) { start(null); return; } S.n = +b.dataset.v; Sound.sfx('tick'); setup(); }, 'pz-pg': b => { setup.pg = +b.dataset.v; Sound.sfx('tick'); setup(); }, 'pz-reset': () => { Sound.sfx('tick'); askReset(); }, 'pz-reset-yes': () => { const c = doReset(G[S.g].key); S.n = 0; setup.pg = null; save(); Sound.sfx('fanfare'); setup(); UI.toast(c ? `Back to level 1 · +${Shop.money(c)}` : 'Back to level 1'); }, 'pz-p2': () => Guests.open(setup, true), 'pz-start': () => start(null), 'pz-again': () => start(last && last.pick), 'pz-next': () => { Object.assign(S, nextOf() || {}); start(last && last.pick ? [last.pick[0], U.pick(SF_ROSTER)] : null); } });
