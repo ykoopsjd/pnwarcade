@@ -10539,7 +10539,7 @@ const PARK = (() => {
     G0.position.y = Y0; scene.add(G0); Q.y = Y0;
   }
   function light() {   // the same light at any hour: it is a room
-    WX.set && WX.set('clear'); applyTOD(20.4); scene.fog.near = 90; scene.fog.far = 330; hemi.color.setHex(0xffffff); hemi.groundColor.setHex(Q.fancy ? 0x8a8078 : 0x8d929c); hemi.intensity = Q.fancy ? 1.75 : 1.9; moonL.color.setHex(Q.fancy ? 0xfff0dc : 0xf2f6ff); moonL.intensity = 1.5; headL.intensity = 0; headL2.intensity = 0;
+    WX.set && WX.set('clear'); applyTOD(20.4); scene.fog.near = 90; scene.fog.far = 330; hemi.color.setHex(0xffffff); hemi.groundColor.setHex(Q.fancy ? 0x8a8078 : 0x8d929c); hemi.intensity = Q.fancy ? 1.75 : 1.9; moonL.color.setHex(Q.fancy ? 0xfff0dc : 0xf2f6ff); moonL.intensity = 1.5; headL.intensity = 0;
     for (const o of scene.children) if (o.userData.world || o.name === 'cell') o.visible = false; CELLS.length = 0; if (ringGroup) ringGroup.visible = false;
   }
   async function fill() {
